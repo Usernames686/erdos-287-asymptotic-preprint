@@ -1,6 +1,9 @@
 # An Asymptotic Theorem for Erdős Problem 287 (Preprint Seeking Independent Verification)
 
-**Author:** Wankang Chen (`aaa12345678abcw@qq.com`)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24973324.svg)](https://doi.org/10.5281/zenodo.24973324)
+
+**Author:** Wankang Chen (`aaa12345678abcw@qq.com`)  
+**Zenodo Permanent Record (v1.0.0):** <https://doi.org/10.5281/zenodo.24973324> (all versions: <https://doi.org/10.5281/zenodo.24973323>)
 
 > **Important status and transparency notice**
 > - **Status:** Unreviewed preprint draft seeking independent verification by analytic number theorists. **It has not received external human peer review.**
