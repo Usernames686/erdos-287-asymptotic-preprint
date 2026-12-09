@@ -828,18 +828,17 @@ def manuscript():
     for value in (str(LF), str(RG), "1271842471/16335000000000", "469687/3125000000000",
                   r"2^{2^{k^{11}+1}}", r"\frac{3400V^2(\log Z)^{7/2}}{\varphi(B)}",
                   "10.5281/zenodo.24973324", "10.5281/zenodo.25003492", "116946569", "2.342799175",
-                  "6e657037006fae59d3effa151ab18ccce7465564fbe0bfd6a08ca8de1a4fd74e",
-                  "836943788fc3c6af2ff494ed541aadf1c7c1f6cedfd989cf236220d51fc7183e",
+                  "10.5281/zenodo.25003825", "0009-0003-9969-0848",
                   r"\author{Wankang Chen}", r"\email{aaa12345678abcw@qq.com}"):
         check(value in source_with_hash_breaks_removed, "manuscript value " + value)
     displayed_fragments = (
         r"=29169951,\quad k=26\cdot2^{L_f}",
-        r"M_{\rm eff}^{\rm v3}=X_0^2=2^{2^{k^{11}+1}}",
+        r"M_{\rm eff}=X_0^2=2^{2^{k^{11}+1}}",
         r"|L'/L|\le20\ell/g=4800u\ell\leV\quad(|s-s_t|\le3g)",
         r"\frac{3400V^2(\log Z)^{7/2}}{\varphi(B)}",
         r"for $p>2$, the identity $1-g(p)=(1-1/p)(1-(p-1)^{-2})$",
         r"1-g(2)=1=2(1-1/2)",
-        r"D_{\max}=\lfloor NX^{-0.0014}\rfloor",
+        r"D_{\max}=\lfloor N X^{-0.0014}\rfloor",
         r"BHq\le D_{\max}",
         r"D_{\max}/N\le X^{-0.0014}",
         r"independent Bernoulli indicators",

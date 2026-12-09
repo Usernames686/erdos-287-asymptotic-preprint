@@ -11,14 +11,14 @@ PASS. The complete integer/rational verifier and requested optional checks passe
 | Independent coefficient recurrence | matched for all Gram labels |
 | Siegel-free, distribution, sieve, and density budgets | PASS |
 | TeX theorem and metadata consistency | PASS |
-| Optional arXiv source checks | 3 / 3 |
+| Optional arXiv source checks | not requested |
 | Tectonic compiler | Tectonic 0.17.0
-| PDF pages | 24
+| PDF pages | 22
 | Compiler warnings / errors | 0 / 0
-| PDF text blocks checked | 445
+| PDF text blocks checked | 478
 | Minimum text-to-page margin | 318021/4096 pt
-| Internal / external PDF links | 36 / 5
-| PDF SHA-256 | 8ed166bcae4c81c404dbecdec222f0bf085f57f6d8fa2173dad4b697ebe2bc36
+| Internal / external PDF links | 112 / 13
+| PDF SHA-256 | c643895fec9d83204e9f0c63a77b836d5ccc3b1c9a08db34fdc34900e6d449e2
 
 ## Reproduction
 

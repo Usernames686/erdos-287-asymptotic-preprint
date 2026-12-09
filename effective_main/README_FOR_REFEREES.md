@@ -1,6 +1,6 @@
-# Referee Roadmap — An Effective Theorem for Erdős Problem 287 (v2.0.0)
+# Referee Roadmap — An Effective Theorem for Erdős Problem 287 (v2.1.0)
 
-This one-page guide highlights the highest-leverage verification points in the unified 16-section manuscript `erdos287_effective_main.tex` (combining the v1.0.0 level-27/50 asymptotic framework in Part I with the Siegel-free v3 effective threshold and 36-hop Pocklington lower extension in Part II).
+This one-page guide highlights the highest-leverage verification points in the polished 60-page, 16-section journal-ready manuscript `erdos287_effective_main.tex` (with bilingual English Abstract and French Résumé, single-page Table of Contents, 28 modular Lemma/Proposition/Proof units across Parts I and II, and 16 verified references; combining the level-27/50 asymptotic framework in Part I with the Siegel-free effective threshold and 36-hop Pocklington lower extension in Part II).
 
 ## Part I — Asymptotic Level-27/50 Framework (Sections 2–8)
 
@@ -27,4 +27,4 @@ python3 -B verify_effective_main.py
 ## Independent Companion Paper
 
 The classical level-$1/2$ double-exponential logarithmic density one and positive density preprint is archived separately as an independent paper with zero logical overlap:
-- Zenodo DOI: https://doi.org/10.5281/zenodo.25003492 (Concept DOI: https://doi.org/10.5281/zenodo.25003490)
+- Zenodo DOI: https://doi.org/10.5281/zenodo.25017540 (Concept DOI: https://doi.org/10.5281/zenodo.25003490)

@@ -1,7 +1,7 @@
 # Explicit Double-Exponential Density One for Erdős Problem 287
 
 This directory contains a standalone English amsart preprint and an exact
-reproduction package for the R14-A density theorem.
+reproduction package for the explicit double-exponential density theorem at classical level 1/2 (v1.1.0, 22 pages, polished journal-ready edition with two-column Appendix A and modular Lemma/Proposition/Proof structure).
 
 ## Mathematical scope
 

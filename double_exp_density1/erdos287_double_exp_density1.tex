@@ -26,12 +26,22 @@
 \newcommand{\Rcal}{\mathcal R}
 \newcommand{\Zcal}{\mathcal Z}
 \newcommand{\varphiD}{\varphi}
-\newcommand{\CoeffHeading}{\noindent\makebox[3em][r]{No.}\quad
- \makebox[15em][l]{(a; m2, m3, m4)}
- \makebox[15em][r]{$h_i$}\par\smallskip}
-\newcommand{\CoeffRow}[6]{\noindent\makebox[3em][r]{#1}\quad
- \makebox[15em][l]{(#2; #3, #4, #5)}
- \makebox[15em][r]{#6}\par}
+\newif\ifCoeffLeft\CoeffLefttrue
+\newcommand{\CoeffCell}[6]{%
+ \makebox[0.485\textwidth][l]{%
+  \makebox[1.9em][r]{#1}\hspace{0.45em}%
+  \makebox[6.3em][l]{#2}\hspace{0.25em}%
+  \makebox[13.2em][r]{#6}}}
+\newcommand{\CoeffHeading}{\noindent
+ \CoeffCell{\textbf{No.}}{\textbf{$(a;m_2,m_3,m_4)$}}{}{}{}{\textbf{$h_i$}}\hfill
+ \CoeffCell{\textbf{No.}}{\textbf{$(a;m_2,m_3,m_4)$}}{}{}{}{\textbf{$h_i$}}\par
+ \vspace{2pt}\noindent\rule{\textwidth}{0.4pt}\par\vspace{3pt}}
+\newcommand{\CoeffRow}[6]{%
+ \ifCoeffLeft\noindent\CoeffLeftfalse
+  \CoeffCell{#1}{$(#2;#3,#4,#5)$}{}{}{}{$#6$}\hfill
+ \else\CoeffLefttrue
+  \CoeffCell{#1}{$(#2;#3,#4,#5)$}{}{}{}{$#6$}\par
+ \fi}
 
 \setlength{\textwidth}{35pc}
 \setlength{\textheight}{51pc}
@@ -42,7 +52,9 @@
 \title[Explicit double-exponential density for Erd\H{o}s 287]
  {Explicit Double-Exponential Logarithmic Density One and Positive Density\\for Erd\H{o}s Problem \#287}
 \author{Wankang Chen}
+\address{Sias University, Xinzheng, Henan 451150, China}
 \email{aaa12345678abcw@qq.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0003-9969-0848}{0009-0003-9969-0848}.}
 \subjclass[2020]{Primary 11D68; Secondary 11N36, 11N13, 11A41}
 \keywords{Egyptian fractions, Erd\H{o}s problem 287, consecutive integer gaps,
 Maynard--Tao sieve, explicit Bombieri--Vinogradov theorem, logarithmic density}
@@ -50,17 +62,23 @@ Maynard--Tao sieve, explicit Bombieri--Vinogradov theorem, logarithmic density}
 
 \begin{document}
 \begin{abstract}
-We give an explicit double-exponential companion to the asymptotic resolution of
-Erd\H{o}s Problem~287. The proof uses a 63-dimensional degree-14 symmetric
-polynomial certificate, a Siegel-free distribution argument at the classical
-level $1/2$, and two deterministic quadratic-CRT templates. It proves an
-explicit rate for logarithmic density one, upper natural density one, and
-positive natural and logarithmic density beyond stated double-exponential
-thresholds. The proof does not use a distribution exponent above $1/2$, an
-ineffective Siegel bound, or a theorem on exceptional zeros as an input.
-All finite arithmetic assertions, including the 218 coefficients of the
-polynomial certificate, are specified by exact integer and rational
-computations and are checked by the accompanying standalone verifier.
+Let $\Ecal$ denote the set of integers $M\ge2$ that cannot occur as the
+largest denominator of any unit-fraction representation
+$1=\sum_{j=1}^{\ell}1/d_j$ with $2\le d_1<\cdots<d_\ell=M$ and consecutive
+gaps $d_{j+1}-d_j\le2$ (Erd\H{o}s Problem~\#287). We prove explicit,
+unconditional double-exponential density theorems for $\Ecal$ using a
+$63$-dimensional degree-$14$ symmetric Maynard--Tao polynomial certificate, a
+Siegel-free prime distribution argument strictly at the classical
+Bombieri--Vinogradov level $1/2$, and two deterministic quadratic-CRT
+divisibility templates. Specifically, we establish an explicit $O(S/\lg S)$
+bound on bad dyadic blocks, an explicit rate for logarithmic density one,
+upper natural density one beyond $2^{2^{5.893\times10^{18}}}$, and explicit
+positive natural density exceeding $1/99$ (and positive lower logarithmic
+density) beyond $2^{2^{1.996\times10^{15}}}$. The proof uses no distribution
+exponent above $1/2$, no ineffective Siegel bound, and no theorem on
+exceptional zeros as an input. All finite arithmetic assertions, including
+the $218$ rational coefficients of the polynomial certificate, are verified by
+exact integer and rational computations in the accompanying standalone script.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -68,7 +86,14 @@ computations and are checked by the accompanying standalone verifier.
 \section{Introduction and main theorems}
 \label{sec:intro}
 
-\Erdos{} Problem~\#287 asks whether there are integers
+In their monograph on combinatorial number theory~\cite[Section~4]{ErdosGraham},
+Erd\H{o}s and Graham posed a family of questions on representing~$1$ as a sum
+of distinct unit fractions with constrained denominators. One such question,
+catalogued as \Erdos{} Problem~\#287 (\url{https://www.erdosproblems.com/287}),
+asks whether $\max_j(d_{j+1}-d_j)\ge3$ holds for every finite representation
+$1=\sum_{j=1}^{\ell}1/d_j$ with $2\le d_1<\cdots<d_\ell$. The classical
+identity $1=\frac12+\frac13+\frac16$ shows that the threshold~$3$ is best
+possible. Equivalently, the problem asks whether there exist integers
 \[
  2\le a=d_1<d_2<\cdots<d_\ell=M,
  \qquad d_{j+1}-d_j\le2,
@@ -82,6 +107,22 @@ denominator in such a representation. For integers $t\ge0$, put
 Thus $t\in\Bcal$ precisely when its dyadic block contains at least one
 nonexcluded integer. We write $\log$ for the natural logarithm and
 $\lg x=\log_2x$.
+
+The proof rests on a clean $p$-adic exclusion mechanism
+(Section~\ref{sec:transfer}): if two consecutive integers $b$ and $b+1$ have
+large prime factors $p_i\mid b$ and $p_j\mid(b+1)$ with bounded cofactors
+$b/p_i,(b+1)/p_j\le C^*$ and $p_i,p_j>J_0J_0!$ ($J_0=4C^*$), then for every
+$M\in[b+1,\lceil\e(b+1)\rceil]$ no chosen denominator in a representation
+$\sum 1/d_j=1$ can be divisible by $p_i$ or $p_j$. Consequently both~$b$
+and~$b+1$ are omitted. Because consecutive gaps satisfy $d_{j+1}-d_j\le2$,
+the representation cannot cross the two consecutive omitted integers $b,b+1$,
+while starting above $b+1$ forces $\sum_{d=b+2}^{M}1/d<1$; hence the entire
+multiplicative window $[b+1,\lceil\e(b+1)\rceil]$ lies in~$\Ecal$. To produce
+such prime pairs unconditionally at a double-exponential scale, we combine an
+explicit $63$-dimensional Maynard--Tao--Polymath sieve polynomial
+\cite{Maynard,Polymath} with a Siegel-free explicit Bombieri--Vinogradov
+engine \cite{Davenport,AkbaryHambrook} strictly at the classical level $1/2$,
+together with two deterministic quadratic-CRT divisibility templates.
 
 Set
 \[
@@ -104,7 +145,7 @@ These constants satisfy
  C_{\rm log}&=C_{\rm dyad}+2.
 \end{align*}
 
-\begin{theorem}[Explicit Double-Exponential Bad-Dyadic-Block Bound, Logarithmic Density One, and Upper Natural Density One]
+\begin{theorem}[Logarithmic density one and upper natural density one]
 \label{thm:log-density}
 Let $S_1=2^{C_1}$. For every integer $S\ge S_1$,
 \[
@@ -128,7 +169,7 @@ for which the proportion of nonexcluded integers in $[1,Z]$ is less than
 $2S^{-1/C_1}$. Consequently $\Ecal$ has upper natural density one.
 \end{theorem}
 
-\begin{theorem}[Explicit Double-Exponential Positive Density]
+\begin{theorem}[Positive natural and logarithmic density]
 \label{thm:positive-density}
 Put $Y_0=2^{2^{C_0}}$. For every real $Y\ge Y_0$, there is an integer $b>Y$
 such that
@@ -146,38 +187,32 @@ Moreover, the lower logarithmic density of $\Ecal$ is at least
 $1/\log169$.
 \end{theorem}
 
-The asymptotic preprint \cite{ChenAsymptotic} establishes the full-tail
-qualitative conclusion. The present result is an explicit companion with a
-different quantitative endpoint. It obtains its bounds from the classical
-level $1/2$ distribution theorem and a finite certificate. The following
-comparison records the scope of the three statements.
+In separate work~\cite{ChenAsymptotic}, a different level-$27/50$ two-stage
+Rosser sieve framework is developed to study full-tail thresholds for
+Erd\H{o}s Problem~\#287. The present article is completely self-contained and
+independent of~\cite{ChenAsymptotic}: by working strictly at the classical
+level~$1/2$ distribution theorem with a finite $63$-dimensional polynomial
+certificate, it lowers the explicit scale by one full exponential level on the
+density side. The following table summarizes the scope and hypotheses of the
+two approaches.
 \begin{center}
-\begin{tabular}{@{}cccc@{}}
+\begin{tabular}{@{}ccc@{}}
 \toprule
- & \parbox[t]{0.21\textwidth}{\raggedright Asymptotic preprint v1.0.0}
- & \parbox[t]{0.21\textwidth}{\raggedright Effective companion v2}
- & \parbox[t]{0.21\textwidth}{\raggedright This paper}\\
+ & \parbox[t]{0.34\textwidth}{\raggedright Separate full-tail preprint~\cite{ChenAsymptotic}}
+ & \parbox[t]{0.34\textwidth}{\raggedright This paper (standalone)}\\
 \midrule
-\parbox[t]{0.13\textwidth}{\raggedright Conclusion}
- & \parbox[t]{0.19\textwidth}{\raggedright Excluded maxima form a full tail}
- & \parbox[t]{0.19\textwidth}{\raggedright Explicit sufficient full-tail threshold}
- & \parbox[t]{0.19\textwidth}{\raggedright Explicit logarithmic density one and positive density}\\
-\parbox[t]{0.13\textwidth}{\raggedright Endpoint}
- & \parbox[t]{0.19\textwidth}{\raggedright Qualitative eventual threshold}
- & \parbox[t]{0.19\textwidth}{\raggedright Two iterated exponentials; $k=26\cdot2^{806020817}$}
- & \parbox[t]{0.19\textwidth}{\raggedright $C_1'$ and $C_0$ are the two inner exponents}\\
-\parbox[t]{0.13\textwidth}{\raggedright Exponent levels}
- & \parbox[t]{0.19\textwidth}{\raggedright Asymptotic statement}
- & \parbox[t]{0.19\textwidth}{\raggedright Three levels above the trial-function length}
- & \parbox[t]{0.19\textwidth}{\raggedright Two levels above explicit integer constants}\\
-\parbox[t]{0.13\textwidth}{\raggedright Prime distribution}
- & \parbox[t]{0.19\textwidth}{\raggedright Asymptotic input}
- & \parbox[t]{0.19\textwidth}{\raggedright Effective fixed-base endpoint estimates}
- & \parbox[t]{0.19\textwidth}{\raggedright Classical level one-half}\\
-\parbox[t]{0.14\textwidth}{\raggedright Exceptional zeros}
- & \parbox[t]{0.21\textwidth}{\raggedright Not needed asymptotically}
- & \parbox[t]{0.21\textwidth}{\raggedright Siegel-free treatment}
- & \parbox[t]{0.21\textwidth}{\raggedright Elementary Siegel-free treatment}\\
+\parbox[t]{0.18\textwidth}{\raggedright Conclusion}
+ & \parbox[t]{0.34\textwidth}{\raggedright Full-tail exclusion above an explicit threshold}
+ & \parbox[t]{0.34\textwidth}{\raggedright Explicit logarithmic density one, upper natural density one, and positive density}\\
+\parbox[t]{0.18\textwidth}{\raggedright Scale}
+ & \parbox[t]{0.34\textwidth}{\raggedright Triple exponential ($M_{\mathrm{eff}}=2^{2^{k^{11}+1}}$, $k=26\cdot2^{29169951}$)}
+ & \parbox[t]{0.34\textwidth}{\raggedright Double exponential ($2^{2^{C_1'}}$ and $2^{2^{C_0}}$ with $C_1'<6\times10^{18}$, $C_0<2\times10^{15}$)}\\
+\parbox[t]{0.18\textwidth}{\raggedright Prime input}
+ & \parbox[t]{0.34\textwidth}{\raggedright Level $27/50$ two-stage Rosser sieve}
+ & \parbox[t]{0.34\textwidth}{\raggedright Classical Bombieri--Vinogradov level $1/2$}\\
+\parbox[t]{0.18\textwidth}{\raggedright Exceptional zeros}
+ & \parbox[t]{0.34\textwidth}{\raggedright Siegel-free treatment}
+ & \parbox[t]{0.34\textwidth}{\raggedright Elementary Siegel-free treatment}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -186,9 +221,26 @@ comparison records the scope of the three statements.
 The proof gives upper natural density one, not natural density one. A bound of
 order $S/\lg S$ for the number of bad dyadic blocks, even together with bounded
 multiplicative gaps between long excluded intervals, does not control the
-unexcluded proportion at every endpoint. Section~\ref{sec:transfer} gives two
-explicit abstract models establishing this limitation.
+unexcluded proportion at every endpoint. Proposition~\ref{prop:barrier-models}
+in Section~\ref{sec:transfer} exhibits two explicit abstract models
+establishing this limitation.
 \end{remark}
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:poly} constructs the explicit $63$-dimensional degree-$14$
+symmetric polynomial certificate~$F$ and establishes its exact rational Gram
+bounds. Section~\ref{sec:sieve} develops the Siegel-free prime distribution
+engine at the classical Bombieri--Vinogradov level~$1/2$ and proves the
+sieve-window existence theorem (Proposition~\ref{prop:sieve-window}).
+Section~\ref{sec:crt} constructs the geometric and equispaced quadratic-CRT
+divisibility templates with explicit bit-length bounds. Section~\ref{sec:transfer}
+transfers sieve prime pairs into continuous excluded intervals and completes
+the proofs of Theorems~\ref{thm:log-density} and~\ref{thm:positive-density},
+together with the abstract barrier models of
+Proposition~\ref{prop:barrier-models}. Section~\ref{sec:scope} summarizes the
+reproducible verification program and disclosures, and
+Appendix~\ref{app:coefficients} lists all $218$ exact integer coefficients
+defining~$F$.
 
 \section{A 63-dimensional degree-14 polynomial certificate}
 \label{sec:poly}
@@ -198,11 +250,12 @@ For $n\ge1$ let
  \Delta_n=\{(t_1,\ldots,t_n):t_i\ge0,\ \textstyle\sum_i t_i\le1\},
  \qquad s=1-\sum_i t_i,\qquad P_d=\sum_{i=1}^n t_i^d.
 \]
-The basis consists of $s^a\prod_{d\in\mathcal L}P_d$, where $\mathcal L$ is
-a nondecreasing list with entries in $\{2,3,4\}$ and
-$a+\sum_{d\in\mathcal L}d\le14$. Order it by total weighted degree, then by
-the lexicographic order on $\mathcal L$, then by $a$. This basis has 241
-elements. For symmetric $F$, define
+Following Maynard~\cite{Maynard} and Polymath~\cite{Polymath}, we work in the
+basis of symmetric polynomials $s^a\prod_{d\in\mathcal L}P_d$, where
+$\mathcal L$ is a nondecreasing list with entries in $\{2,3,4\}$ and
+$a+\sum_{d\in\mathcal L}d\le14$. Order this basis by total weighted degree,
+then lexicographically on $\mathcal L$, then by $a$; it has $241$ elements.
+For a symmetric polynomial $F$, define
 \begin{align}
  I(F)&=\int_{\Delta_n}F^2\,d\mathbf t,\\
  J(F)&=\int_{\Delta_{n-1}}
@@ -218,69 +271,89 @@ $U(0,\mathcal L)=0$ for nonempty $\mathcal L$. If $u$ is the first entry and
 $\mathcal R$ is the remaining labelled list, set
 \begin{equation}\label{eq:U-recurrence}
  U(n,\mathcal L)=n\sum_{D\subseteq\mathcal R}
- (u+\textstyle\sum_{d\in D}d)!\,U(n-1,\mathcal R\setminus D).
+ (u+\textstyle\sum_{d\in D}d)!\,U(n-1,\mathcal R\setminus D),
 \end{equation}
-Subsets are counted with their labels. Expanding each power sum and assigning
-the first coordinate and the chosen factors to the same coordinate gives
+where subsets are counted with their labels.
+
+\begin{lemma}[Exact simplex and marginal integrals]\label{lem:simplex-integrals}
+For every $n\ge1$, $a\ge0$, and list $\mathcal L$ of positive integers,
 \begin{equation}\label{eq:simplex-integral}
  \int_{\Delta_n}s^a\prod_{d\in\mathcal L}P_d\,d\mathbf t
- =\frac{a!U(n,\mathcal L)}{(n+a+\sum_{d\in\mathcal L}d)!}.
+ =\frac{a!\,U(n,\mathcal L)}{(n+a+\sum_{d\in\mathcal L}d)!}.
 \end{equation}
-This is an integer beta-integral computation. For the marginal, write
-$v=1-\sum_{j\ne i}t_j$. Assigning a subset $D$ of the power-sum factors to
-the integrated coordinate gives
+Furthermore, if $m_d$ denotes the multiplicity of $d$ in $\mathcal L$, then
+$U(n,\mathcal L)/\prod_d m_d!$ equals the coefficient of $\prod_d x_d^{m_d}$
+in
+\begin{equation}\label{eq:generating-U}
+ \left(\sum_{\mathbf r\ge0}
+ \frac{(\sum_d d r_d)!}{\prod_d r_d!}\prod_d x_d^{r_d}\right)^n.
+\end{equation}
+Consequently, every Gram entry $I_{uv}$ and $J_{uv}$ in the $241$-element
+basis is an exact rational number computable purely in integer arithmetic.
+\end{lemma}
+
+\begin{proof}
+Expanding each power sum $P_d=\sum_{j=1}^n t_j^d$ into monomials and
+grouping by the subset $D\subseteq\mathcal R$ of factors assigned to the same
+coordinate as the first factor~$u$ expresses the integral over $\Delta_n$ via
+the multivariate Beta identity, yielding \eqref{eq:U-recurrence} and
+\eqref{eq:simplex-integral}. Identifying the multinomial expansion of
+\eqref{eq:generating-U} gives the independent generating-function formula
+(which can be evaluated recursively by Euler's differential operator and
+cross-checked against \eqref{eq:U-recurrence} on all lists arising in the
+Gram calculation). For the marginal integral in $J(F)$, write
+$v=1-\sum_{j\ne i}t_j$; assigning a subset $D$ of the power-sum factors to
+the integrated coordinate $t_i$ produces
 \[
- \frac{a!(\sum_{d\in D}d)!}{(a+\sum_{d\in D}d+1)!}
+ \frac{a!\,(\sum_{d\in D}d)!}{(a+\sum_{d\in D}d+1)!}\,
  v^{a+\sum_{d\in D}d+1}
  \prod_{d\in\mathcal L\setminus D}\left(\sum_{j\ne i}t_j^d\right).
 \]
-Applying \eqref{eq:simplex-integral} to products of these marginals computes
-every Gram entry $I_{uv}$ and $J_{uv}$ exactly.
+Applying \eqref{eq:simplex-integral} over $\Delta_{n-1}$ to products of such
+marginals evaluates every $I_{uv}$ and $J_{uv}$ exactly.
+\end{proof}
 
-There is a second independent recurrence for the numerator in
-\eqref{eq:simplex-integral}. If $m_d$ is the multiplicity of $d$ in
-$\mathcal L$, then $U(n,\mathcal L)/\prod_d m_d!$ is the coefficient of
-$\prod_d x_d^{m_d}$ in
+\subsection{Explicit polynomial certificate}
+\begin{proposition}[Explicit $63$-dimensional polynomial certificate]\label{prop:poly-cert}
+For $n=63$, let $h_i$ ($1\le i\le218$) be the exact integers listed in
+Appendix~\ref{app:coefficients}, set
+$s_i=63^{a_i+\sum_{d\in\mathcal L_i}(d-1)}$ and $N_F=\sum_i|h_i|s_i$, and
+define
 \[
- \left(\sum_{\mathbf r\ge0}
- \frac{(\sum_d d r_d)!}{\prod_d r_d!}\prod_d x_d^{r_d}\right)^n.
+ F(\mathbf t)=\frac1{N_F}
+ \sum_{i=1}^{218} h_i s_i\,s^{a_i}\prod_{d\in\mathcal L_i}P_d.
 \]
-The verifier derives this recurrence by an Euler differential identity and
-checks it against \eqref{eq:U-recurrence} for every list occurring in the
-Gram calculation.
-
-\subsection{Negative direction and normalization}
-Let $Q=(201/50)I-63J$ be the rational Gram form on the ordered basis. Perform
-symmetric fraction-free Schur elimination. Its first 217 pivots are positive
-and its 218th pivot is negative. Set $x_{218}=1$, set later coordinates to
-zero, and solve backwards using the elimination multipliers. Completing
-squares shows that this vector has negative $Q$-value.
-
-For the basis monomial indexed by $(a,\mathcal L)$ set
-\[
- s_i=63^{a+\sum_{d\in\mathcal L}(d-1)}.
-\]
-Round the coordinates after division by $s_i$ and normalization by their
-largest absolute value, testing precisions $10^{10},10^{13},10^{16},10^{20},
-10^{30}$ in order. The first precision preserving the negative direction is
-$10^{20}$. This gives the 218 nonzero integers $h_i$ displayed in
-Appendix~\ref{app:coefficients}. Put
-\[
- N_F=\sum_i|h_i|s_i,
- \qquad F(\mathbf t)=\frac1{N_F}
- \sum_i h_i s_i\,s^{a_i}\prod_{d\in\mathcal L_i}P_d.
-\]
-Thus every coefficient in the polynomial is the exact rational number
-$h_i s_i/N_F$. The verifier reproduces the coefficients, denominator, and
-Gram forms using only integer and rational arithmetic. It obtains
+Then $F$ satisfies
 \begin{equation}\label{eq:certificate-bounds}
  4.02004079<M(F)<4.02004080,
- \qquad I(F)>2^{-405}>2^{-2100}.
+ \qquad I(F)>2^{-405}>2^{-2100},
 \end{equation}
-On $\Delta_{63}$, $|s|,|P_d|\le1$. Differentiating a monomial costs at most
-its weighted degree, hence $|F|\le1$ and $|\partial_iF|\le14$. The extension
-by zero is handled by the simplex-boundary jump estimate in
+as well as $|F(\mathbf t)|\le1$ and $|\partial_j F(\mathbf t)|\le14$
+throughout $\Delta_{63}$ ($1\le j\le63$).
+\end{proposition}
+
+\begin{proof}
+Let $Q=(201/50)I-63J$ be the rational quadratic form on the ordered
+$241$-element basis. Symmetric fraction-free Schur elimination yields $217$
+positive pivots followed by a negative $218$th pivot. Setting $x_{218}=1$ and
+$x_j=0$ for $j>218$, and back-solving via the elimination multipliers, yields
+a rational vector with negative $Q$-value by completing squares. Dividing the
+coordinates by $s_i$, normalizing by the largest absolute value, and rounding
+at successive precisions $10^{10},10^{13},10^{16},10^{20},10^{30}$ produces
+at precision $10^{20}$ the $218$ nonzero integers $h_i$ of
+Appendix~\ref{app:coefficients} preserving $Q<0$. Direct exact integer and
+rational evaluation of $I(F)$ and $J(F)$ via
+Lemma~\ref{lem:simplex-integrals} (independently checked by the accompanying
+exact-arithmetic program) establishes \eqref{eq:certificate-bounds}.
+
+On $\Delta_{63}$, every basis factor satisfies $0\le s,P_d\le1$, so
+$|F(\mathbf t)|\le N_F^{-1}\sum_i|h_i|s_i=1$. Differentiating any basis
+monomial of weighted degree at most $14$ with respect to $t_j$ multiplies its
+supremum norm by at most its weighted degree, whence
+$|\partial_j F(\mathbf t)|\le14$. The extension of $F$ by zero outside
+$\Delta_{63}$ is controlled by the simplex-boundary jump estimate in
 Section~\ref{sec:sieve}.
+\end{proof}
 
 \section{A Siegel-free distribution engine at level \texorpdfstring{$1/2$}{1/2}}
 \label{sec:sieve}
@@ -305,19 +378,18 @@ where
  \left(\frac13+\frac3{2\log2}\right)\\
  &&&{}\cdot\frac{2+\log(\log2/\log(4/3))}{\log2}<50.
 \end{align*}
-The verifier proves these inequalities by rational logarithm, exponential, and
-arctangent enclosures. Broadbent--Kadiri--Lumley--Ng--Wilk
+Direct rational enclosures for the logarithm, exponential, and arctangent
+establish both numerical bounds $A_0<21/20$ and $c_{\rm AH}<50$.
+Broadbent--Kadiri--Lumley--Ng--Wilk
 \cite[Theorem~1 and Table~15]{Broadbent} give
 \begin{equation}\label{eq:BKLNW}
- |\vartheta(x)-x|\le\frac{x}{(\log x)^5}\quad(\log x\ge6000).
+ |\vartheta(x)-x|\le\frac{x}{(\log x)^5}\quad(\log x\ge6000),
 \end{equation}
-The last entry of the 6000 row of Table~15 is
-$2.4856\cdot10^{-2}<1$, which is the numerical input used in
-\eqref{eq:BKLNW}.
+since the $\log x\ge6000$ entry in \cite[Table~15]{Broadbent} is
+$2.4856\cdot10^{-2}<1$.
 
-For the zero-free input we use McCurley's theorem, with its constants and
-formulation checked through Bordignon's 2019 account
-\cite[Introduction and Theorem~1.1]{Bordignon}. If
+For the zero-free input we use McCurley's theorem~\cite[Theorem~1]{McCurley}
+(see also Bordignon~\cite[Introduction and Theorem~1.1]{Bordignon}). If
 $\Pi(s,q)=\prod_{\chi\bmod q}L(s,\chi)$, then in
 \[
  \Re s\ge1-\frac1{R_0\log\max\{q,q|\Im s|,10\}},
@@ -362,54 +434,67 @@ and $2000fx^{1/4}<\sqrt{x}/32$. Rearranging yields the stated lower bound.
 \subsection{Common exceptional conductor and small conductors}
 For the sieve window write $V=\log X$, $\ell=\log V$,
 $T_1=e^{\sqrt V}$, $\delta=1/(1000\sqrt V)$,
-$B_*=10^7$, $Q_0=V^{B_*}$, and $Q=X^{499/1000}$. Assume
+$B_*=10^7$, $Q_0=V^{B_*}$, and $Q=X^{499/1000}$, with $Z_X=4KX$. Assume
 \begin{equation}\label{eq:window-hyp}
  \ell\ge10^{12},\qquad
  \max\{8K,KW,W^2,N_0\}<V^{1/10},
 \end{equation}
-where $W$ and $N_0$ are defined below. Elementary comparisons give
+where $W$ and $N_0$ are defined in Section~\ref{subsec:selberg}. Elementary
+comparisons give
 \begin{align*}
  V>2^{10000},\quad \sqrt V\ge10^{10}\ell,\quad
  V^{1/20}\ge10^{15}\ell^2,\quad X^{-1/1000}\le V^{-10^{12}},
 \\
  e^{-\sqrt V/1000}\le V^{-10^{12}},\quad \log(2Z_X)\le2V.
 \end{align*}
-with $Z_X=4KX$.
 
-For two conductors $f\le Q_0$, their least common multiple is at most
-$T_1^2$. In $|\Im s|\le T_1$, McCurley's denominator is at most
+\begin{lemma}[Exceptional-conductor deletion]\label{lem:exceptional}
+Assume \eqref{eq:window-hyp}. Across all primitive characters $\chi$ of
+conductor $f\le Q_0$, the rectangle $\Re s\ge1-10\delta$, $|\Im s|\le T_1$
+contains at most one zero of $L(s,\chi)$; if present, it is a simple real zero
+of a real nonprincipal character whose conductor $f_{\mathrm{exc}}$ does not
+divide $N_0$. In particular, there exists $P\in\{1\}\cup\{p>w:p\nmid W\}$
+(taking $P=1$ when no exceptional zero exists, and a prime $P\mid f_{\mathrm{exc}}$
+with $P\nmid W$ otherwise) such that every primitive character $\chi$ of
+conductor $f\le Q_0$ with $(f,P)=1$ is zero-free in
+$\Re s\ge1-10\delta$, $|\Im s|\le T_1$.
+\end{lemma}
+
+\begin{proof}
+For any two conductors $f_1,f_2\le Q_0$, their least common multiple is at
+most $Q_0^2\le T_1^2$. In $|\Im s|\le T_1$, McCurley's denominator is at most
 $3R_0\sqrt V<100\sqrt V$, so the rectangle
-$\Re s\ge1-10\delta$, $|\Im s|\le T_1$ has at most one primitive
-exceptional zero across all these conductors. A real zero at $1$ is excluded
-by Lemma~\ref{lem:siegel-free} and the following derivative estimate.
-For $f\le N_0$ and $1-10\delta\le\sigma\le1$, truncate the series for
-$L'(s,\chi)$ at $2f$ and use summation by parts on the tail. Since
-$\log(2f)\le\ell$, $(2f)^{10\delta}<2$, and $\sigma\ge3/4$, this gives
-\[
- |L'(\sigma,\chi)|\le32(1+\log(2f))^2.
-\]
-Thus
-\[
- 10\delta\,32(1+\log(2N_0))^2
- <2^{-35}N_0^{-2},
-\]
-by \eqref{eq:window-hyp} and the displayed elementary comparisons. Hence
-$L(\sigma,\chi)>0$ on this real interval for all such conductors.
+$\Re s\ge1-10\delta$, $|\Im s|\le T_1$ contains at most one primitive
+exceptional zero across all conductors $f\le Q_0$, and if present it is real,
+simple, and belongs to a nonprincipal real character.
 
-The odd part of the conductor of a primitive real character is square-free,
-and its $2$-part divides $8$: every odd integer congruent to $1$ modulo $8$
-is a square, with roots lifted one binary digit at a time. If an exceptional
-conductor had all prime factors dividing $W$, it would divide $N_0$, contrary
-to the preceding lower bound. Choose one exceptional prime factor $P\nmid W$
-if an exceptional character exists, and set $P=1$ otherwise. Then $P>w$ when
-$P>1$. Put
+To exclude conductors $f\le N_0$, let $1-10\delta\le\sigma\le1$, truncate the
+Dirichlet series for $L'(s,\chi)$ at $2f$, and apply summation by parts on
+the tail. Since $\log(2f)\le\ell$, $(2f)^{10\delta}<2$, and $\sigma\ge3/4$,
+this yields $|L'(\sigma,\chi)|\le32(1+\log(2f))^2$. By
+\eqref{eq:window-hyp} and the displayed elementary comparisons,
+\[
+ 10\delta\cdot 32(1+\log(2N_0))^2 < 2^{-35}N_0^{-2} < L(1,\chi)
+\]
+by Lemma~\ref{lem:siegel-free}, so $L(\sigma,\chi)>0$ on $[1-10\delta,1]$
+for every $f\le N_0$.
+
+Finally, the odd part of the conductor of a primitive real character is
+square-free and its $2$-part divides~$8$ (since every odd integer congruent
+to $1\pmod 8$ is a $2$-adic square). If an exceptional conductor had all prime
+factors dividing $W$, it would divide $N_0$, contradicting the exclusion above.
+Hence we may select a prime factor $P\nmid W$ of $f_{\mathrm{exc}}$ (so
+$P>w$), and set $P=1$ when no exceptional zero exists.
+\end{proof}
+
+With $P$ as in Lemma~\ref{lem:exceptional}, put
 \[
  W_d=WP,\qquad \sigma_0=\frac{\varphiD(W_d)}{W_d}
  =\frac{\varphiD(W)}W\left(1-\frac1P\right),
 \]
-where the last factor is interpreted as $1$ when $P=1$. The progression
-variable is always restricted by $r\equiv0\pmod W$, and the moduli in the
-distribution sum are coprime to $P$.
+interpreting the last factor as~$1$ when $P=1$. Throughout, the progression
+variable is restricted to $r\equiv0\pmod W$, and all sieve moduli are coprime
+to~$P$.
 
 \subsection{An explicit endpoint Bombieri--Vinogradov estimate}
 For $q\le Q$, define
@@ -417,65 +502,82 @@ For $q\le Q$, define
  E(q)=\max_{(a,q)=1}\sup_{X\le u\le v\le Z_X}
  \left|\vartheta((u,v];q,a)-\frac{\vartheta(v)-\vartheta(u)}{\varphiD(q)}\right|.
 \]
-For a small primitive conductor $f\le Q_0$, a disk centered at
-$1+2\delta+it$ with radius $8\delta$ lies in the zero-free rectangle.
-The partial-sum estimate gives $|L(z,\chi)|\le e^{3\sqrt V}$ there, while
-the Euler product at the center gives
-$|\log L(1+2\delta+it,\chi)|\le\log(1+1/(2\delta))\le\sqrt V$.
-The Borel--Carath\'eodory estimate followed by Cauchy's formula yields
-$|L'/L|\le12000V<V^2$ in the smaller disk.
 
-Let $\Psi_1(y,\chi)=\sum_{m\le y}(y-m)\Lambda(m)\chi(m)$. Perron's formula
-with kernel $y^{s+1}/(s(s+1))$, moved from $1+1/V$ to $1-\delta$ at height
-$T_1/2$, gives
+\begin{proposition}[Explicit Siegel-free endpoint Bombieri--Vinogradov bound]\label{prop:bv-endpoint}
+Assume \eqref{eq:window-hyp} and let $P$ be as in Lemma~\ref{lem:exceptional}.
+Then
+\begin{equation}\label{eq:BV-endpoint}
+ \sum_{\substack{q\le Q\\(q,P)=1}}E(q)\le XV^{-5000000}.
+\end{equation}
+Moreover, for any $B_i=A_iW$ satisfying $B_iR^2\le Q$, summing over
+square-free $D$ with $(D,WP)=1$ and $B_iD\le Q$ yields
+\begin{equation}\label{eq:weighted-BV}
+ \sum_D(3k)^{\omega(D)}E(B_iD)
+ \le\frac{X}{\varphiD(B_i)V^{1000000}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a primitive character $\chi$ of conductor $f\le Q_0$ with $(f,P)=1$, the
+disk centered at $1+2\delta+it$ ($|t|\le T_1/2$) of radius $8\delta$ lies in
+the zero-free rectangle of Lemma~\ref{lem:exceptional}. The partial-sum
+estimate gives $|L(z,\chi)|\le e^{3\sqrt V}$ on this disk, while the Euler
+product at the center gives
+$|\log L(1+2\delta+it,\chi)|\le\log(1+1/(2\delta))\le\sqrt V$. The
+Borel--Carath\'eodory theorem followed by Cauchy's integral formula gives
+$|L'/L|\le12000V<V^2$ on the concentric disk of radius $4\delta$.
+
+Set $\Psi_1(y,\chi)=\sum_{m\le y}(y-m)\Lambda(m)\chi(m)$. Shifting the line of
+integration in Perron's formula with kernel $y^{s+1}/(s(s+1))$ from
+$\Re s=1+1/V$ to $\Re s=1-\delta$ at height $T_1/2$ yields
 \[
  |\Psi_1(y,\chi)|\le1000y^2V^2(T_1^{-1}+e^{-\sqrt V/1000})
- \le y^2V^{-100B_*}.
+ \le y^2V^{-100B_*},
 \]
-Here the two original vertical tails and the horizontal sides contribute at
-most $144y^2V^2/T_1$ and $72y^2V^2/T_1^2$, and the new vertical integral has
-kernel norm at most $6$. Taking the forward difference with
+where the two vertical tails and horizontal segments contribute at most
+$144y^2V^2/T_1$ and $72y^2V^2/T_1^2$, and the shifted vertical integral has
+kernel $L^1$-norm at most $6$. Taking the forward difference with step
 $h_y=yV^{-10B_*}\ge1$ gives, uniformly for $X\le y\le Z_X$,
 \begin{equation}\label{eq:small-psi}
  |\psi(y,\chi)|\le yV^{-9B_*}.
 \end{equation}
 
-Group the remaining primitive conductors into blocks $U<f\le2U$, with
-$U=2^jQ_0$. Apply \eqref{eq:AH} with $x=Z_X$ and $Q'=2U$. The bound
-$c_{\rm AH}<50$ and the conductor weights give a block contribution at most
+Group the remaining primitive conductors into dyadic blocks $U<f\le2U$ with
+$U=2^jQ_0$, and apply \eqref{eq:AH} with $x=Z_X$ and $Q'=2U$. Using
+$c_{\rm AH}<50$ and the conductor weights, each block contributes at most
 \[
  3400V^2(\log Z_X)^{7/2}
  \left(\frac{Z_X}{U}+Z_X^{1/2}U+Z_X^{2/3}\sqrt U+Z_X^{5/6}\right).
 \]
-The block count is at most $2V$ and $\sum U^{-1}\le2V^{-B_*}$. Since
+There are at most $2V$ blocks and $\sum U^{-1}\le2V^{-B_*}$. Since
 $2\alpha+1/1000=499/1000$, the last three terms are bounded by
-$4KX^{999/1000}$. Adding small conductors, inducing primitive characters,
-and removing prime powers gives
-\begin{align}\label{eq:BV-endpoint}
+$4KX^{999/1000}$. Combining \eqref{eq:small-psi} with the dyadic blocks,
+inducing primitive characters, and removing prime-power contributions gives
+\begin{align*}
  \sum_{\substack{q\le Q\\(q,P)=1}}E(q)
  &\le 8V^{B_*+2}Z_XV^{-9B_*}
  +2\cdot10^6(4K)V^7(XV^{-B_*}+3X^{999/1000})\\
  &\qquad +2Q(8+16\sqrt{Z_X})V^2
- \\&\le XV^{-5000000}.
-\end{align}
-This is an endpoint supremum estimate, so both endpoints are already covered.
+ \le XV^{-5000000},
+\end{align*}
+which is \eqref{eq:BV-endpoint} (an endpoint supremum bound, covering both
+interval endpoints simultaneously).
 
-For $B_i=A_iW$, one has $B_iR^2\le Q$. On square-free $D$ with
-$(D,WP)=1$, $B_iD\le Q$, estimate \eqref{eq:BV-endpoint} gives an unweighted
-sum at most $X/(\varphiD(B_i)V^{4000000})$. Direct counting also gives
-$E(q)\le4Z_X\log Z_X/\varphiD(q)$. Put $a=2(3k)^2$. Distributing prime
-factors among $a$ labelled slots and using $D/\varphiD(D)\le2^{\omega(D)}$
+For \eqref{eq:weighted-BV}, restricting \eqref{eq:BV-endpoint} to multiples of
+$B_i$ bounds the unweighted sum over $D$ by
+$X/(\varphiD(B_i)V^{4000000})$. On the other hand, trivial counting gives
+$E(q)\le4Z_X\log Z_X/\varphiD(q)$. Setting $a=2(3k)^2$, distributing prime
+factors among $a$ labelled slots, and using $D/\varphiD(D)\le2^{\omega(D)}$
 yields
 \[
  \sum_D(3k)^{2\omega(D)}E(B_iD)
  \le\frac{4Z_X\log Z_X}{\varphiD(B_i)}(1+\log Q)^a
  \le\frac{XV^{1620002}}{\varphiD(B_i)}.
 \]
-Cauchy--Schwarz therefore gives the weighted bound
-\begin{equation}\label{eq:weighted-BV}
- \sum_D(3k)^{\omega(D)}E(B_iD)
- \le\frac{X}{\varphiD(B_i)V^{1000000}}.
-\end{equation}
+Applying Cauchy--Schwarz to the unweighted and $L^2$-weighted sums gives
+\eqref{eq:weighted-BV}.
+\end{proof}
+
 By \eqref{eq:BKLNW}, on
 $I_i'=(A_iX+1,A_i(1+\eta)X+1]$ with $\eta=10^{-4}$,
 \begin{equation}\label{eq:theta-interval}
@@ -484,19 +586,28 @@ $I_i'=(A_iX+1,A_i(1+\eta)X+1]$ with $\eta=10^{-4}$,
  \qquad \log Z_X\le(1+10^{-7})V.
 \end{equation}
 
-\subsection{Finite Selberg weights and local diagonalization}
-Take $c_0<\cdots<c_{k-1}$, $k=63$, let $K=\lcm(c_i)$, and assume
+\subsection{Finite Selberg weights and local diagonalization}\label{subsec:selberg}
+Take integers $c_0<\cdots<c_{k-1}$ with $k=63$, let $K=\lcm(c_i)$, and assume
 $c_j-c_i\mid c_i$ for all $i<j$. Set
 \[
  A_i=K/c_i,\quad L_i(r)=A_ir+1,\quad
- W=\lcm(\rad K,\prod_{p\le w}p),\quad
+ W=\lcm\Bigl(\rad K,\prod_{p\le w}p\Bigr),\quad
  N_0=8\rad(K)\prod_{p\le w}p,
 \]
-with $w=10^{12}$ and $\alpha=249/1000$. Then
-$\lg\prod_{p\le w}p<2w$. Put $R=X^\alpha$ and
-$L_R=\log R=\alpha V$. For a positive integer vector $\mathbf u$, let
-$\mathbf t(\mathbf u)=(\log u_j/L_R)_j$. A star indicates that the product
-of all coordinates is square-free and coprime to $WP$. Define
+with $w=10^{12}$ and $\alpha=249/1000$. Then $\lg\prod_{p\le w}p<2w$.
+
+\begin{proposition}[Sieve-window prime pair existence]\label{prop:sieve-window}
+Assume \eqref{eq:window-hyp} holds for the parameters above, and set
+$\eta=10^{-4}$. Then there exists an integer $r\in(X,(1+\eta)X]$ with
+$r\equiv0\pmod W$ such that at least two of the linear forms
+$L_0(r),\ldots,L_{k-1}(r)$ are simultaneously prime.
+\end{proposition}
+
+\begin{proof}
+Put $R=X^\alpha$ and $L_R=\log R=\alpha V$. For a positive integer vector
+$\mathbf u$, let $\mathbf t(\mathbf u)=(\log u_j/L_R)_j$. A star indicates
+that the product of all coordinates is square-free and coprime to $WP$. Using
+the certificate $F$ of Proposition~\ref{prop:poly-cert}, define
 \begin{align}
  \lambda_{\mathbf d}&=\left(\prod_j\mu(d_j)d_j\right)
  \sum_{\substack{d_j\mid u_j\ \forall j}}^{*}
@@ -504,25 +615,30 @@ of all coordinates is square-free and coprime to $WP$. Define
  w_r&=\left(\sum_{d_j\mid L_j(r)\ \forall j}\lambda_{\mathbf d}\right)^2.
  \label{eq:selberg-weight}
 \end{align}
-Nonzero labels satisfy $\prod_jd_j\le R$.
+Nonzero labels satisfy $\prod_jd_j\le R$. Define the weighted moments
+\[
+ S_0=\sum_{\substack{X<r\le(1+\eta)X\\W\mid r}}w_r,\qquad
+ S_i=\sum_{\substack{X<r\le(1+\eta)X\\W\mid r\\L_i(r)\text{ prime}}}
+ (\log L_i(r))\,w_r.
+\]
 
-After expanding the square, write $D=\lcm(d_1,\ldots,d_k,e_1,\ldots,e_k)\le R^2$.
-If a prime assigns two distinct roots, that term vanishes. Otherwise the
-zero-th moment has one residue class modulo $WD$, with counting error at
-most $1$. In the $i$th prime moment, $d_ie_i>1$ forces a zero term since
-$L_i(r)>X>R$. For the remaining terms the prime variable is $A_ir+1$ and
-lies in one reduced class modulo $B_iD$. The total endpoint error is bounded
-by \eqref{eq:weighted-BV}.
+After expanding the square in $w_r$, write
+$D=\lcm(d_1,\ldots,d_k,e_1,\ldots,e_k)\le R^2$. If a prime assigns two
+distinct roots, that term vanishes. Otherwise the zeroth moment selects one
+residue class modulo $WD$, with counting error at most $1$. In the $i$th
+prime moment, $d_ie_i>1$ forces a zero term since $L_i(r)>X>R$; for the
+remaining terms the prime variable $A_ir+1$ lies in one reduced residue class
+modulo $B_iD$, whose endpoint error is bounded by \eqref{eq:weighted-BV}.
 
 For $p\nmid WP$, put $q_p=1/(p-1)$. The local distribution is diagonalized
 as $U_p=K_pD_p^{-1}$, where $D_p$ is the product of the one-coordinate
 factors $1+q_pT_{p,j}$ and $K_p$ is the exact local second-moment measure.
-The coefficients, for zero-th moment and the $i$th prime moment respectively,
-are
+Averaging $q_p(1-p\1_{r=\mathrm{root}_j})$ over residue classes gives the
+local coefficients for the zeroth moment and the $i$th prime moment:
 \[
 \begin{array}{c|cc}
 \toprule
-\text{positions of }p&\text{zero-th moment}&i\text{th prime moment}\\
+\text{positions of }p&\text{zeroth moment}&i\text{th prime moment}\\
 \midrule
 \text{one side at }i&0&q_p\\
 \text{one side at }j\ne i&0&-q_p^2\\
@@ -533,10 +649,8 @@ are
 \bottomrule
 \end{array}
 \]
-These identities follow by averaging
-$q_p(1-p\1_{r=\mathrm{root}_j})$ over residue classes. If the exceptional
-prime $P$ is deleted, neither sieve label contains $P$, so its local factor
-is exactly $1$.
+When the exceptional prime $P>1$ is deleted, neither sieve label contains $P$,
+so its local factor is identically~$1$.
 
 Let
 \[
@@ -544,42 +658,40 @@ Let
  \frac{\mu^2(j)}{\varphiD(j)}.
 \]
 Writing the summand as the convolution of $1/j$ with a multiplicative
-function gives
+function whose local factor is $1+(z-z^2)/(p(p-1))$ at good primes and
+$1-z/p$ at bad primes, the absolute quarter-moment of the good factors is at
+most $e^8<2^{16}$ and the bad factors contribute at most $2W$. Harmonic-sum
+comparison therefore gives
 \begin{equation}\label{eq:G0}
  |G_0(x)-\sigma_0\log x|\le D_1=2^{20}W.
 \end{equation}
-At good primes its local polynomial is
-$1+(z-z^2)/(p(p-1))$, and at bad primes it is $1-z/p$. The absolute
-quarter-moment of the good factors is at most $e^8<2^{16}$ and the bad
-factors contribute at most $2W$, proving \eqref{eq:G0} by harmonic-sum
-comparison.
 
-Put $B_R=\sigma_0L_R$. Since $\sigma_0\ge1/(2W)$, the hypotheses imply
-$D_1/B_R<V^{-1/2}$ and $G_0(R)\le2B_R\le V$. The normalized cumulative
+Put $B_R=\sigma_0L_R$. Since $\sigma_0\ge1/(2W)$, \eqref{eq:window-hyp}
+implies $D_1/B_R<V^{-1/2}$ and $G_0(R)\le2B_R\le V$. Thus the normalized
 measure $G_0(e^{L_Rt})/B_R$ differs from Lebesgue measure by at most
-$D_1/B_R$. The restrictions of $F$ and $|F|$ to translated simplex sections
-are $28$-Lipschitz, their total jump is at most $2$, and their endpoint
-values are at most $1$. Stieltjes summation therefore costs at most
-$34D_1/B_R$ per variable. For $d=k$ variables in the zero-th moment and
-$d=k+1$ in a prime moment, the combined error is
+$D_1/B_R$. By Proposition~\ref{prop:poly-cert}, the restrictions of $F$ and
+$|F|$ to translated simplex sections are $28$-Lipschitz, have total jump at
+most~$2$, and have endpoint values at most~$1$. Stieltjes summation therefore
+costs at most $34D_1/B_R$ per variable. For $d=k$ variables in the zeroth
+moment and $d=k+1$ in a prime moment, the combined discretization error is
 \[
  d2^{d-1}34D_1/B_R<10^{-10}I(F).
 \]
-The exact Lebesgue limits are $I$ and $J$. Arbitrary nonnegative coordinate
-translations have absolute integral at most $I$, by Cauchy--Schwarz.
+The exact Lebesgue limits are $I(F)$ and $J(F)$, and arbitrary nonnegative
+coordinate translations have absolute integral at most $I(F)$ by
+Cauchy--Schwarz.
 
-The local measure expansion gives
+From the local coefficient table above,
 \[
  \|K_p-1-q_p\sum_{j=1}^dT_{p,j}\|_1\le8(k+1)^2q_p^2,
  \qquad \|D_p^{-1}\|_1\le2,
 \]
-and hence
-$\|U_p-1\|_1\le20(k+1)^2q_p^2$. Summing
+whence $\|U_p-1\|_1\le20(k+1)^2q_p^2$. Summing
 $\sum_{p>w}(p-1)^{-2}\le2/(w-1)$ yields
 \[
  \left\|\prod_pU_p-1\right\|_1\le\frac{80(k+1)^2}{w-1}.
 \]
-Combining this diagonalization with the discretization error gives
+Combining this diagonalization bound with the discretization error gives
 \begin{equation}\label{eq:local-main}
  \left|\frac{\mathcal M_0}{B_R^k}-I\right|\le10^{-6}I,
  \qquad
@@ -587,36 +699,36 @@ Combining this diagonalization with the discretization error gives
 \end{equation}
 
 Finally, $|\lambda_{\mathbf d}|\le V^{k+3}$ and the number of labels is at
-most $R(1+\log R)^{k-1}$. The zero-th moment rounding error is at most
+most $R(1+\log R)^{k-1}$, so the zeroth-moment rounding error is at most
 $R^2V^{4k+6}\le XV^{-100}$. For a fixed $D$, at most $(3k)^{\omega(D)}$
 prime-compatible arrangements occur. Equations \eqref{eq:weighted-BV} and
-\eqref{eq:theta-interval} therefore give
+\eqref{eq:theta-interval} therefore yield
 \[
  \left|S_0-\frac{\eta X}{W}\mathcal M_0\right|\le XV^{-100},
  \qquad
  \left|S_i-\frac{\vartheta(I_i')}{\varphiD(B_i)}\mathcal M_i\right|
- \le XV^{-100}/\varphiD(B_i).
+ \le\frac{XV^{-100}}{\varphiD(B_i)}.
 \]
-Set $U=\eta XB_R^k/W$. After normalization, both total errors are at most
+Set $U=\eta XB_R^k/W$. After normalization, both error terms are at most
 $10^{-8}$. Since $\varphiD(B_i)=A_i\varphiD(W)$,
 \[
  \frac{A_iWB_R}{V\varphiD(B_i)}=\alpha\left(1-\frac1P\right),
 \]
-with factor $1$ if $P=1$. Thus
+with factor~$1$ if $P=1$. Using \eqref{eq:local-main} and the exact
+certificate \eqref{eq:certificate-bounds}, we obtain
 \[
  \frac{S_0}{UI}\le1+10^{-6}+10^{-8},
 \]
 whereas
-\[
- \frac{\sum_iS_i}{VUI}
- \ge\alpha(1-1/w)(1-10^{-7})(201/50-k10^{-6})-10^{-8}
- >(1+10^{-7})(1+10^{-6}+10^{-8}).
-\]
-The final comparison is rational and follows from the exact certificate
-\eqref{eq:certificate-bounds}. If at most one $L_i(r)$ were prime for each
-$r$, then $\sum_iS_i\le(\log Z_X)S_0$, contradicting
-$\log Z_X\le(1+10^{-7})V$. This proves the sieve-window theorem under
-\eqref{eq:window-hyp}.
+\begin{align*}
+ \frac{\sum_{i=0}^{k-1}S_i}{VUI}
+ &\ge\alpha\left(1-\frac1w\right)(1-10^{-7})\left(\frac{201}{50}-k10^{-6}\right)-10^{-8}\\
+ &>(1+10^{-7})(1+10^{-6}+10^{-8}).
+\end{align*}
+If at most one $L_i(r)$ were prime for every $r\in(X,(1+\eta)X]$ with
+$W\mid r$, then $\sum_iS_i\le(\log Z_X)S_0$, contradicting
+$\log Z_X\le(1+10^{-7})V$ from \eqref{eq:theta-interval}.
+\end{proof}
 
 \section{Geometric and equispaced quadratic-CRT templates}
 \label{sec:crt}
@@ -649,6 +761,19 @@ The first CRT chooses $T$ and makes the second system compatible. CRT systems
 are combined using least nonnegative representatives.
 
 \subsection{The large-base template}
+\begin{proposition}[Large-base divisibility template]\label{prop:large-base-crt}
+For any strictly increasing integers $1\le q_0<\cdots<q_{k-1}\le2^H$ with
+$k=63$, there exist $T>10^6\max_i b_i$ and positive integers
+$c_0<\cdots<c_{k-1}$ given by \eqref{eq:template-c} satisfying
+$c_j-c_i\mid c_i$ for all $i<j$, \eqref{eq:template-size}, and
+\begin{align}\label{eq:power-template-bound}
+ \lg K&<D_{\rm pow}H+B_{\rm pow},\\
+ D_{\rm pow}&=28412857872867825,\qquad
+ B_{\rm pow}=40917667398878277.
+\end{align}
+\end{proposition}
+
+\begin{proof}
 Set $B_H=2^{H+2}A\lcm_h l_h$ and $b_i=B_H^i$. For a fixed right endpoint
 $j$, the slopes $v_h/l_h$ of edges ending at $j$ are separated from slopes
 with an earlier right endpoint by the bounds
@@ -677,37 +802,63 @@ $u=v_p(B_H)>0$. For $h=(i,j)$,
 \]
 Therefore $v_p(z_i)=v_p(\Delta_h)=iu$, so $t=0$ satisfies all prime-power
 congruences at $p$. If $p\nmid B_H$ divides two edge differences, it divides
-the corresponding determinant and was handled by the first CRT. Otherwise
-it occurs in at most one edge difference, whose prime-power congruence is
-compatible on its own. This proves the second CRT is solvable.
+the corresponding determinant and was handled by the first CRT; otherwise it
+occurs in at most one edge difference, whose prime-power congruence is
+compatible on its own. Thus the second CRT \eqref{eq:template-c} is solvable.
 
-Since $\operatorname{bitlength}(A)=2812$, one may take
+Since $\operatorname{bitlength}(A)=2812$, we may take
 \[
  u=(E_k+1)H+2814,
  \quad u_T=ku+D_E(H+(k-1)u)+21,
  \quad u_z=u_T+H+2.
 \]
 The product of the primes entering the first CRT divides the product of the
-nonzero edge determinants. Consequently $T<2^{u_T}$ and $z_i<2^{u_z}$.
-Equations \eqref{eq:template-c}--\eqref{eq:template-size} imply
-\begin{align}\label{eq:power-template-bound}
- \lg K&<D_{\rm pow}H+B_{\rm pow},\\
- D_{\rm pow}&=28412857872867825,\qquad
- B_{\rm pow}=40917667398878277.
-\end{align}
+nonzero edge determinants, whence $T<2^{u_T}$ and $z_i<2^{u_z}$. Equations
+\eqref{eq:template-c}--\eqref{eq:template-size} then give
+\eqref{eq:power-template-bound}.
+\end{proof}
 
 \subsection{A smaller offset template}
+\begin{proposition}[Compressed quadratic-CRT divisibility templates]\label{prop:compressed-crt}
+Let $k=63$ and $1\le q_0<\cdots<q_{k-1}\le2^H$ (or $q_i=i$ for $0\le i<k$).
 Define pairwise coprime moduli
 \[
  L=\prod_{p\le k}p^{1+\lfloor(k-1)/(p-1)\rfloor},\quad
  M_0=\prod_{\substack{k<p\le E_k\\p\nmid\prod_hl_h}}p,\quad
  M_1=\prod_{\substack{p>k\\p\mid\prod_hl_h}}p,\quad D=LM_1.
 \]
-For $p\le k$, write $i=u_i(p)(p-1)+v_i(p)$ with
-$0\le v_i(p)<p-1$ and assign to vertex $i$ the tag
-$p^{u_i(p)}(v_i(p)+1)$. For $p\mid M_1$ assign tag $i+1$. Let
-$r_i\in[0,D)$ be the unique CRT solution for which $q_i+M_0r_i$ equals
-the required tag modulo each relevant prime power. Set
+There exist $T>10^6\max_i b_i$ and positive integers $c_0<\cdots<c_{k-1}$
+satisfying $c_j-c_i\mid c_i$ for all $i<j$ and \eqref{eq:template-size}, such
+that whenever $M_1\le2^{aH}$,
+\begin{equation}\label{eq:compressed-bound}
+ \lg K<kE_k\{a+1+D_E(a+5)\}H
+ +k\{E_k[u_A+u_L+D_E(u_L+5)+31]+2\},
+\end{equation}
+with $u_A=2812$ and $u_L=383$. In particular:
+\begin{enumerate}
+\item For arbitrary integer targets in $[1,2^H]$,
+\[
+ \lg K<D_{\rm all}H+B,\qquad
+ D_{\rm all}=459206226916542,\quad B=90997293124836.
+\]
+\item For geometric targets $q_i=2^{e_i}$ with $0\le e_0<\cdots<e_{k-1}\le H$,
+\begin{equation}\label{eq:geometric-bound}
+ \lg K<D_{\rm geo}H+B,
+ \qquad D_{\rm geo}=233824620920751.
+\end{equation}
+\item For the equispaced targets $q_i=i$ ($0\le i<k$), one has
+$u_{\det}=417$, $u_T=794858416$, $u_c=1552358500121$, and
+\begin{equation}\label{eq:equispaced-bound}
+ \lg K<ku_c=K_0=97798585507623.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $p\le k$, write $i=u_i(p)(p-1)+v_i(p)$ with $0\le v_i(p)<p-1$ and assign
+to vertex $i$ the tag $p^{u_i(p)}(v_i(p)+1)$. For $p\mid M_1$ assign tag
+$i+1$. Let $r_i\in[0,D)$ be the unique CRT solution for which $q_i+M_0r_i$
+equals the required tag modulo each relevant prime power. Set
 \[
  f(q)=4(4Q_b^2q^2+q^3),\qquad
  \widetilde b_i=r_i+Df(q_i),\qquad b_i=q_i+M_0\widetilde b_i,
@@ -715,168 +866,154 @@ the required tag modulo each relevant prime power. Set
 where $Q_b$ bounds all targets.
 
 For $x<y$, the secant slope of $f$ is
-\[
- 4\{4Q_b^2(x+y)+x^2+xy+y^2\}.
-\]
-For two distinct unordered endpoint pairs with different endpoint sums, the
-first term in braces differs by at least $4Q_b^2$, whereas the remaining
-term differs by at most $3Q_b^2$. When the endpoint sums agree, the endpoint
-products differ and $x^2+xy+y^2=(x+y)^2-xy$. Hence these secant slopes are
-distinct and differ by at least $4$. The perturbations
-$(r_j-r_i)/(Dl_h)\in(-1,1)$ preserve distinctness and positivity. Thus the
-offsets are increasing and all $v_h/l_h$ are distinct.
+$4\{4Q_b^2(x+y)+x^2+xy+y^2\}$. For two distinct unordered endpoint pairs with
+different endpoint sums, the first term in braces differs by at least
+$4Q_b^2$, whereas the remaining term differs by at most $3Q_b^2$. When the
+endpoint sums agree, the endpoint products differ and
+$x^2+xy+y^2=(x+y)^2-xy$. Hence these secant slopes are distinct and differ by
+at least~$4$. The perturbations $(r_j-r_i)/(Dl_h)\in(-1,1)$ preserve
+distinctness and positivity, so the offsets $b_i$ are strictly increasing and
+all edge slopes $v_h/l_h$ are distinct.
 
-Require $M_0D\mid T$. For each $p\nmid M_0D$ dividing a nonzero reduced
-edge determinant, choose $T\pmod p$ outside the edge roots. Here $p>E_k$
-and each edge has at most one forbidden class. At $p\mid M_0$,
+Require $M_0D\mid T$. For each $p\nmid M_0D$ dividing a nonzero reduced edge
+determinant, choose $T\pmod p$ outside the edge roots; here $p>E_k$ and each
+edge has at most one forbidden class. At $p\mid M_0$,
 $\Delta_{ij}\equiv l_{ij}\not\equiv0\pmod p$. At $p\mid M_1$,
 $\Delta_{ij}\equiv j-i\not\equiv0\pmod p$. For $p\le k$, the tags give
 $v_p(z_i)=u_i(p)$; if two exponents are equal their unit parts differ, so
 $v_p(z_j-z_i)=u_i(p)$, and if they differ the same valuation follows by
-subtraction. Thus $t=0$ satisfies the second CRT at all these primes. The
-determinant condition handles primes outside $M_0D$, proving compatibility.
+subtraction. Thus $t=0$ satisfies the second CRT at all primes dividing
+$M_0D$, while the determinant condition handles all remaining primes, proving
+compatibility.
 
-For arbitrary targets bounded by $2^H$, if $M_1\le2^{aH}$ the bit-length
-calculation gives
+If $M_1\le2^{aH}$, the bit-length calculation gives
 \begin{align*}
  u_{\widetilde b}&=(a+4)H+u_L+5,&u_{\det}&=H+u_{\widetilde b},\\
  u_T&=u_A+aH+u_L+D_Eu_{\det}+30,&u_z&=u_T+H+1,
 \end{align*}
-where $u_A=2812$ and $u_L=383$. It follows that
-\begin{equation}\label{eq:compressed-bound}
- \lg K<kE_k\{a+1+D_E(a+5)\}H
- +k\{E_k[u_A+u_L+D_E(u_L+5)+31]+2\}.
-\end{equation}
-For arbitrary integer point sets, take $a=E_k$, obtaining
-\[
- \lg K<D_{\rm all}H+B,\qquad
- D_{\rm all}=459206226916542,\quad B=90997293124836.
-\]
-For geometric targets $q_i=2^{e_i}$, the odd prime factors of each gap
-divide $2^{e_j-e_i}-1$. Since each successive exponent difference
+which implies \eqref{eq:compressed-bound}. Taking $a=E_k$ yields the arbitrary
+target bound~(1). For geometric targets $q_i=2^{e_i}$, the odd prime factors
+of each gap divide $2^{e_j-e_i}-1$; since each successive exponent difference
 $e_i-e_{i-1}$ occurs in $i(k-i)$ gaps,
 \[
  M_1\le2^{\sum_{i=1}^{k-1}i(k-i)(e_i-e_{i-1})}
- \le2^{\lfloor k^2/4\rfloor H}.
+ \le2^{\lfloor k^2/4\rfloor H},
 \]
-Taking $a=\lfloor k^2/4\rfloor=992$ in
-\eqref{eq:compressed-bound} gives
-\begin{equation}\label{eq:geometric-bound}
- \lg K<D_{\rm geo}H+B,
- \qquad D_{\rm geo}=233824620920751.
-\end{equation}
-
-For the equispaced targets $q_i=i$, one has $M_1=1$ and
-$M_0=\prod_{k<p\le E_k}p$. Put
-$U_b=L(f(k-1)+1)$. The exact bit-length bounds are
-\begin{align*}
- u_{\det}&=417,\qquad u_T=794858416,\\
- u_c&=1552358500121,\qquad \lg K<ku_c=K_0=97798585507623.
-\end{align*}
-These bounds supply the fixed-template constant used for positive density.
+so taking $a=\lfloor k^2/4\rfloor=992$ yields \eqref{eq:geometric-bound}.
+Finally, for $q_i=i$, we have $M_1=1$, $M_0=\prod_{k<p\le E_k}p$, and
+$U_b=L(f(k-1)+1)$, giving the exact bit-length bounds in~(3).
+\end{proof}
 
 \section{Transfer to bad blocks and proof of the density theorems}
 \label{sec:transfer}
 
 \subsection{Two prime values force a continuous excluded interval}
-Suppose the sieve window supplies two prime values on an edge $i<j$,
-$p_i=A_ir+1$ and $p_j=A_jr+1$. With $\Delta=c_j-c_i$, the template
-congruences give
+\begin{lemma}[Continuous interval exclusion]\label{lem:continuous-exclusion}
+Suppose the sieve window supplies two prime values $p_i=A_ir+1$ and
+$p_j=A_jr+1$ on an edge $i<j$. With $\Delta=c_j-c_i$, define
 \begin{equation}\label{eq:b-values}
  b=\frac{Kr+c_i}{\Delta}=\frac{c_i}{\Delta}p_i,
  \qquad b+1=\frac{Kr+c_j}{\Delta}=\frac{c_j}{\Delta}p_j.
 \end{equation}
-Assume $b>10^4$ and $p_i,p_j>J_0J_0!$, where $J_0=4C^*$. For
-$b+1\le M\le\lceil\e(b+1)\rceil$ we have $M<4b$, so
-$M/p_i,M/p_j\le J_0$.
-
-If any chosen denominator is divisible by one of $p_i,p_j$, it has the form
-$up$ with $1\le u\le J_0<p$. Multiply a proposed reciprocal identity by
-$pJ_0!$ and reduce modulo $p$ in the localization at denominators coprime
-to $p$. The sum of the terms divisible by $p$ would require
-$\sum_{up\text{ chosen}}J_0!/u\equiv0\pmod p$. A nonempty such sum is a
-positive integer at most $J_0J_0!<p$, a contradiction. Thus the denominator
-set omits $b$, $b+1$, and every in-range multiple $2b$. If $M=b+1$ this
-already contradicts the endpoint condition. If $M>b+1$ and $a\le b+1$,
-the sequence must cross two consecutive omitted integers, contradicting its
-gap bound. Hence $a\ge b+2$.
-
-If $M<2b$, the selected reciprocal sum is strictly less than
-$\log(M/(b+1))<1$. If $M\ge2b$, the omitted term $1/(2b)$ gives the strict
-bound
-\[
- \sum_{d_j\le M}\frac1{d_j}
- <\log\frac{M}{b+1}-\frac1{2b}
- \le1+\frac1{\e(b+1)}-\frac1{2b}<1.
-\]
-This also covers the rounded endpoint. Therefore
+If $b>10^4$ and $p_i,p_j>J_0J_0!$, where $J_0=4C^*$, then
 \begin{equation}\label{eq:continuous-exclusion}
  [b+1,\lceil\e(b+1)\rceil]\cap\mathbb Z\subseteq\Ecal.
 \end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $b+1\le M\le\lceil\e(b+1)\rceil$. Then $M<4b$, so
+$M/p_i,M/p_j\le J_0$. Suppose for contradiction that
+$\sum_{m=1}^{\ell}1/d_m=1$ with $2\le a=d_1<\cdots<d_\ell=M$ and
+$d_{m+1}-d_m\le2$. If any chosen denominator is divisible by
+$p\in\{p_i,p_j\}$, it has the form $up$ with $1\le u\le J_0<p$. Multiplying
+the reciprocal identity by $pJ_0!$ and reducing modulo $p$ in
+$\mathbb Z_{(p)}$ yields $\sum_{up\text{ chosen}}J_0!/u\equiv0\pmod p$. Any
+nonempty such sum is a positive integer at most $J_0J_0!<p$, a contradiction.
+Thus the denominator set omits $b$, $b+1$, and every in-range multiple $2b$.
+
+If $M=b+1$ this already contradicts $d_\ell=M$. If $M>b+1$ and $a\le b+1$,
+the sequence must jump across the two consecutive omitted integers $b,b+1$,
+contradicting $d_{m+1}-d_m\le2$. Hence $a\ge b+2$. If $M<2b$, then
+$\sum_{m=1}^\ell1/d_m<\log(M/(b+1))<1$. If $M\ge2b$, omitting the term
+$1/(2b)$ yields
+\[
+ \sum_{m=1}^{\ell}\frac1{d_m}
+ <\log\frac{M}{b+1}-\frac1{2b}
+ \le1+\frac1{\e(b+1)}-\frac1{2b}<1,
+\]
+which also covers the rounded endpoint $M=\lceil\e(b+1)\rceil$. This
+contradiction proves \eqref{eq:continuous-exclusion}.
+\end{proof}
 
 \subsection{The moving geometric window}
-Let $S\ge2^{C_1}$ be an integer, $u=\lg S$, and
-$H=\lfloor u/G\rfloor$, where $G=40D_{\rm geo}$ and $C_1=5kG$. Set
-$U=D_{\rm geo}H+B$. The explicit integer comparisons give
+\begin{proposition}[Bad dyadic blocks per window]\label{prop:bad-window}
+For every integer $S\ge S_1=2^{C_1}$, we have $H(S)\ge5k$ and
+$\#(\Bcal\cap[S-H(S),S])\le314$.
+\end{proposition}
+
+\begin{proof}
+Let $u=\lg S$ and $H=H(S)=\lfloor u/G\rfloor$, where $G=40D_{\rm geo}$ and
+$C_1=5kG$. Set $U=D_{\rm geo}H+B$. Direct integer comparisons give
 \begin{equation}\label{eq:window-constants}
  H\ge5k,\qquad U\le u/40+B,\qquad
  20(U+2w)\le u-2,\qquad u\ge32.
 \end{equation}
-If $[S-H,S]$ contained at least $5k$ bad exponents, choose $k$ of them in
-one residue class modulo $5$. In increasing order their successive gaps
-are at least $5$. Reverse their order and put
-$q_j=2^{S-h_{k-j}}$. Then $q_i\le q_j/32$ for $i<j$. The geometric CRT
-template gives $\lg K<U$.
+Suppose for contradiction that $[S-H,S]$ contains at least $5k$ bad exponents.
+By the pigeonhole principle, choose $k$ of them in one residue class modulo
+$5$, say $h_1<\cdots<h_k$, so that $h_{m+1}-h_m\ge5$. Reversing their order
+and setting $q_j=2^{S-h_{k-j}}$ gives $q_i\le q_j/32$ for $i<j$, and
+Proposition~\ref{prop:compressed-crt}\,(2) produces a template with
+$\lg K<U$.
 
 Choose
 \[
  X=\frac78\frac{T}{K}2^S,\qquad V=\log X.
 \]
-Using $T\ge1$ and \eqref{eq:window-constants},
-$\lg X>S-1-U\ge S/2$, hence $V>S/4$, $\lg V>u-2$, and
-$\log V>10^{12}$. Since
-$W\le\rad K\prod_{p\le w}p$ and
-$N_0=8\rad K\prod_{p\le w}p$, the primorial estimate gives
+Using $T\ge1$ and \eqref{eq:window-constants}, we have $\lg X>S-1-U\ge S/2$,
+hence $V>S/4$, $\lg V>u-2$, and $\log V>10^{12}$. Since
+$W\le\rad K\prod_{p\le w}p$ and $N_0=8\rad K\prod_{p\le w}p$, the primorial
+bound yields
 \[
  \lg\max(8K,KW,W^2,N_0)<2(U+2w)\le(u-2)/10<\tfrac1{10}\lg V.
 \]
-Thus the sieve hypotheses hold. Also $C^*\le K$ and
+Hence \eqref{eq:window-hyp} holds, and Proposition~\ref{prop:sieve-window}
+supplies a prime pair on some edge $(i,j)$. Moreover, $C^*\le K$ and
 \[
  \lg(J_0J_0!)\le(J_0+1)\lg J_0
- <2^{U+3}(U+2)<2^{u-1}<\lg X.
+ <2^{U+3}(U+2)<2^{u-1}<\lg X,
 \]
-Consequently the two primes exceed $J_0J_0!$. The scale choice also gives
-$C^*/(T2^S)<2^{U-S}\le2^{-14}<\eta$ and $h_1\ge S-H\ge14$.
+so both primes exceed $J_0J_0!$. We also have $C^*/(T2^S)<2^{U-S}\le2^{-14}<\eta$
+and $h_1\ge S-H\ge14$.
 
-For the edge supplied by the sieve, let $h^*=h_{k-j}$ so that
-$2^S/q_j=2^{h^*}$. Since $(31/32)q_j\le l_h<q_j$, the formulas for
-$X$ and $b$ imply
+Put $h^*=h_{k-j}$, so $2^S/q_j=2^{h^*}$. Since $(31/32)q_j\le l_h<q_j$, the
+formulas for $X$ and $b$ in \eqref{eq:b-values} give
 \begin{equation}\label{eq:b-scale}
  \frac{175}{212}<\frac{7/8}{1+10^{-6}}
  <\frac{b}{2^{h^*}}
  <\frac{(7/8)(1+\eta)+\eta}{31/32}<\frac{46}{47}.
 \end{equation}
-The endpoint inequalities give $b>10^4$ and, for every integer
-$2^{h^*}\le M<2^{h^*+1}$, $b+1\le M<\e b$. Equation
-\eqref{eq:continuous-exclusion} makes the entire dyadic block excluded,
-contradicting $h^*\in\Bcal$. Therefore every stated $S$-window contains at
-most $5k-1=314$ bad exponents, proving the first assertion of
-Theorem~\ref{thm:log-density}.
+Thus $b>10^4$, and every integer $M\in[2^{h^*},2^{h^*+1})$ satisfies
+$b+1\le M<\e b$. By Lemma~\ref{lem:continuous-exclusion}, the entire dyadic
+block $[2^{h^*},2^{h^*+1})$ lies in $\Ecal$, contradicting $h^*\in\Bcal$.
+Hence $\#(\Bcal\cap[S-H,S])\le5k-1=314$.
+\end{proof}
 
-\subsection{The equispaced window and positive density}
-Use the equispaced template and put
-$\kappa=k-1+10^{-6}$, $X_0=2^{2^{C_0-1}}$. Since
-$C_0=20(K_0+2w)+2$, for $X\ge X_0$,
+\subsection{Proof of Theorem~\ref{thm:positive-density}}
+\begin{proof}[Proof of Theorem~\ref{thm:positive-density}]
+Apply the equispaced template of Proposition~\ref{prop:compressed-crt}\,(3)
+and set $\kappa=k-1+10^{-6}$ and $X_0=2^{2^{C_0-1}}$. Since
+$C_0=20(K_0+2w)+2$, every $X\ge X_0$ satisfies
 \[
  \lg V\ge C_0-2,\qquad
  \lg\max(8K,KW,W^2,N_0)<2(K_0+2w)\le\tfrac1{10}\lg V,
  \qquad \log V>10^{12}.
 \]
-The exact equal-template bound also gives
-$\lg(J_0J_0!)<2^{u_c+3}(u_c+2)<2^{C_0-1}$ and $K<X_0$.
-For $Y\ge Y_0=X_0^2$, choose
-$X=\kappa TY/K\ge X_0$; the template size bound gives $C^*/T<\eta Y$.
-The sieve and \eqref{eq:b-values} produce
+The equispaced bound \eqref{eq:equispaced-bound} also yields
+$\lg(J_0J_0!)<2^{u_c+3}(u_c+2)<2^{C_0-1}$ and $K<X_0$. For $Y\ge Y_0=X_0^2$,
+choose $X=\kappa TY/K\ge X_0$; then $C^*/T<\eta Y$. Applying
+Proposition~\ref{prop:sieve-window} and \eqref{eq:b-values} produces an
+integer $b$ with
 \[
  Y<b<[(1+\eta)\kappa+\eta]Y<(k-1)(1+2\eta)Y.
 \]
@@ -886,120 +1023,145 @@ Using $\e<2719/1000$ and $Y>10^5$,
  <\left[\frac{2719}{1000}(k-1)(1+2\eta)+\frac4{10^5}\right]Y
  <169Y.
 \]
-Together with \eqref{eq:continuous-exclusion}, this proves
+Combining this with Lemma~\ref{lem:continuous-exclusion} proves
 \eqref{eq:long-interval}.
 
-For $Z\ge169Y_0$, apply the theorem with $Y=Z/169$. The contained interval
-has more than $(\e-1)b>(\e-1)Z/169$ integers, proving the natural-proportion
-bound. For harmonic weight, put
-$j=\lfloor\log(Z/Y_0)/\log169\rfloor$ and apply
-\eqref{eq:long-interval} to the disjoint windows
-$[169^hY_0,169^{h+1}Y_0)$ for $0\le h<j$. Each contained interval
-contributes more than
+For $Z\ge169Y_0$, applying \eqref{eq:long-interval} with $Y=Z/169$ yields an
+excluded interval inside $[1,Z]$ containing more than $(\e-1)b>(\e-1)Z/169$
+integers, proving the natural-proportion lower bound. For harmonic weight,
+put $j=\lfloor\log(Z/Y_0)/\log169\rfloor$ and apply \eqref{eq:long-interval}
+to the disjoint windows $[169^hY_0,169^{h+1}Y_0)$ ($0\le h<j$). Each
+excluded interval contributes more than
 \[
- \log\frac{\lceil\e(b+1)\rceil+1}{b+1}>1.
+ \log\frac{\lceil\e(b+1)\rceil+1}{b+1}>1,
 \]
-Thus the normalized harmonic weight is at least
+so the normalized harmonic weight is at least
 \[
  \frac1{\log169}\left(1-\frac{\log Y_0}{\log Z}
  -\frac{\log169}{\log Z}\right).
 \]
-Its limit inferior is at least $1/\log169$. For $Z\ge Y_0^{10}$,
-$\log169<6$, $\log Z>1000$, and the parenthetical factor is greater than
-$9/10-6/1000>6/7>\log169/(1+\log169)$. This proves the remaining
-assertions of Theorem~\ref{thm:positive-density}.
+Its limit inferior is at least $1/\log169$. For $Z\ge Y_0^{10}$, we have
+$\log169<6$ and $\log Z>1000$, so the parenthetical factor exceeds
+$9/10-6/1000>6/7>\log169/(1+\log169)$, completing the proof.
+\end{proof}
 
-\subsection{Bad-block counting and logarithmic density}
-For real $S\ge S_1$, let $L_S=\lfloor\lg S/(2G)\rfloor$ and partition the
-integer interval $[\max(S_1,\sqrt S),S]$ from right to left into segments
-of $L_S+1$ consecutive integers, truncating the last segment if necessary.
-There are at most $2GS/\lg S+1$ segments. A segment with right endpoint
-$s$ lies in $[s-H(s),s]$, since $s\ge S_1$ and $\lg s\ge\lg S/2$; it
-therefore contains at most 314 bad exponents. The lower range has at most
-$\sqrt S+1$ integers. The elementary comparison
-$\sqrt S+315\le S/\lg S$ for $\lg S\ge C_1$ gives
+\subsection{Proof of Theorem~\ref{thm:log-density}}
+\begin{proof}[Proof of Theorem~\ref{thm:log-density}]
+The first assertion of Theorem~\ref{thm:log-density} is
+Proposition~\ref{prop:bad-window}. Next, for real $S\ge S_1$, set
+$L_S=\lfloor\lg S/(2G)\rfloor$ and partition $[\max(S_1,\sqrt S),S]$ from
+right to left into segments of $L_S+1$ consecutive integers, truncating the
+final segment if necessary. There are at most $2GS/\lg S+1$ segments. Any
+segment with right endpoint $s$ lies inside $[s-H(s),s]$ because $s\ge S_1$
+and $\lg s\ge\lg S/2$, so by Proposition~\ref{prop:bad-window} it contains at
+most $314$ bad exponents. The initial range below $\sqrt S$ contains at most
+$\sqrt S+1$ integers. Since $\sqrt S+315\le S/\lg S$ for $\lg S\ge C_1$,
 \begin{equation}\label{eq:dyad-count}
  \#(\Bcal\cap[S_1,S])
  \le\{2G(5k-1)+1\}\frac S{\lg S}
- =C_{\rm dyad}\frac S{\lg S}.
+ =C_{\rm dyad}\frac S{\lg S},
 \end{equation}
+which establishes \eqref{eq:bad-count}.
 
-Each bad dyadic block has reciprocal weight at most $1$, and more precisely
-at most $\log2+2^{-t}$ when it starts at $2^t$. Put $S=\lg Z$. Summing
-\eqref{eq:dyad-count}, the initial range, and $\sum_{t\ge0}2^{-t}=2$ gives
+Each bad dyadic block starting at $2^t$ has reciprocal weight at most
+$\log2+2^{-t}$. Putting $S=\lg Z$ and summing \eqref{eq:dyad-count}, the
+initial range below $S_1$, and $\sum_{t\ge0}2^{-t}=2$ gives
 \[
  \sum_{\substack{M\le Z\\M\notin\Ecal}}\frac1M
  \le\left(\frac{C_{\rm dyad}}{\lg S}
  +\frac{S_1+2/\log2}{S}\right)\log Z.
 \]
-If $S\ge2^{C_1'}=2^{2C_1+1}$, then $S_1\le\sqrt S$ and
-$2/\log2<3$, so the second term is at most $2/\lg S$. This proves
-\eqref{eq:log-rate} with $C_{\rm log}=C_{\rm dyad}+2$. Since the harmonic
-weight of all positive integers up to $Z$ is asymptotic to $\log Z$,
-$\Ecal$ has logarithmic density one.
+For $S\ge2^{C_1'}=2^{2C_1+1}$, we have $S_1\le\sqrt S$ and $2/\log2<3$, so
+the second term is at most $2/\lg S$. This proves \eqref{eq:log-rate} with
+$C_{\rm log}=C_{\rm dyad}+2$, and hence $\Ecal$ has logarithmic density one.
 
-\subsection{Upper natural density one and its limitation}
-For an integer $S\ge S_1$, set $n=H(S)+1$ and
-$m=\lfloor n/(5k)\rfloor$. If every consecutive run of good exponents
-between the at most $5k-1$ bad exponents had fewer than $m$ terms, the
-window would contain at most
-$5k(m-1)+5k-1=5km-1<n$ indices, impossible. Hence there is a run of at
-least $m$ good exponents, say $j,\ldots,j+m-1$. At
-$Z=2^{j+m}-1$, all integers from $2^j$ to $Z$ are excluded, and
+Finally, for any integer $S\ge S_1$, put $n=H(S)+1$ and
+$m=\lfloor n/(5k)\rfloor$. If every consecutive run of good exponents between
+the at most $5k-1$ bad exponents had fewer than $m$ terms, the window would
+contain at most $5k(m-1)+5k-1=5km-1<n$ indices, a contradiction. Hence there
+exists a run of $m$ consecutive good exponents $j,\ldots,j+m-1$. At
+$Z=2^{j+m}-1$, all integers in $[2^j,Z]$ lie in $\Ecal$, and
 \[
  2^{S-H(S)}\le Z<2^{S+1},\qquad
  \frac{\#([1,Z]\setminus\Ecal)}Z<2^{-m}<2S^{-1/C_1}.
 \]
-This gives the explicit endpoint statement and upper natural density one.
+In particular, $\Ecal$ has upper natural density one.
+\end{proof}
 
-The first abstract model shows why this argument does not imply natural
-density one. Let
-$t_j=2^{2^j}$ and remove all integer blocks
-$[2^{t_j},2^{t_j+1})$ from an abstract set $\Ecal_*$. Since
-$t_{j-1}=\sqrt{t_j}$, every window $[S-H(S),S]$ with $S\ge t_j\ge16$
-contains at most one removed exponent: indeed
-\[
- S-H(S)\ge S-\lg S\ge t_j-\lg t_j>\sqrt{t_j}.
-\]
-It follows that the same bad-block counting bound holds, yet at
-$Z_j=2^{t_j+1}-1$ the nonexcluded proportion exceeds $1/2$.
+\subsection{Limitations of block and interval bounds}
+\begin{proposition}[Abstract natural-density barrier models]\label{prop:barrier-models}
+Let $t_j=2^{2^j}$ for $j\ge1$.
+\begin{enumerate}
+\item Removing the dyadic blocks $[2^{t_j},2^{t_j+1})\cap\mathbb Z$ ($j\ge1$)
+from $\mathbb Z_{\ge2}$ produces a set $\Ecal_*$ satisfying the bad-block
+bound $\#(\Bcal_*\cap[S-H(S),S])\le1$ for all $S\ge16$, yet having
+nonexcluded proportion greater than $1/2$ at $Z_j=2^{t_j+1}-1$.
+\item Removing only $[2^{t_j},(5/4)2^{t_j}]\cap\mathbb Z$ ($j\ge1$) produces
+a set satisfying both the bad-block bound and \eqref{eq:long-interval} for
+every $Y\ge10^5$, yet having nonexcluded proportion greater than $1/5$ at
+$Z_j=\lfloor(5/4)2^{t_j}\rfloor$.
+\end{enumerate}
+\end{proposition}
 
-The second model shows that bounded multiplicative spacing of long excluded
-intervals is also insufficient. Remove only
-$[2^{t_j},(5/4)2^{t_j}]\cap\mathbb Z$, starting at $j=1$. For $Y\ge10^5$
-let $m=\lfloor Y\rfloor+2$. If $[m,\lceil\e m\rceil]$ misses the first
-removed interval, choose $b=m-1$. Otherwise let $v$ be the right endpoint
-of the first removed interval it meets and choose $b=v$. Then
-$m\le v\le(5/4)\lceil\e m\rceil$ and
-$\lceil\e(v+1)\rceil<169Y$. The chosen interval lies before the next
-removed block, whose left endpoint is at least $2^{12}$ times larger.
-Thus every $[Y,169Y)$ contains an interval $[b+1,\lceil\e(b+1)\rceil]$
-that is retained, while at $\lfloor(5/4)2^{t_j}\rfloor$ the nonexcluded
-proportion still exceeds $1/5$.
+\begin{proof}
+For~(1), since $t_{j-1}=\sqrt{t_j}$, every window $[S-H(S),S]$ with
+$S\ge t_j\ge16$ satisfies
+$S-H(S)\ge S-\lg S\ge t_j-\lg t_j>\sqrt{t_j}$, so it contains at most one
+removed exponent $t_j$. At $Z_j=2^{t_j+1}-1$, the entire top half
+$[2^{t_j},2^{t_j+1})$ is removed, leaving nonexcluded proportion greater than
+$1/2$.
 
-These models concern the logical force of the block and interval estimates.
-Proving natural density one for the original set would require an additional
-bound for the nonexcluded count inside isolated bad blocks, or another result
-controlling every multiplicative-scale endpoint.
+For~(2), given $Y\ge10^5$, let $m=\lfloor Y\rfloor+2$. If
+$[m,\lceil\e m\rceil]$ misses the first removed interval, choose $b=m-1$;
+otherwise let $v$ be the right endpoint of the first removed interval it
+meets and choose $b=v$. Then $m\le v\le(5/4)\lceil\e m\rceil$ and
+$\lceil\e(v+1)\rceil<169Y$. The chosen interval lies well before the next
+removed block, whose left endpoint is at least $2^{12}$ times larger. Hence
+every $[Y,169Y)$ contains a retained interval $[b+1,\lceil\e(b+1)\rceil]$,
+while at $\lfloor(5/4)2^{t_j}\rfloor$ the nonexcluded proportion exceeds
+$1/5$.
+\end{proof}
 
-\section{Reproducibility and scope}
+Proposition~\ref{prop:barrier-models} clarifies the logical boundary of block
+and interval estimates: proving lower natural density one for $\Ecal$ would
+require an additional bound on the nonexcluded count inside isolated bad
+blocks, or a separate mechanism controlling every multiplicative scale.
+
+\section{Computational verification and disclosures}
 \label{sec:scope}
 
-The companion verifier uses only Python's standard library for its default
-exact arithmetic. It recomputes the 63-dimensional Gram certificate,
-checks the CRT constructions and integer bit bounds, verifies the rational
-sieve budgets and density constants, and parses this source to compare every
-displayed constant and all 218 Appendix~\ref{app:coefficients} rows. Optional
-source checking inspects the three local arXiv TeX files for the quoted
-Akbary--Hambrook, Broadbent--Kadiri--Lumley--Ng--Wilk, and Bordignon inputs.
-The build option runs Tectonic and checks the resulting PDF with PyMuPDF.
+All finite arithmetic computations in this paper—including the exact
+recomputation of the $63$-dimensional Gram forms $I$ and $J$ via
+Lemma~\ref{lem:simplex-integrals}, the verification of all $218$ rational
+coefficients of $F$ in Appendix~\ref{app:coefficients}, the bit-length bounds
+of Propositions~\ref{prop:large-base-crt} and~\ref{prop:compressed-crt}, the
+local diagonalization identities, and every explicit numerical inequality in
+Theorems~\ref{thm:log-density} and~\ref{thm:positive-density}—are checked in
+exact integer and rational arithmetic (with no floating-point operations) by
+the accompanying standalone Python standard-library program
+\texttt{verify\_double\_exp\_density1.py}. This computational check confirms
+the finite arithmetic steps conditional on the analytic proofs presented in
+Sections~\ref{sec:poly}--\ref{sec:transfer} and the cited external theorems
+(\cite{AkbaryHambrook,Broadbent,McCurley,Bordignon}); it does not claim to
+machine-formalize the analytic arguments.
 
-The verifier confirms the finite arithmetic consequences conditional on the
-analytic derivations in this paper and on the cited external theorems. It
-does not claim to machine-formalize those analytic arguments. The McCurley
-zero-free statement is cited through Bordignon's 2019 account. The theorem
-uses no distribution exponent above $1/2$, no Lichtman theorem, and no
-ineffective Siegel theorem.
+\paragraph{Disclosure of AI-assisted tools and data availability.}
+Generative AI and AI-assisted tools (large language model reasoning and coding
+assistants) were used during the preparation of this work to assist with
+algebraic bookkeeping, exposition drafting and language editing, internal
+consistency checking, and authoring the standalone verification script
+\texttt{verify\_double\_exp\_density1.py}. All finite arithmetic identities,
+CRT constructions, explicit inequalities, and all $218$ rational coefficients
+in Appendix~\ref{app:coefficients} are independently verified by that
+deterministic, zero-floating-point Python standard-library program, and the
+author reviewed all arguments, computations, and references and assumes full
+responsibility for the entire manuscript. The archived preprint and complete
+verification suite are publicly available on Zenodo
+(\href{https://doi.org/10.5281/zenodo.25003492}{doi:10.5281/zenodo.25003492},
+Concept DOI
+\href{https://doi.org/10.5281/zenodo.25003490}{10.5281/zenodo.25003490}) and on
+GitHub
+(\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}{github.com/Usernames686/erdos-287-\allowbreak asymptotic-\allowbreak preprint}).
 
 \appendix
 \section{The exact 218-term rational polynomial}
@@ -1017,6 +1179,7 @@ $(a;m_2,m_3,m_4)$ and the corresponding integer $h_i$ in that exact
 common-denominator representation. The basis ordering is the one used in the
 Schur elimination.
 
+{\scriptsize\CoeffLefttrue
 \CoeffHeading
 % APPENDIX TABLE BEGIN
 \CoeffRow{1}{0}{0}{0}{0}{-5046458269191737930}
@@ -1052,8 +1215,6 @@ Schur elimination.
 \CoeffRow{31}{1}{3}{0}{0}{66458905706743012939}
 \CoeffRow{32}{0}{2}{1}{0}{-14185846443928032492}
 \CoeffRow{33}{2}{1}{1}{0}{-1122071682584631771}
-\newpage
-\CoeffHeading
 \CoeffRow{34}{1}{1}{0}{1}{748398691391353452}
 \CoeffRow{35}{4}{0}{1}{0}{-501274572188145984}
 \CoeffRow{36}{1}{0}{2}{0}{-292752853832550274}
@@ -1087,8 +1248,6 @@ Schur elimination.
 \CoeffRow{64}{0}{1}{1}{1}{-95090679993335604}
 \CoeffRow{65}{3}{1}{0}{1}{7936452036787867}
 \CoeffRow{66}{6}{0}{1}{0}{-6216098399834207}
-\newpage
-\CoeffHeading
 \CoeffRow{67}{3}{0}{2}{0}{106424586146231232}
 \CoeffRow{68}{0}{0}{3}{0}{28404700426327280}
 \CoeffRow{69}{2}{0}{1}{1}{36925099534096435}
@@ -1122,8 +1281,6 @@ Schur elimination.
 \CoeffRow{97}{7}{2}{0}{0}{-2205265637659959}
 \CoeffRow{98}{5}{3}{0}{0}{-119594514237352751}
 \CoeffRow{99}{3}{4}{0}{0}{-2966874075393694596}
-\newpage
-\CoeffHeading
 \CoeffRow{100}{1}{5}{0}{0}{3479060248846427792}
 \CoeffRow{101}{0}{4}{1}{0}{-3846897784187369920}
 \CoeffRow{102}{2}{3}{1}{0}{-2907293404398390012}
@@ -1157,8 +1314,6 @@ Schur elimination.
 \CoeffRow{130}{0}{4}{0}{1}{-53980321102510056}
 \CoeffRow{131}{3}{3}{1}{0}{-182147549483011560}
 \CoeffRow{132}{0}{3}{2}{0}{-77810801634670102}
-\newpage
-\CoeffHeading
 \CoeffRow{133}{2}{3}{0}{1}{-141283991571557604}
 \CoeffRow{134}{5}{2}{1}{0}{-13581684879691929}
 \CoeffRow{135}{2}{2}{2}{0}{-77032052291679974}
@@ -1192,8 +1347,6 @@ Schur elimination.
 \CoeffRow{163}{0}{5}{1}{0}{452190448396234370}
 \CoeffRow{164}{2}{4}{1}{0}{709511913823902684}
 \CoeffRow{165}{1}{4}{0}{1}{-8292664868415793}
-\newpage
-\CoeffHeading
 \CoeffRow{166}{4}{3}{1}{0}{44572700679909401}
 \CoeffRow{167}{1}{3}{2}{0}{21492693886781609}
 \CoeffRow{168}{0}{3}{1}{1}{-13075870718994508}
@@ -1227,8 +1380,6 @@ Schur elimination.
 \CoeffRow{196}{12}{1}{0}{0}{-622406492}
 \CoeffRow{197}{10}{2}{0}{0}{-242123914528}
 \CoeffRow{198}{8}{3}{0}{0}{-43015484163525}
-\newpage
-\CoeffHeading
 \CoeffRow{199}{6}{4}{0}{0}{-3721128947451152}
 \CoeffRow{200}{4}{5}{0}{0}{-121942807354547053}
 \CoeffRow{201}{2}{6}{0}{0}{-1023798890464071286}
@@ -1250,19 +1401,10 @@ Schur elimination.
 \CoeffRow{217}{3}{2}{1}{1}{114140711016347}
 \CoeffRow{218}{6}{2}{0}{1}{30877932428163}
 % APPENDIX TABLE END
-\normalsize
+\par\vspace{2pt}\noindent\rule{\textwidth}{0.4pt}\par
+}\normalsize
 
 \begin{thebibliography}{99}
-
-\bibitem{ChenAsymptotic}
-Wankang Chen, \emph{An asymptotic resolution of Erd\H{o}s problem \#287},
-Zenodo preprint (2026), DOI
-\href{https://doi.org/10.5281/zenodo.24973324}{10.5281/zenodo.24973324},
-Concept DOI \href{https://doi.org/10.5281/zenodo.24973323}{10.5281/zenodo.24973323}.
-Source repository:
-{\raggedright\sloppy
-\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}
- {github.com/Usernames686/erdos-287-\allowbreak asymptotic-\allowbreak preprint}\par}
 
 \bibitem{AkbaryHambrook}
 A. Akbary and K. Hambrook, \emph{A variant of the Bombieri--Vinogradov
@@ -1273,7 +1415,8 @@ theorem with explicit constants and applications}, Math. Comp. \textbf{84}
 
 \bibitem{Bordignon}
 M. Bordignon, \emph{Explicit bounds on exceptional zeroes of Dirichlet
-$L$-functions}, 2019, introduction and Theorem~1.1, arXiv:1809.05226.
+$L$-functions}, J. Number Theory \textbf{201} (2019), 68--76,
+introduction and Theorem~1.1, arXiv:1809.05226.
 
 \bibitem{Broadbent}
 S. Broadbent, H. Kadiri, A. Lumley, N. Ng, and K. Wilk,
@@ -1281,9 +1424,42 @@ S. Broadbent, H. Kadiri, A. Lumley, N. Ng, and K. Wilk,
 Math. Comp. \textbf{90} (2021), 2281--2315, Theorem~1 and Table~15,
 arXiv:2002.11068.
 
+\bibitem{ChenAsymptotic}
+Wankang Chen, \emph{An Effective Theorem for Erd\H{o}s Problem 287:
+Triple-Exponential Upper Threshold and 36-Hop Pocklington Lower Frontier},
+Zenodo preprint v2.0.0 (2026), DOI
+\href{https://doi.org/10.5281/zenodo.25003825}{10.5281/zenodo.25003825}
+(upgrading v1.0.0, \emph{An asymptotic resolution of Erd\H{o}s problem \#287},
+DOI \href{https://doi.org/10.5281/zenodo.24973324}{10.5281/zenodo.24973324};
+Concept DOI \href{https://doi.org/10.5281/zenodo.24973323}{10.5281/zenodo.24973323}).
+Source repository:
+{\raggedright\sloppy
+\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}
+ {github.com/Usernames686/erdos-287-\allowbreak asymptotic-\allowbreak preprint}\par}
+
+\bibitem{Davenport}
+H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by
+H. L. Montgomery, Graduate Texts in Mathematics, vol.~\textbf{74},
+Springer-Verlag, New York, 2000.
+
+\bibitem{ErdosGraham}
+P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in
+Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique,
+vol.~\textbf{28}, Universit\'e de Gen\`eve, Geneva, 1980.
+
+\bibitem{Maynard}
+J. Maynard, \emph{Small gaps between primes}, Ann. of Math. (2) \textbf{181}
+(2015), no.~1, 383--413.
+
 \bibitem{McCurley}
 K. S. McCurley, \emph{Explicit zero-free regions for Dirichlet $L$-functions},
-J. Number Theory \textbf{19} (1984), 7--32.
+J. Number Theory \textbf{19} (1984), 7--32, Theorem~1.
+
+\bibitem{Polymath}
+D. H. J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals
+containing many primes}, Res. Math. Sci. \textbf{1} (2014), Paper No.~12,
+83~pp., DOI
+\href{https://doi.org/10.1186/s40687-014-0012-7}{10.1186/s40687-014-0012-7}.
 
 \end{thebibliography}
 

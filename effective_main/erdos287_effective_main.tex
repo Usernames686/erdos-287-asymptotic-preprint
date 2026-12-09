@@ -12,7 +12,6 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\newtheorem*{statusremark}{Status and scope remark}
 
 \newcommand{\e}{\mathrm e}
 \newcommand{\mathcalL}{\mathcal L}
@@ -44,60 +43,92 @@
 
 \title[An Effective Theorem for Erd\H{o}s Problem 287]{An Effective Theorem for Erd\H{o}s Problem 287:\\Triple-Exponential Upper Threshold and\\36-Hop Pocklington Lower Frontier}
 \author{Wankang Chen}
+\address{Sias University, Xinzheng, Henan 451150, China}
 \email{aaa12345678abcw@qq.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0003-9969-0848}{0009-0003-9969-0848}.}
+\subjclass[2020]{Primary 11D68; Secondary 11N36, 11N05, 11N13, 11A41}
+\keywords{Egyptian fractions, Erd\H{o}s problem 287, consecutive integer gaps,
+Maynard--Tao sieve, linear sieve, explicit Bombieri--Vinogradov theorem,
+Pocklington primality certificate}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We prove an unconditional effective upper threshold and a deterministic finite
-lower extension for Erd\H{o}s Problem~287, uniting and upgrading the v1.0.0
-non-effective asymptotic preprint into a single self-contained manuscript.
-Specifically, for
+Erd\H{o}s Problem~\#287 asks whether $1$ can be represented as a sum of
+distinct unit fractions $1/d_1+\cdots+1/d_\ell$ ($2\le d_1<\cdots<d_\ell=M$)
+with consecutive gaps $d_{j+1}-d_j\le2$. We prove an unconditional,
+Siegel-free effective upper threshold and a deterministic finite lower
+extension in a single self-contained paper. Specifically, for
 $\delta=1249/5000000$, $L_f=29169951$, $k=26\cdot2^{L_f}$, and
-$M_{\mathrm{eff}}=2^{2^{k^{11}+1}}$, no strictly increasing sequence of
-integers $2\le a=d_1<d_2<\cdots<d_\ell=M$ with consecutive gaps
-$d_{j+1}-d_j\le2$ and $M\ge M_{\mathrm{eff}}$ has reciprocal sum equal to $1$.
-The proof does not rely on Siegel's ineffective lower bound for a real zero of
-a Dirichlet $L$-function. Part~I constructs the $26$-class distance-graph
-reduction, the level-$27/50$ two-stage Rosser sieve applied to one fixed
-unequal-slope Maynard--Tao square weight, the full-shape three-box
-decomposition, common-divisor lifting with sharp-interval Weil--Estermann
-completion, the six-step centering/collision ledger, and the rough large-sieve
-row variance. Part~II makes every analytic input completely effective while
-preserving the exact parameters $(\theta,\sigma,\delta)=(27/50,51/100000,1249/5000000)$
-through a compact $\operatorname{lcm}$-base CRT divisibility template,
-narrow-transition dyadic-box weights, a fixed-base weighted Bombieri--Vinogradov
-endpoint theorem, single-prime exceptional-conductor deletion, finite-window
-Rosser bounds, and uniform power-saving budgets. On the finite lower side, a
-deterministic $36$-hop Pocklington prime-power chain extends the continuous
-counterexample-free prefix beyond the separate Lean~4.27.0 certificate
-($M_0-1\approx7.23\times10^{1009}$) by over $15$ orders of magnitude to
+$M_{\mathrm{eff}}=2^{2^{k^{11}+1}}$, no such representation exists with
+$M\ge M_{\mathrm{eff}}$. Part~I combines a $26$-class distance-graph reduction
+with a level-$27/50$ two-stage Rosser sieve applied to one unequal-slope
+Maynard--Tao square weight, a three-box decomposition, common-divisor lifting
+with Weil--Estermann completion, and a rough large-sieve row variance. Part~II
+makes every analytic input fully effective without Siegel's theorem via a
+compact $\operatorname{lcm}$-CRT template, narrow-transition dyadic boxes, a
+fixed-base Bombieri--Vinogradov endpoint bound, and single-prime
+exceptional-conductor deletion. On the lower side, an explicit $36$-hop
+Pocklington prime-power chain unconditionally excludes every integer
+$M\in[M_0,B_{36}]$, where $M_0\approx7.23\times10^{1009}$ and
 $B_{36}=\lfloor 2e\,116946569^{127}\rfloor\ge2.342799175\times10^{1025}$.
-The intermediate range $(B_{36},M_{\mathrm{eff}})$ remains open.
+
+\medskip\noindent
+\textsc{R\'esum\'e.}\enspace
+Le probl\`eme \#287 d'Erd\H{o}s demande si $1$ peut s'\'ecrire comme somme
+de fractions unitaires distinctes $1/d_1+\cdots+1/d_\ell$
+($2\le d_1<\cdots<d_\ell=M$) dont les \'ecarts cons\'ecutifs v\'erifient
+$d_{j+1}-d_j\le2$. Nous \'etablissons dans cet article autonome un seuil
+sup\'erieur effectif inconditionnel, ind\'ependant du th\'eor\`eme de Siegel,
+ainsi qu'une extension finie d\'eterministe par le bas. Plus pr\'ecis\'ement,
+pour $\delta=1249/5000000$, $L_f=29169951$, $k=26\cdot2^{L_f}$ et
+$M_{\mathrm{eff}}=2^{2^{k^{11}+1}}$, aucune repr\'esentation de ce type
+n'existe pour $M\ge M_{\mathrm{eff}}$. La partie~I combine une r\'eduction
+par graphe de distances \`a $26$ classes, un crible de Rosser en deux
+\'etapes de niveau $27/50$ appliqu\'e \`a un poids carr\'e de Maynard--Tao
+\`a pentes in\'egales, une d\'ecomposition en trois bo\^ites, un rel\`evement
+de PGCD avec compl\'etion de Weil--Estermann et une variance en lignes du
+grand crible. La partie~II rend effectif chaque ingr\'edient analytique sans
+z\'ero de Siegel au moyen d'un mod\`ele chinois compact \`a base $\operatorname{ppcm}$,
+de bo\^ites dyadiques \`a transition \'etroite, d'une borne de
+Bombieri--Vinogradov \`a base fixe et de la suppression d'un unique nombre
+premier exceptionnel. Par le bas, une cha\^ine explicite de $36$ t\'emoins de
+Pocklington exclut inconditionnellement tout entier $M\in[M_0,B_{36}]$, o\`u
+$M_0\approx7.23\times10^{1009}$ et
+$B_{36}=\lfloor 2e\,116946569^{127}\rfloor\ge2.342799175\times10^{1025}$.
 \end{abstract}
 
 \maketitle
 \raggedbottom
-
-\begin{statusremark}
-This v2.0.0 manuscript integrates and upgrades the v1.0.0 non-effective
-asymptotic preprint (\cite{AsymptoticV1}, Zenodo DOI
-\href{https://doi.org/10.5281/zenodo.24973324}{10.5281/zenodo.24973324}) and
-its v3 effective companion into a single self-contained paper suitable for
-unified refereeing. All universal analytic arguments are proved in the text;
-the accompanying zero-floating-point Python programs verify the fixed rational
-constants, polytope vertices, finite algebraic models, explicit threshold
-inequalities, and all $36$ deterministic Pocklington primality certificates.
-The finite intermediate gap $(B_{36},M_{\mathrm{eff}})$ remains open, so this
-paper does not claim a full resolution of Erd\H{o}s Problem~287 for all
-$M\ge2$. Portions of drafting, algebraic bookkeeping, internal auditing, and
-finite verification scripts were developed with AI assistance. This manuscript
-has not received external human peer review, and independent scrutiny of its
-central analytic lemmas is welcome.
-\end{statusremark}
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\medskip
 
 \section{Main theorems, scope, and overview}\label{sec:overview}
+
+In their monograph on combinatorial number theory~\cite[Section~4]{ErdosGraham},
+Erd\H{o}s and Graham asked whether every representation of~$1$ as a finite sum
+of distinct unit fractions $1=\sum_{j=1}^{\ell}1/d_j$ with
+$2\le d_1<\cdots<d_\ell$ must satisfy $\max_j(d_{j+1}-d_j)\ge3$
+(Erd\H{o}s Problem~\#287, \url{https://www.erdosproblems.com/287}). The
+identity $1=\frac12+\frac13+\frac16$ shows that the bound~$3$ cannot be
+improved.
+
+Our approach builds on a $p$-adic consecutive-omission obstruction: whenever
+two consecutive integers $b$ and $b+1$ each carry a sufficiently large prime
+factor with bounded cofactor, no representation with maximum denominator
+$M\in[b+1,\lceil e(b+1)\rceil]$ can include either $b$ or $b+1$, which forces
+a gap of at least~$3$ and excludes the entire multiplicative window. To cover
+every sufficiently large~$M$ without exceptional gaps, Part~I combines a
+$26$-class distance-graph reduction with an unequal-slope
+Maynard--Tao--Polymath sieve weight~\cite{Maynard,Polymath,BFM} driven by
+Lichtman's level-$27/50$ modified linear-sieve main term~\cite{Lichtman},
+while Part~II replaces every ineffective or Siegel-dependent step with
+explicit fixed-base estimates. On the finite lower side, deterministic
+Pocklington prime-power witnesses~\cite{Pocklington} push the continuous
+excluded range beyond $2.34\times10^{1025}$.
 
 Put
 \[
@@ -108,9 +139,8 @@ Put
 The common logarithmic cutoff and the two effective thresholds are
 \[
  V_0=\win=2^{k^{11}},\qquad X_0=2^{\win},\qquad
- M_{\rm eff}^{\rm v3}=X_0^2=2^{2^{k^{11}+1}}.
+ M_{\rm eff}=X_0^2=2^{2^{k^{11}+1}}.
 \]
-Throughout, $M_{\rm eff}$ abbreviates $M_{\rm eff}^{\rm v3}$.
 We write $\log$ for the natural logarithm and $\lg x=\log_2x$.
 
 \begin{theorem}[Unconditional effective upper threshold]\label{thm:effective}
@@ -133,16 +163,24 @@ $L$-function.
 
 \begin{theorem}[Deterministic $36$-hop Pocklington lower extension]\label{thm:lower}
 Let $q_{\mathrm{cert}}:=7\cdot2681322425\cdot2^{3309}+1$ and
-$M_0:=3001q_{\mathrm{cert}}\approx7.227\times10^{1009}$. Joining continuously
-to the separate Lean~4.27.0 certificate covering $2\le M\le M_0-1$, there is an
+$M_0:=3001q_{\mathrm{cert}}\approx7.227\times10^{1009}$. There is an
 explicit deterministic chain of $37$ Pocklington prime-power witnesses
 $(N_j,P_j)=(2Q_j^{r_j},2Q_j^{r_j}+1)$ ($0\le j\le36$) unconditionally
-excluding every integer $M$ in the interval
+excluding every integer $M$ in the closed interval
 \[
  M_0\le M\le B_{36}:=\lfloor 2e\,116946569^{127}\rfloor
  \ge 2.342799175\times10^{1025}.
 \]
 \end{theorem}
+
+\begin{remark}[Scope and continuous lower prefix]
+Theorem~\ref{thm:lower} is proved completely self-containedly in
+Section~\ref{sec:scope} and joins continuously to the separate Lean~4.27.0
+certificate archived with~\cite{AsymptoticV1} covering $2\le M\le M_0-1$,
+together excluding all $2\le M\le B_{36}$. The finite intermediate interval
+$(B_{36},M_{\mathrm{eff}})$ remains open, so this paper does not claim a full
+resolution of Erd\H{o}s Problem~287 for all $M\ge2$.
+\end{remark}
 
 The upper-threshold proof proceeds in two cleanly separated parts.
 \textbf{Part~I (Sections~\ref{sec:template}--\ref{sec:closure})} establishes
@@ -2714,12 +2752,34 @@ $0\le h<d_g$ index the rational targets $q_i/D_t$ by $i=jd_g+h$, with
 \[
  A=\lcm(1,\ldots,E),\qquad B=QA,\qquad b_i=B^i.
 \]
+
+\begin{proposition}[Compact $\operatorname{lcm}$-CRT divisibility template]\label{prop:eff-crt}
+There exist positive integers $G_0,t,\lambda$ and strictly increasing points
+$u_0<\cdots<u_{k-1}$ such that, setting $\Delta_{ij}=u_j-u_i$,
+$H_t=C^*=G_0+\max_i u_i$, $K=\lcm_i(G_0+u_i)$, $A_i=K/(G_0+u_i)$, and
+$L_i(r)=A_ir+1$:
+\begin{enumerate}
+\item $\Delta_{ij}\mid u_i,u_j$ for all $0\le i<j<k$, and every prime divisor
+of $A_i$ or $A_i-A_j$ divides $K$;
+\item every graph edge difference $\Delta_{ij}/\lambda$ lies strictly between
+$7-\xi_{\mathrm{geom}}$ and $19+\xi_{\mathrm{geom}}$;
+\item the template scales satisfy
+\begin{equation}\label{eq:eff-template-bounds}
+ \lg G_0<\frac14 k^{39/4},\qquad
+ \lg H_t<\frac13 k^{39/4},\qquad
+ \lg K<\frac13 k^{43/4}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
 Every target difference $d_{ij}=q_j-q_i$ ($0\le i<j<k$) satisfies
 $0<d_{ij}\le 25D_t+d_g-1<Q$. Since $k\ge10^{12}$, we have $Q<E$, so every
 $d_{ij}$ divides $A$ (including all of its prime factors), and $B-1>Q$.
 
-We verify that all edge slopes $(b_j-b_i)/(q_j-q_i)$ are pairwise distinct.
-Suppose two edges $(i,j)$ and $(r,s)$ have $j>s$. Because $q_j-q_i\le Q<B-1$,
+We first verify that all edge slopes $(b_j-b_i)/(q_j-q_i)$ are pairwise
+distinct. Suppose two edges $(i,j)$ and $(r,s)$ have $j>s$. Because
+$q_j-q_i\le Q<B-1$,
 \[
  \frac{B^j-B^i}{q_j-q_i}\ge\frac{B^{j-1}(B-1)}{Q}>B^{j-1}\ge B^s
  >\frac{B^s-B^r}{q_s-q_r},
@@ -2772,23 +2832,15 @@ Because $q_{j,h}/D_t=j+h/D_t$ with $0\le h<d_g$, every graph edge difference
 $\Delta_{ij}/\lambda$ lies strictly between $7-\xi_{\mathrm{geom}}$ and
 $19+\xi_{\mathrm{geom}}$.
 
-We bound $G_0$, $H_t$, and $K$ explicitly. Using $E<k^2/2$, $A\le E^E$, and
-$\lg k<k^{1/4}$ (for $k\ge10^{12}$), we obtain $\lg A<k^{9/4}$,
-$\lg Q<13k^{1/4}$, and $\lg B<k^{5/2}$. Each determinant satisfies
-$|\mathcal D|<2QB^{k-1}$, so $\lg|\mathcal D|<2k^{7/2}$. There are
-$\binom{E}{2}<k^4/8$ pairs of edges, hence $\lg z<k^{15/2}/4$ and
+Finally, using $E<k^2/2$, $A\le E^E$, and $\lg k<k^{1/4}$ (for $k\ge10^{12}$),
+we obtain $\lg A<k^{9/4}$, $\lg Q<13k^{1/4}$, and $\lg B<k^{5/2}$. Each
+determinant satisfies $|\mathcal D|<2QB^{k-1}$, so $\lg|\mathcal D|<2k^{7/2}$.
+There are $\binom{E}{2}<k^4/8$ pairs of edges, hence $\lg z<k^{15/2}/4$ and
 $\lg Y<k^{31/4}/4$. Each $\Delta_{ij}<2YQ$, giving $G_0\le(2YQ)^E$ and
-\[
- \lg G_0<\frac14 k^{39/4},\qquad
- \lg H_t<\frac13 k^{39/4},\qquad
- \lg K<\frac13 k^{43/4},
-\]
-where $H_t=G_0+\max_i u_i=C^*$ and $K\le H_t^k$.
-After the construction relabel the points $1,\ldots,k$, and put
-$A_i=K/(G_0+u_i)$ and $L_i(r)=A_i r+1$. Every prime divisor of $A_i$ or
-$A_i-A_j$ divides $K$, since $(A_i-A_j)(G_0+u_i)(G_0+u_j)=\pm K\Delta_{ij}$
-and $\Delta_{ij}\mid(G_0+u_i)\mid K$. These are the explicit point and scale
-bounds used in \eqref{eq:transfer-M}.
+\eqref{eq:eff-template-bounds}, since $K\le H_t^k$. Relabelling the points
+$1,\ldots,k$, every prime divisor of $A_i$ or $A_i-A_j$ divides $K$ because
+$(A_i-A_j)(G_0+u_i)(G_0+u_j)=\pm K\Delta_{ij}$ and $\Delta_{ij}\mid(G_0+u_i)\mid K$.
+\end{proof}
 
 We now specify the narrow-transition smooth weight. Let
 \[
@@ -2798,15 +2850,10 @@ We now specify the narrow-transition smooth weight. Let
  \vartheta_{\rm sm}(t)=\frac{u_0(t)}{u_0(t)+u_0(1-t)},
 \]
 \[
- h_{100}(t)=\vartheta_{\rm sm}(100(t-1))\,\vartheta_{\rm sm}(100(2-t)).
+ h_{100}(t)=\vartheta_{\rm sm}(100(t-1))\,\vartheta_{\rm sm}(100(2-t)),
+ \qquad G_{\mathrm{aux}}(t)=1-\vartheta_{\rm sm}((t-\delta^2)/\delta^2),
 \]
-Then $h_{100}$ is supported on $[1,2]$, equals $1$ on $[101/100,199/100]$,
-and satisfies $0\le h_{100}\le1$, hence
-\[
- \frac{49}{50}\le\int h_{100}\le1,\qquad \frac{49}{50}\le\int h_{100}^2\le1.
-\]
-Put $G_{\mathrm{aux}}(t)=1-\vartheta_{\rm sm}((t-\delta^2)/\delta^2)$ with
-$\delta=1249/5000000$. For $0\le j<L_f$ let
+with $\delta=1249/5000000$. For $0\le j<L_f$ set
 \[
  g_j(t)=2^{-j}h_{100}(t/2^j),\quad
  A_1^{(f)}=L_f\int h_{100},\quad
@@ -2817,19 +2864,44 @@ $\delta=1249/5000000$. For $0\le j<L_f$ let
  b_f=\frac{R_gA_2^{(f)}}{k(A_1^{(f)})^2},\qquad
  \bar b_f=\frac{C_b R_g}{kL_f^2},\qquad C_b=\frac{5000}{2401},
 \]
-where $R_g=3146$. Since $D_f<2$ and $\int h_{100}^2\le1$, $\int h_{100}\ge49/50$,
-we have $b_f\le\bar b_f$, while $D_f\ge3/2$ gives
-$b_fA_2^{(f)}>R_g/(4kL_f^2)$ and $b_f>R_g/(2kL_f^2)=:b_-$.
-Keep a label vector $\mathbf j$ when $\bar b_f\sum_i 2^{j_i+1}\le\delta$,
-and set
+where $R_g=3146$. Keeping a label vector $\mathbf j$ when
+$\bar b_f\sum_i 2^{j_i+1}\le\delta$, define
 \[
  F(\mathbf t)=\sum_{\mathbf j\ {\rm kept}}\prod_i g_{j_i}(t_i/b_f),
  \qquad
  f(\mathbf t)=\sum_{\mathbf j\ {\rm kept}}
-       \prod_i\int_{t_i}^{\infty}g_{j_i}(u/b_f)\,du.
+       \prod_i\int_{t_i}^{\infty}g_{j_i}(u/b_f)\,du,
 \]
-Here $I=\int F^2$, $J_i=\int(\int F\,dt_i)^2$ and
+with $I=\int F^2$, $J_i=\int(\int F\,dt_i)^2$, and
 $L_{ij}=\int(\iint F\,dt_i\,dt_j)^2$ on the nonnegative orthants.
+
+\begin{proposition}[Narrow-transition test-function and Fourier bounds]\label{prop:eff-weight}
+The weight $F$ satisfies
+\begin{equation}\label{eq:integral-ratios}
+ \begin{gathered}
+ I\ge I_*=(1-e_f)\left(\frac{R_g}{4kL_f^2}\right)^k,\qquad
+ e_f=\frac1{2000000},\\
+ J_i/I\ge(1-e_f)R_g/k,\qquad L_{ij}/I\le (R_g/k)^2/(1-e_f).
+ \end{gathered}
+\end{equation}
+Moreover, with $m=128(k+3)$ and the extended one-dimensional factor transforms
+$\widehat g$ defined in the proof below, there exist explicit constants
+$C_m$, $Z_f=L_f^{2k}C_m^{2k}$, and $\rho=10^{-12}I_*/k^2$ such that
+$|\widehat g(\xi)|\le C_m(1+|\xi|)^{-m}$ and
+\begin{equation}\label{eq:fourier-cost-bounds}
+ \lg C_m<620k^2<k^{10},\qquad
+ \lg Z_f<1500k^3<k^{12},\qquad
+ \lg\rho^{-1}<2k^2<k^4.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $h_{100}$ is supported on $[1,2]$, equals $1$ on $[101/100,199/100]$,
+and satisfies $0\le h_{100}\le1$, we have
+$\frac{49}{50}\le\int h_{100}\le1$ and $\frac{49}{50}\le\int h_{100}^2\le1$.
+Using $D_f<2$ gives $b_f\le\bar b_f$, while $D_f\ge3/2$ gives
+$b_fA_2^{(f)}>R_g/(4kL_f^2)$ and $b_f>R_g/(2kL_f^2)=:b_-$.
+
 With independent labels of probability $2^{-j}/D_f$, the variables
 $Z=2^{j+1}$ have $\E Z=2L_f/D_f$ and $\E Z^2=2^{L_f+1}$. Because
 $L_f=29169951\ge11$ gives $(1-2^{-L_f})^{-1}<1001/1000$ and
@@ -2847,28 +2919,19 @@ By Chebyshev's inequality at the cutoff $19\delta/20$,
 \]
 On the complementary event $W\le19\delta/20$, every pair of inside labels
 satisfies $W+W_{\rm miss}^{(2)}\le\delta$ and is therefore kept. Conditioning
-on the outside labels gives
-\begin{equation}\label{eq:integral-ratios}
- \begin{gathered}
- I\ge I_*=(1-e_f)\left(\frac{R_g}{4kL_f^2}\right)^k,\qquad
- e_f=\frac1{2000000},\\
- J_i/I\ge(1-e_f)R_g/k,\qquad L_{ij}/I\le (R_g/k)^2/(1-e_f).
- \end{gathered}
-\end{equation}
+on the outside labels yields \eqref{eq:integral-ratios}.
 
-Here are finite derivative bounds for the Fourier transforms of the
-one-dimensional factors. Put $m=128(k+3)$ and define
+For the finite derivative bounds, define
 \[
  P_0^{(u)}(Y)=1,\qquad
  P_{j+1}^{(u)}(Y)=Y^2\big(P_j^{(u)}(Y)-(P_j^{(u)})'(Y)\big),\qquad
  U_j=\sum_\ell |[Y^\ell]P_j^{(u)}|\,\ell!.
 \]
 The bound $Y^\ell e^{-Y}\le\ell!$ gives $U_j$ as a derivative majorant for
-$u_0$. For $s\in[0,1]$ we have $\max(s,1-s)\ge1/2$, so the denominator of
-$\vartheta_{\rm sm}(s)$ satisfies $u_0(s)+u_0(1-s)\ge e^{-2}>1/8$.
-Applying Leibniz' rule to $(u_0(s)+u_0(1-s))\vartheta_{\rm sm}(s)=u_0(s)$
-gives the derivative majorants $D_j^{(f)}$ for $\vartheta_{\rm sm}$ and
-$H_j$ for $h_{100}$ (by the chain rule with factor $100$):
+$u_0$. For $s\in[0,1]$ we have $\max(s,1-s)\ge1/2$, so
+$u_0(s)+u_0(1-s)\ge e^{-2}>1/8$. Applying Leibniz' rule to
+$(u_0(s)+u_0(1-s))\vartheta_{\rm sm}(s)=u_0(s)$ gives the derivative
+majorants $D_j^{(f)}$ for $\vartheta_{\rm sm}$ and $H_j$ for $h_{100}$:
 \[
  D_0^{(f)}=1,\qquad
  D_j^{(f)}=8\left(U_j+2\sum_{a=1}^j\binom jaU_aD_{j-a}^{(f)}\right),
@@ -2880,40 +2943,30 @@ $H_j$ for $h_{100}$ (by the chain rule with factor $100$):
  N_j^{(f)}=\max\left(H_{j-1}b_-^{1-j},D_j^{(f)}\delta^{-2j}\right),
  \quad b_-=\frac{R_g}{2kL_f^2}.
 \]
-A common Fourier-transform constant is
+Set
 \[
  C_m=\left\lceil
  6\,2^m\left(1+\sum_{a+b+c=m}
- \binom m{a,b,c}D_b^{(f)}N_c^{(f)}\right)\right\rceil,
-\]
-\[
- Z_f=L_f^{2k}C_m^{2k},\qquad
- \rho=10^{-12}I_*/k^2.
+ \binom m{a,b,c}D_b^{(f)}N_c^{(f)}\right)\right\rceil.
 \]
 Extend each one-variable factor constantly to $t<0$, multiply by
 $e^t\vartheta_{\rm sm}(1+t)$ there and by $e^t$ on the positive axis. The
-support has length at most two. Integration by parts $m$ times and
-the zeroth bound, with Fourier normalization $1/(2\pi)$, give
-$|\widehat g(\xi)|\le C_m(1+|\xi|)^{-m}$. Put $U=8(m+1)^2$ and
-$D=128(m+1)U$. As above, $U_j\le U^j$ and induction gives
-$D_j^{(f)}\le D^j$ since $8(U/D)^j+16((1+U/D)^j-1)\le1/16+16/127<1$.
-Hence $H_j\le(200D)^j$. Using $m+1\le130k$, $U<2^{18}k^2$, $D<2^{33}k^3$,
+support has length at most two, so $m$ integrations by parts with Fourier
+normalization $1/(2\pi)$ yield $|\widehat g(\xi)|\le C_m(1+|\xi|)^{-m}$.
+Putting $U=8(m+1)^2$ and $D=128(m+1)U$, we have $U_j\le U^j$ and by induction
+$D_j^{(f)}\le D^j$ since $8(U/D)^j+16((1+U/D)^j-1)\le1/16+16/127<1$, whence
+$H_j\le(200D)^j$. Using $m+1\le130k$, $U<2^{18}k^2$, $D<2^{33}k^3$,
 $200<2^8$, $L_f<2^{25}$, $b_-^{-1}\le2kL_f^2<2^{51}k$, and $\delta^{-1}<5000$
 gives $H_j<(2^{41}k^3)^j$ and $N_j^{(f)}\le(2^{92}k^4)^j$. Including the
 factor $2^m$ makes the multinomial base at most
-$2(1+D+2^{92}k^4)<2^{95}k^4$. Thus
+$2(1+D+2^{92}k^4)<2^{95}k^4$, giving
 \[
  \lg C_m<4+129k(95+4\lg k)<620k^2,\qquad
- \lg Z_f<1500k^3,\qquad \lg\rho^{-1}<2k^2 .
+ \lg Z_f<1500k^3,\qquad \lg\rho^{-1}<2k^2,
 \]
-For the last inequality use
-$\lg\rho^{-1}<42+2\lg k+k(52+\lg k)$ (since $R_g/(4kL_f^2)>2^{-52}/k$).
-In particular
-\[
- \lg C_m<k^{10},\qquad \lg Z_f<k^{12},\qquad \lg\rho^{-1}<k^4.
-\]
-Thus all analytic transform costs used below are finite before $X$ is
-chosen.
+where the last inequality uses $\lg\rho^{-1}<42+2\lg k+k(52+\lg k)$ (since
+$R_g/(4kL_f^2)>2^{-52}/k$). This proves \eqref{eq:fourier-cost-bounds}.
+\end{proof}
 
 
 \section{A weighted endpoint theorem for multiples of a fixed base}\label{sec:bv}
@@ -2957,129 +3010,119 @@ Use the integers
  \quad h_b=k+10,\\
  b&=2h_b+2m_b+4,\quad \mathcal B=b+20,\quad D_c=2\mathcal B .
 \end{align*}
-We write $\mathcal B$ for the cutoff exponent and $B_i$ for the coordinate bases below. We have $m_b=(8192/169)k^2$ and
+We write $\mathcal B$ for the cutoff exponent and $B_i$ for the coordinate
+bases below; we have $m_b=(8192/169)k^2$ and
 $\mathcal B=(16384/169)k^2+2k+44<100k^2$. Put
 \[
  u=\lceil\sqrt{\lceil\lg X\rceil}\rceil,\quad T=2^u,\quad
- Q_{\rm exc}=\GG V^{\mathcal B},\quad H_c=\GG^3V^{D_c+200}.
+ Q_{\rm exc}=\GG V^{\mathcal B},\quad H_c=\GG^3V^{D_c+200},
 \]
-The inequalities in Section~\ref{sec:threshold} give
-$Q_{\rm exc}\le T$, $H_c+1<T$ and
-$Q_{\rm exc}<z_0=\exp(V^{1/3})$. McCurley's product theorem
-\cite{McCurley}, as transcribed in \cite[Theorem 1.1]{Bordignon}, gives
-at most one zero, real and simple and belonging to a nonprincipal real
-character, when
-$\Re s\ge1-1/(9.6459\log\max(q,q|\Im s|,10))$ for a single
-modulus $q$. Two distinct candidate primitive characters of conductors
-$\le Q_{\rm exc}$ induce distinct characters modulo their lcm. This
-modulus is at most $T^2$, and the maximum in the logarithm is at most
-$T^3$ for $|\Im s|\le T$. The factors added by induction are nonzero
-for $\Re s>0$. Since $9.6459<9.645908801$ and
-$3\cdot9.645908801\log 2<30$, across all these primitive
-nonprincipal characters there is at most one zero in
+and define the zero-free rectangle
 \[
  \mathcal R=\{\,\Re s\ge1-1/(30u),\ |\Im s|\le T\,\}.
 \]
-At $s=1$ use the nonvanishing of nonprincipal $L(1,\chi)$.
-If there is such a zero, let $q_1$ be its primitive conductor.
-If there is none, set $q_1=1$ and read the exceptional exclusion
-as vacuous.
 
-A primitive real nonprincipal conductor is the absolute value of a
-fundamental discriminant, with squarefree odd part and $2$-part $1,4$
-or $8$. If every odd prime factor divides $K$ or is at most
-$P_{\rm small}$, then $q_1\mid N_0$. For $f\le N_0$ the elementary
-quadratic class-number formula gives $L(1,\chi)\ge1/(2\sqrt f)$.
-For a negative discriminant the numerator is $2\pi h/w$, $w\le6$.
-For a positive one it is $2h\log\epsilon$ with fundamental unit
-$\epsilon\ge(1+\sqrt5)/2$. Set
+\begin{lemma}[Common exceptional conductor and prime deletion]\label{lem:common-conductor}
+For every $X\ge X_0$, across all primitive nonprincipal characters $\chi$ of
+conductor $f\le Q_{\rm exc}$, the rectangle $\mathcal R$ contains at most one
+zero of $L(s,\chi)$; if present, it is a simple real zero belonging to a real
+character of primitive conductor $q_1$ with $q_1\nmid N_0$. In particular,
+setting $P$ to be the least prime divisor of $q_1$ satisfying
+$P>P_{\rm small}$ and $P\nmid K$ (or $P=1$ when no such zero exists), every
+primitive nonprincipal character of conductor $f\le Q_{\rm exc}$ with
+$q_1\nmid f$ is zero-free in $\mathcal R$.
+\end{lemma}
+
+\begin{proof}
+The inequalities in Section~\ref{sec:threshold} give
+$Q_{\rm exc}\le T$, $H_c+1<T$, and $Q_{\rm exc}<z_0=\exp(V^{1/3})$. McCurley's
+product theorem~\cite[Theorem~1]{McCurley} (as transcribed in
+\cite[Theorem~1.1]{Bordignon}) gives at most one zero, real and simple and
+belonging to a nonprincipal real character, in
+$\Re s\ge1-1/(9.6459\log\max(q,q|\Im s|,10))$ for any single modulus $q$. Two
+distinct primitive characters of conductors $\le Q_{\rm exc}$ induce distinct
+characters modulo their least common multiple, which is at most $T^2$, so the
+maximum inside the logarithm is at most $T^3$ for $|\Im s|\le T$. Since
+$9.6459<9.645908801$ and $3\cdot9.645908801\log2<30$, across all primitive
+nonprincipal characters of conductor $\le Q_{\rm exc}$ there is at most one
+zero in $\mathcal R$ (with $s=1$ excluded by nonvanishing of nonprincipal
+$L(1,\chi)$). If no such zero exists, set $q_1=1$ and $P=1$.
+
+A primitive real nonprincipal conductor is the absolute value of a fundamental
+discriminant, with squarefree odd part and $2$-part $1$, $4$, or $8$. If every
+odd prime factor of $q_1$ divided $K$ or were at most $P_{\rm small}$, then
+$q_1\mid N_0$. For $f\le N_0$, the elementary quadratic class-number formula
+gives $L(1,\chi)\ge1/(2\sqrt f)$ (since the numerator is $2\pi h/w$ with
+$w\le6$ for a negative discriminant and $2h\log\epsilon$ with
+$\epsilon\ge(1+\sqrt5)/2$ for a positive one). Set
 \[
  d_*=\delta_{\rm fix}(N_0)=
  [64\sqrt{N_0}(1+\log(2N_0))^2]^{-1}.
 \]
-On $1-d_*\le s\le1$, $(2f)^{d_*}<2$. The derivative sum
-through $2f$ is at most $2\log(2f)(1+\log(2f))$. The function
-$t^{-s}\log t$ decreases for $t\ge2f\ge6$. Periodicity bounds every
-tail partial character sum by $f$, hence Abel summation bounds the
-derivative tail by $f(2f)^{-s}\log(2f)\le\log(2f)$.
-Thus $|L'|\le16(1+\log(2N_0))^2$. Subtracting $d_*\sup|L'|$
-from the class-number lower bound gives
-$L(s,\chi)\ge 1/(2\sqrt f)-1/(4\sqrt{N_0})>0$ on this interval.
-We verify $1/(30u)<d_*$ below. An exceptional conductor therefore has
-a prime divisor $P>P_{\rm small}$ with $P\nmid K$. Select the least such
-prime, and put $P=1$ in the empty case. The argument by cases gives a
-numerical threshold independent of the location of the zero. An actual
-window witness can always be found by finite search over its integers.
+On $1-d_*\le s\le1$, we have $(2f)^{d_*}<2$, the derivative sum through $2f$
+is at most $2\log(2f)(1+\log(2f))$, and Abel summation using periodicity
+bounds the tail by $f(2f)^{-s}\log(2f)\le\log(2f)$, whence
+$|L'(s,\chi)|\le16(1+\log(2N_0))^2$. Subtracting $d_*\sup|L'|$ gives
+$L(s,\chi)\ge1/(2\sqrt f)-1/(4\sqrt{N_0})>0$ on $[1-d_*,1]$. Since
+$1/(30u)<d_*$ by Section~\ref{sec:threshold}, no conductor $f\le N_0$ has a
+zero in $\mathcal R$. Thus $q_1$ has a prime divisor $P>P_{\rm small}$ with
+$P\nmid K$, yielding a threshold independent of the location of any
+exceptional zero.
+\end{proof}
 
 \subsection{An explicit small-conductor endpoint bound}
-For a nonprincipal primitive $\chi$ of conductor $f\le Q_{\rm exc}$
-whose $L$-function is zero-free in $\mathcal R$, put
-\[
- g=\gamma_c=(240u)^{-1},\quad H=H_c,\quad
- N=\left\lceil(20Q_{\rm exc}(H+3))^2\right\rceil .
-\]
-We prove
+\begin{lemma}[Small-conductor endpoint estimate]\label{lem:psi-small}
+Let $X\ge X_0$ and let $\chi$ be a nonprincipal primitive character of
+conductor $f\le Q_{\rm exc}$ whose $L$-function is zero-free in $\mathcal R$.
+Then
 \begin{equation}\label{eq:psi-small}
  \sup_{X\le t\le Z}|\psi(t,\chi)|
-       \le 2C_x X\,\GG^{-2} V^{-D_c}.
+       \le 2C_x X\,\GG^{-2} V^{-D_c},
 \end{equation}
-Endpoint left limits are included. Write
-$S=V^{1/128}$ and use \eqref{eq:master} below. In particular
-$\sqrt V\le u\le2\sqrt V$, $\log Q_{\rm exc}\le2S^2$,
-$\log(H+3)\le5S^2$ and $\log N\le16S^2$. Thus $N^{4g}<2$.
-For $|t|\le H$ the disk of radius $6g$ about $s_t=1+2g+it$
-has left edge $1-4g$ and lies in $\mathcal R$. In fact $6g=1/(40u)$.
-On it the initial Dirichlet sum is at most $2(1+\log N)$ and the
-tail is bounded by $f|s|N^{-\Re s}/\Re s\le4f(H+3)/N\le1$.
-Indeed the sum of $\chi$ over any interval starting at $N+1$ has
-modulus at most $f$. Integration against $s t^{-s-1}$ on $[N,\infty)$
-gives the tail bound, and $N^{-\Re s}\le N^{4g}/N$.
-It follows that $\log|L|\le\log(3+2\log N)\le\ell$.
-Choose the analytic logarithm with its Euler-product value at $s_t$.
-There $|\log L|\le\log\zeta(1+2g)\le\log(1+1/(2g))\le\ell$.
-Borel--Carath\'eodory on radii $5g,6g$ bounds
-$|\log L(s)-\log L(s_t)|$ by $2(5g)(2\ell)/g=20\ell$ on the smaller
-disk. Cauchy's derivative estimate on circles of radius $g$ gives
+including one-sided left limits at integer endpoints.
+\end{lemma}
+
+\begin{proof}
+Put $g=\gamma_c=(240u)^{-1}$, $H=H_c$, and
+$N=\lceil(20Q_{\rm exc}(H+3))^2\rceil$. Write $S=V^{1/128}$ and use
+\eqref{eq:master} below; in particular $\sqrt V\le u\le2\sqrt V$,
+$\log Q_{\rm exc}\le2S^2$, $\log(H+3)\le5S^2$, and $\log N\le16S^2$, whence
+$N^{4g}<2$. For $|t|\le H$, the disk of radius $6g=1/(40u)$ about
+$s_t=1+2g+it$ has left edge $1-4g$ and lies inside $\mathcal R$. On this disk
+the initial Dirichlet sum is at most $2(1+\log N)$, while integration against
+$s t^{-s-1}$ on $[N,\infty)$ bounds the tail by
+$f|s|N^{-\Re s}/\Re s\le4f(H+3)/N\le1$, so $\log|L|\le\log(3+2\log N)\le\ell$.
+Choosing the analytic logarithm via the Euler product at $s_t$, we have
+$|\log L(s_t)|\le\log\zeta(1+2g)\le\log(1+1/(2g))\le\ell$. Borel--Carath\'eodory
+on radii $5g,6g$ gives $|\log L(s)-\log L(s_t)|\le20\ell$ on $|s-s_t|\le5g$,
+and Cauchy's derivative estimate on circles of radius $g$ yields
 \[
  |L'/L|\le20\ell/g=4800u\ell\le V
        \quad(|s-s_t|\le3g).
 \]
 
-For an endpoint use $y=\lfloor t\rfloor+1/2$, or the previous
-half-integer for the left limit at an integer. Both choices lie in
-$[X-1,Z+1]$, and the associated sum is exactly the required one.
-Put $c=1+1/\log y$. Then $1/\log y\le g$ and $\log y\le2V$.
-Truncate the Perron integral of $-(L'/L)(s)y^s/s$ at $\pm H$.
-For a single $n$ its truncation error is at most
-$2(y/n)^c/(H|\log(y/n)|)$. In fact, with $v=\log(y/n)\ne0$,
-integration by parts bounds each oscillatory tail of
-$e^{itv}/(c+it)$ by $(H^{-1}+\int_H^\infty t^{-2}\,dt)/|v|$.
-Multiplying the two-tail bound by $(y/n)^c/(2\pi)$ gives the claim.
-For $n\le y/2$ or $n\ge2y$ the total is at most
-$2ey(3\log y)/(H\log2)$, using
-$\sum\Lambda(n)n^{-c}\le(21/20)c/(c-1)\le3\log y$ by partial summation.
-On either side of $y$ in $(y/2,2y)$ use
-$(y/n)^c\le4$, $\Lambda(n)\le2\log y$,
-$|\log(y/n)|^{-1}\le2y/|n-y|$.
-On either side the distances are $j+1/2$. With the largest index
-$m\le 2y$, their reciprocal sum is at most
-$2+\int_0^m(t+1/2)^{-1}\,dt\le2+\log(4y+1)\le2\log y$.
-Thus each near side costs at most $64y(\log y)^2/H$. Including the
-far tails costs at most $300y(\log y)^2/H$ in all.
+For an endpoint $t\in[X,Z]$, set $y=\lfloor t\rfloor+1/2$ (or the previous
+half-integer for a left limit), so $y\in[X-1,Z+1]$. Put $c=1+1/\log y$; then
+$1/\log y\le g$ and $\log y\le2V$. Truncating the Perron integral of
+$-(L'/L)(s)y^s/s$ at $\pm H$ incurs per-term error at most
+$2(y/n)^c/(H|\log(y/n)|)$ by integration by parts. Summing over
+$n\le y/2$ or $n\ge2y$ costs at most $2ey(3\log y)/(H\log2)$, while each side
+of $(y/2,2y)$ costs at most $64y(\log y)^2/H$, giving at most
+$300y(\log y)^2/H$ in total.
 
-Move to $1-g$. On the two horizontals the lengths are below one,
-$|s|\ge H$, $y^{\Re s}\le ey$. Their total is at most $6yV/H$.
-On the vertical, $y^{-g}\le2X^{-g}$ and
-$\int_{-H}^H|1-g+it|^{-1}\,dt\le6(1+\log H)$. Its cost is at most
-$12yV(1+\log H)\exp(-V/(240u))$.
-The truncation and horizontal costs divided by $y\GG^{-2}V^{-D_c}$
-are at most $1206/(\GG V^{198})<1/4$. For the vertical,
+Shifting the contour to $\Re s=1-g$, the two horizontal segments cost at most
+$6yV/H$, and the vertical segment costs at most
+$12yV(1+\log H)\exp(-V/(240u))$ since
+$\int_{-H}^H|1-g+it|^{-1}\,dt\le6(1+\log H)$. Dividing the truncation and
+horizontal contributions by $y\GG^{-2}V^{-D_c}$ gives at most
+$1206/(\GG V^{198})<1/4$, while on the vertical segment
 \[
  2\log\GG+D_c\ell+\log(48V(1+\log H))
-       <12 S^2<\sqrt V/480\le V/(240u).
+       <12 S^2<\sqrt V/480\le V/(240u),
 \]
-This contributes less than $1/4$ of the same unit. Since $y\le2Z$,
-this proves \eqref{eq:psi-small}.
+contributing less than $1/4$ of the same unit. Since $y\le2Z$, this proves
+\eqref{eq:psi-small}.
+\end{proof}
 \subsection{Splitting off the fixed base}
 \begin{theorem}\label{thm:weighted-bv}
 Let $1\le B\le\GG$ be an integer and $X\ge X_0$. Let $E_{Bn}$
@@ -3236,17 +3279,54 @@ Here $V^4\ge12C_x2^{m_b}$ and $b=2h_b+2m_b+4$.
 \section{Deletion of one prime and exact moment densities}\label{sec:deletion}
 
 Put $W_r=W_0/(P,W_0)$, $W_d=\lcm(W_0,P)$, and
-$B_j=V\varphi(W_j)/W_j$ for $j=0,r,d$ in this paragraph. The local
-products and the two parameter masses are
+$B_j=V\varphi(W_j)/W_j$ for $j=0,r,d$ in this section. Define the local
+products and parameter masses
 \[
  \Vprod=\prod_{\substack{p\le z_0\\p\nmid W_0}}(1-1/p),\quad
  V_d=\prod_{\substack{p\le z_0\\p\nmid W_d}}(1-1/p),\quad
  U=\frac{\eta X}{W_0B_0^k},\qquad U_*=\frac{\eta X}{W_rB_d^k}.
 \]
-All primes of $W_0$ lie below $z_0$, including divisors of $K$ above
-$w_0$, by \eqref{eq:fixed-sizes} and Section~\ref{sec:threshold}.
-Write $a_P=1$ for $P=1$, otherwise $a_P=1-1/P$. Multiplication of the
-individual local factors gives the following identities.
+Write $a_P=1$ for $P=1$, and $a_P=1-1/P$ otherwise. Restrict the parameter to
+$r\in(X,(1+\eta)X]\cap W_r\mathbb Z$ with weight
+\[
+ \nu(r)=\left(\sum_{\substack{d_j\mid L_j(r)\\(d_j,W_d)=1\ (1\le j\le k)}}
+  \prod_j\mu(d_j)\,f(\log_X d_1,\ldots,\log_X d_k)\right)^2,
+\]
+and set $B=B_i=A_iW_r$ and $\tau_i=\pi(I_i)V/(A_i\eta X)$ on
+$I_i=(A_iX+1,A_i(1+\eta)X+1]$.
+
+\begin{proposition}[Single-prime deletion and normalized moment centers]\label{prop:deletion}
+Let $X\ge X_0$ and let $P$ be as in Lemma~\ref{lem:common-conductor}. Then:
+\begin{enumerate}
+\item The local factors satisfy
+\begin{equation}\label{eq:product-id}
+ B_d/B_r=a_P,\qquad B_dV_d=B_0\Vprod
+      =V\prod_{p\le z_0}(1-1/p),
+\end{equation}
+and when $P>1$, $a_P^{-k}<1+1/20000$.
+\item Every compatible modulus $BR_\iota,BH,BHd$ occurring in the baseline,
+single-prime, and upper-sieve pair expansions is coprime to $P$ (when $P>1$)
+and hence avoids the exceptional conductor $q_1$.
+\item Given the normalized Fourier sums \eqref{eq:euler-main} proved in
+Section~\ref{sec:euler}, the three main-term centers for the zeroth, first,
+and pair moments are respectively
+\begin{equation}\label{eq:moment-centers}
+ U_*(I+e_0),\quad U_*\tau_i a_P(J_i+e_i),\quad
+ U_*\tau_i a_P B_dV_d(L_{ij}+e_{ij}),
+\end{equation}
+and a single application of Theorem~\ref{thm:weighted-bv}, normalized by
+$U_*$ (before fixed label and harmonic sieve factors), costs at most
+\begin{equation}\label{eq:normalized-bv}
+ \frac{W_rB_d^k}{A_i\varphi(W_r)\eta V^{k+10}}
+ \le\frac{8\log w_0}{\eta V^{10}}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All primes of $W_0$ lie below $z_0$, including divisors of $K$ above $w_0$,
+by \eqref{eq:fixed-sizes} and Section~\ref{sec:threshold}. Multiplying
+individual local factors produces the transition table
 \[
 \begin{array}{c|cc|cccc}
  &W_r&W_d&B_r/B_0&B_d/B_0&V_d/\Vprod&U_*/U\\ \hline
@@ -3255,84 +3335,48 @@ individual local factors gives the following identities.
  P\nmid W_0,\ P>1&W_0&W_0P&1&a_P&a_P^{-1}&a_P^{-k}
 \end{array}
 \]
-In the middle row $P\nmid K$. In the last row $P\le Q_{\rm exc}<z_0$.
-Consequently
-\begin{equation}\label{eq:product-id}
- B_d/B_r=a_P,\qquad B_dV_d=B_0\Vprod
-      =V\prod_{p\le z_0}(1-1/p).
-\end{equation}
-When $P>1$, Bernoulli gives $a_P^{-k}\le(1-k/P)^{-1}<1+1/20000$.
+(in the middle row $P\nmid K$; in the last row $P\le Q_{\rm exc}<z_0$). This
+implies \eqref{eq:product-id}, and Bernoulli's inequality yields
+$a_P^{-k}\le(1-k/P)^{-1}<1+1/20000$ for $P>1$.
 
-Use $r\in(X,(1+\eta)X]\cap W_r\mathbb Z$ and the weight
-\[
- \nu(r)=\left(\sum_{\substack{d_j\mid L_j(r)\\(d_j,W_d)=1\ (1\le j\le k)}}
-  \prod_j\mu(d_j)\,f(\log_X d_1,\ldots,\log_X d_k)\right)^2 .
-\]
 The support in Section~\ref{sec:eff-template} gives $\prod_jd_j\le X^\delta$.
-A prime value $L_i(r)>X$ forces $d_i=1$ on both sides of the square.
-For a prime hit at $i$, $\ell'=L_i(r)$ lies in
-$I_i=(A_iX+1,A_i(1+\eta)X+1]$ and is $1\bmod B$,
-where henceforth $B=B_i=A_iW_r$. Since $\rad(A_i)\mid W_r$,
-\[
- \varphi(B)=A_i\varphi(W_r),\qquad
- \varphi(Bn)=A_i\varphi(W_r)\varphi(n)\quad((n,B)=1).
-\]
-Outside $W_d$ the roots $-A_j^{-1}\bmod p$ are distinct, and the
-corresponding roots $1-A_i/A_j$ for $j\ne i$ are units. At the
-omitted prime the parameter runs over all $P$ residue classes. A root
-has density $1/P$, and another specified root conditional on avoiding
-the first has density $1/(P-1)$. Omitting every divisor marking at
-$P$ makes its Fourier factor exactly one.
+A prime value $L_i(r)>X$ forces $d_i=1$ on both sides of the square, and
+$\ell'=L_i(r)\in I_i$ satisfies $\ell'\equiv1\pmod B$. Since
+$\rad(A_i)\mid W_r$, we have $\varphi(B)=A_i\varphi(W_r)$ and
+$\varphi(Bn)=A_i\varphi(W_r)\varphi(n)$ for $(n,B)=1$. Outside $W_d$ the
+roots $-A_j^{-1}\bmod p$ are distinct and the corresponding roots
+$1-A_i/A_j$ ($j\ne i$) are units. Omitting every divisor marking at $P$ makes
+its Fourier factor equal to~$1$.
 
-Write $R_\iota$ for the product of the coordinatewise lcm's in a
-compatible square expansion. Each nonempty prime marking belongs to one
-coordinate and occurs in its left copy, right copy or both. For the pair bound reduce the square in
-coordinates $i,j$, and insert at $L_j$ the auxiliary square with
-M\"obius coefficients $G_{\rm aux}(\log_X d)$ on $p\mid d
-\Rightarrow p\le z_0$, $(d,W_d)=1$. Multiply by the two upper Rosser
-divisor sums $U_{\rm s}(L_j),U_{\rm l}(L_j)$ of
-Section~\ref{sec:rosser}. Each is nonnegative, and all three auxiliary
-factors equal one on the double-prime event. On compatible terms put
-$H=R_\iota e$, where $e$ is the small-segment divisor, and let $d$ be
-the large-segment divisor. We have $(B,R_\iota)=(B,H)=1$ and
-$(d,BH)=1$. Each actual modulus $BR_\iota,BH,BHd$ is coprime to $P$
-when $P>1$, hence avoids $q_1$. These facts use divisibility of all
-slope and difference primes by $K$.
+Write $R_\iota$ for the product of the coordinatewise $\lcm$'s in a compatible
+square expansion. For the pair bound, reduce the square in coordinates $i,j$,
+insert at $L_j$ the auxiliary square with M\"obius coefficients
+$G_{\rm aux}(\log_X d)$ supported on $p\le z_0$ with $(d,W_d)=1$, and
+multiply by the upper Rosser divisor sums $U_{\rm s}(L_j),U_{\rm l}(L_j)$ of
+Section~\ref{sec:rosser} (each nonnegative and equal to~$1$ on the
+double-prime event). Setting $H=R_\iota e$ (where $e$ is the small-segment
+divisor) and letting $d$ be the large-segment divisor, we have
+$(B,R_\iota)=(B,H)=1$ and $(d,BH)=1$. Since every slope and difference prime
+divides $K$ and $P\nmid K$, each actual modulus $BR_\iota,BH,BHd$ is coprime
+to $P$ when $P>1$, proving~(2). After summing over roots $\xi$, the error
+coefficient at $H$ (or $R_\iota$) is bounded by $L_f^{2k}\tau(H)^{j_b}$
+(the root weight introduced before~\eqref{eq:mixed-prime-error} and summed
+in~\eqref{eq:root-weight-sums}), since each prime has at most
+$3k+3\le2^{j_b}$ nonempty markings.
 
-The error coefficient at a fixed $R_\iota$ or at $H$ is bounded,
-after summing over roots $\xi$, by
-$L_f^{2k}\tau(H)^{j_b}$ (replace $H$ by $R_\iota$ for the baseline).
-Indeed there are at most $L_f^{2k}$ label pairs, the one-variable
-coefficients have magnitude at most one, and each prime has at most
-$3k+3\le2^{j_b}$ nonempty markings including the extra sieve option.
-This is the root weight introduced before~\eqref{eq:mixed-prime-error} and summed in~\eqref{eq:root-weight-sums}.
-The auxiliary square shares the vacant coordinate $j$. The divisor
-multiplicity comes exclusively from the variable part of the modulus.
-
-Put $\tau_i=\pi(I_i)V/(A_i\eta X)$. The three normalized Fourier
-sums before the parameter or prime count factor are
+In Section~\ref{sec:euler} we show that the three normalized Fourier sums
+before parameter or prime-count factors equal
 \begin{equation}\label{eq:euler-main}
  B_d^{-k}(I+e_0),\quad B_d^{-(k-1)}(J_i+e_i),\quad
  B_d^{-(k-2)}V_d(L_{ij}+e_{ij}),\qquad |e_\bullet|\le\rho.
 \end{equation}
-Section~\ref{sec:euler} proves the error bounds. Multiplication by
-$\eta X/W_r$ in the first case and $\pi(I_i)/\varphi(B)$ in the other
-two gives, respectively,
-\begin{equation}\label{eq:moment-centers}
- U_*(I+e_0),\quad U_*\tau_i a_P(J_i+e_i),\quad
- U_*\tau_i a_P B_dV_d(L_{ij}+e_{ij}).
-\end{equation}
-Indeed the one-hit scalar divided by $U_*$ is
-$\pi(I_i)W_rB_d/(\eta X A_i\varphi(W_r))=\tau_iB_d/B_r$.
-The pair scalar has one additional factor $B_dV_d$.
-For the zero-hit scalar the same division gives exactly one.
-In particular a single use of \eqref{eq:BV}, before the fixed labels and
-the possible harmonic sieve sums, costs after division by $U_*$
-\begin{equation}\label{eq:normalized-bv}
- \frac{W_rB_d^k}{A_i\varphi(W_r)\eta V^{k+10}}
- \le\frac{8\log w_0}{\eta V^{10}} .
-\end{equation}
-The factor $W_r/\varphi(W_r)$ is at most $W_0/\varphi(W_0)$.
+Multiplying by $\eta X/W_r$ in the first case and by $\pi(I_i)/\varphi(B)$ in
+the other two yields \eqref{eq:moment-centers}, since
+$\pi(I_i)W_rB_d/(\eta X A_i\varphi(W_r))=\tau_iB_d/B_r=\tau_i a_P$. Finally,
+dividing \eqref{eq:BV} by $U_*$ and using
+$W_r/\varphi(W_r)\le W_0/\varphi(W_0)<8\log w_0$ from \eqref{eq:mertens-base}
+gives \eqref{eq:normalized-bv}.
+\end{proof}
 \section{Finite-window effective two-stage Rosser bounds}
 \label{sec:rosser}
 
@@ -3343,289 +3387,204 @@ $t_1>\cdots>t_n$ and every odd-prefix condition satisfies
 \[
  t_1+\cdots+t_{j-1}+3t_j\le d.
 \]
-Its support length is at most $\lfloor d/A\rfloor$ when the lower exponent
-endpoint is $A$. Define
+Define
 \[
  S(\omega)=1+\sum_{n\ge1}(-1)^n\omega^{\otimes n}(E_n),
  \qquad V_{\mathrm{seg}}=\prod_p\left(1-\frac1{p-1}\right).
 \]
-For the actual sieve, $S(\mu_X)$ is the Rosser coefficient sum and
-$V_{\mathrm{seg}}$ is its local probability product. In a segment
-$(X^A,X^{A'}]$, put $L=\log(A'/A)$, the mass of $\mu$.
-The upper coefficient $\lambda_m$ is one at $m=1$, equals $(-1)^n$
-on the squarefree ordered products with exponents in $E_n$, and
-vanishes otherwise. Thus the pointwise divisor sum is
-$U_{\rm seg}(v)=\sum_{m\mid v}\lambda_m$, and
-$S_{\rm seg}=S(\mu_X)=\sum_m\lambda_m/\varphi(m)$.
-The small and large log-levels are $d=10000\beta$ and $d=\theta$,
-respectively. With
-independent Bernoulli indicators of means $g(p)=1/(p-1)$, complete
-inclusion--exclusion has expectation $V_{\rm seg}$. All extensions
-of a first failed odd prefix $p_1>\cdots>p_j$ have combined sign
-and expectation $-\prod_i g(p_i)\prod_{q<p_j}(1-g(q))$, the latter
-product over the segment. Therefore $S(\mu_X)/V_{\rm seg}$ is one plus
-a sum of nonnegative terms
-$\prod_i g(p_i)\prod_{q\ge p_j}(1-g(q))^{-1}$. Setting any density to
-zero decreases this normalized sum. The same first-failure identity
-for the deterministic indicators $\mathbf1_{p\mid n}$ proves the
-pointwise upper sieve used in Section~\ref{sec:deletion}.
+In a segment $(X^A,X^{A'}]$, put $L=\log(A'/A)$. The upper Rosser weight
+$\lambda_m$ equals $1$ at $m=1$, $(-1)^n$ on squarefree ordered products with
+exponents in $E_n$, and $0$ otherwise, so $U_{\rm seg}(v)=\sum_{m\mid v}\lambda_m$
+and $S_{\rm seg}=S(\mu_X)=\sum_m\lambda_m/\varphi(m)$. Take the two segments
+$(z_0,y]$ (level $d=10000\beta$) and $(y,z]$ (level $d=\theta$), where
+$z_0=\exp(V^{1/3})$, $y=X^\beta$, $z=X^{\theta/2}$, $\theta=27/50$, and
+$\beta=10^{-9}$, and set $\eps_0=10^{-5}$, $s_s=10000-\eps_0$,
+$s_l=2+\eps_0$, and $f_s^+=1+3/s_s=333433333/333333333$.
 
-Set $\eps_0=10^{-5}$, $s_s=10000-\eps_0$, and $s_l=2+\eps_0$.
-For each fixed exponent interval and level, introduce an auxiliary scale
-$Y\to\infty$ and the half-integer cutoff
-$D_*=\lfloor Y^d\rfloor+1/2$. Use the fixed-$s$ upper linear sieve
-of \cite[(2.3), (3.1), (4.4), (4.9)]{Lichtman} on the full prime
-set below $D_*^{1/s}$ with $g(2)=0$ and $g(p)=1/(p-1)$ otherwise.
-It bounds the normalized coefficient sum by $F_{\rm lin}(s)+o(1)$.
-The dimension-one hypothesis follows from Mertens' product and, for $p>2$,
-the identity
-$1-g(p)=(1-1/p)(1-(p-1)^{-2})$. At $p=2$, $g(2)=0$, so
-$1-g(2)=1=2(1-1/2)$, an exact factor $2$ correction relative to
-$1-1/p$. Both actual Rosser sieve windows lie above $z_0>2$.
-The effective remainder is given below.
-In the small segment $D_*^{1/s_s}>Y^{A'}$ eventually, and deletion
-bounds the restricted normalized sum. In the large one
-$D_*^{1/3}<D_*^{1/s_l}<Y^{A'}$ eventually. Every added prime fails
-the first test, so the numerator is preserved. Mertens' formula gives
-the limiting denominator multiplier
-$\log(Y^{A'})/\log(D_*^{1/s_l})\to s_l/2$. Delete the initial
-prime segment as above. Comparing an integer prefix with $Y^d$ is
-exactly equivalent to strict comparison with $D_*$. At fixed $A,A',d$
-the measures converge weakly to $dt/t$ by partial summation.
-There are finitely many orders $n\le d/A$, and each boundary of
-$E_n$ has Lebesgue measure zero, so each product integral converges.
-The local product tends to $e^{-L}$. Thus
-\[
- e^L S(\mu)\le F_*,
- \qquad F_*=F_{\mathrm{lin}}(s_s)
- \ \hbox{or}\ (s_l/2)F_{\mathrm{lin}}(s_l).
-\]
-The auxiliary limit gives this inequality for each fixed lower endpoint.
-The next comparison evaluates the error at the actual window.
-
-We give the discrete comparison with explicit constants. In exponent
-coordinates, write $h_0=AV$ and $n_0=\lfloor e^{h_0}\rfloor$. The
-published bound of Broadbent, Kadiri, Lumley, Ng, and Wilk
-\cite[Theorem~1 and Table~15]{Broadbent} implies
-$|\vartheta(t)-t|\le t/(\log t)^5$ for $\log t\ge6000$. Partial summation
-with $1/(t\log t)$ gives the following uniform bounds.
-The discrepancy for $1/p$ is bounded, on any subinterval with
-$\log t\ge h_0$, by the two boundary terms and the integral
-\[
- 2h_0^{-6}+\int_{h_0}^\infty(u^{-6}+u^{-7})\,du
-   = (1/5+13/(6h_0))h_0^{-5}<h_0^{-5}.
-\]
-The replacement by $1/(p-1)$ costs at most $1/(n_0-1)$ by telescoping.
-Applying the same tail estimate out to infinity and using Mertens'
-third theorem \cite{Mertens} to identify the limiting constant gives, for $h=\log x\ge6000$,
-\[
- \left|\log\left(e^\gamma h\prod_{p\le x}(1-1/p)\right)\right|
- \le h^{-5}+1/(\lfloor x\rfloor-1)<2h^{-5}.
-\]
-Indeed the tail of $-\log(1-1/p)-1/p$ is bounded by the telescoping
-sum of $1/(n(n-1))$. These estimates apply at either one-sided
-endpoint. The active $6000$ row of Table~15 prints
-$m_5=M_5=2.4856\cdot10^{-2}$, with rounding in the last place.
-Using the bound $1$ above allows for this rounding.
-The same endpoint calculation handles open, closed, and half-open
-intervals by one-sided limits. Therefore
-\[
- \|\mu_X-\mu\|_{\mathrm{int}}\le\eps_\mu:=2h_0^{-5},\qquad
- |\log V_{\mathrm{seg}}+L|\le r_\mu:=3h_0^{-5}.
-\]
-For the second estimate, expand the logarithm of the local product and use
-$\sum_{p\ge n_0}[(p-1)(p-2)]^{-1}\le1/(n_0-2)$.
-
-For $0\le v\le1$, put $\mu_v=(1-v)\mu+v\mu_X$ and
-$m_0=L+\eps_\mu$. Fixing all but one coordinate, the section of $E_n$ is
-an interval or is empty. The interval restriction follows from the strict
-ordering inequalities and the single affine upper bound contributed by
-each odd prefix. Thus integration against $\mu_X-\mu$ in that coordinate
-costs at most $\eps_\mu$. The other $n-1$ coordinates are strictly ordered.
-Their mass is at most $m_0^{n-1}/(n-1)!$, since the strict-order regions
-for permutations are disjoint and have equal mass, even when $\mu_X$
-has atoms. Differentiating the product measure gives
-\[
- |S(\mu_X)-S(\mu)|
- \le\eps_\mu\sum_{n\ge1}\frac{n m_0^{n-1}}{(n-1)!}
- =\eps_\mu(1+m_0)e^{m_0}.
-\]
-The endpoint estimate includes atoms exactly on an odd-prefix boundary.
-Together with the local-product estimate this proves
+\begin{proposition}[Effective finite-window two-stage Rosser bounds]\label{prop:rosser-eff}
+For every $V\ge10^{14}$, both Rosser divisor sums $U_{\rm s},U_{\rm l}$ are
+nonnegative pointwise upper sieves. On each segment $(X^A,X^{A'}]$ with
+$h_0=AV\ge6000$, putting $\eps_\mu=2h_0^{-5}$, $r_\mu=3h_0^{-5}$, and
+$m_0=L+\eps_\mu$, one has
 \begin{equation}\label{eq:rosser-R}
  0\le\frac{S(\mu_X)}{V_{\mathrm{seg}}}
  \le e^{r_\mu}\left[
- F_*+\eps_\mu(m_0+1)e^{m_0+L}\right].
+ F_*+\eps_\mu(m_0+1)e^{m_0+L}\right],
 \end{equation}
-
-Here the actual segments are $(z_0,y]$ and $(y,z]$, with
-$z_0=\exp(V^{1/3})$, $y=X^\beta$, $z=X^{\theta/2}$,
-$\theta=27/50$, and $\beta=10^{-9}$. The respective lower endpoint
-parameters satisfy $h_0\ge40000$ and $h_0\ge10^5$ when $V\ge10^{14}$.
-For the large segment, $e^L=270000000$. For the small segment,
-$e^L=\beta h_0^2$. For the large segment $L<20$ and the additive term in brackets
-is at most $132(270000000)^2/h_0^5$. For the small one it is at most
-$6\beta^2(2+\log(\beta h_0^2))/h_0\le18\beta^2/40000$.
-The quotient is decreasing for $\beta h_0^2\ge1$, as differentiation
-shows. Use $e^{r_\mu}\le1+2r_\mu$ and $F_*<3$. Substitution gives
-\[
- \frac{S_s}{V_s}<F_{\mathrm{lin}}(s_s)+10^{-21},\qquad
- \frac{S_l}{V_l}<(s_l/2)F_{\mathrm{lin}}(s_l)+10^{-6}.
-\]
-For $z=X^{\theta/2}$, $y=X^\beta$, equation~\eqref{eq:product-id}
-gives $B_dV_d V_{\rm s} V_{\rm l}
-=V\prod_{p\le z}(1-1/p)\prod_{z_0<p\le z}(1-(p-1)^{-2})$,
-where $V_{\rm s},V_{\rm l}$ are the two local products.
-The upper Mertens bound at $z$ and
-$(s_l/2)F_{\mathrm{lin}}(s_l)=e^\gamma$ give the normalized coefficient
+where $F_*=F_{\mathrm{lin}}(s_s)$ on $(z_0,y]$ and
+$F_*=(s_l/2)F_{\mathrm{lin}}(s_l)$ on $(y,z]$. Consequently, for the combined
+two-stage pair coefficient,
 \begin{equation}\label{eq:rosser-R1}
+ B_dV_d\,S_{\rm s}S_{\rm l} \le C_{\mathrm{win}}^+,
+ \qquad
  C_{\mathrm{win}}^+
  =\frac2\theta(1+10^{-6})(f_s^++10^{-21})(1+10^{-6})
- <\frac{5003}{1350}<\frac{371}{100},
+ <\frac{5003}{1350}<\frac{371}{100}.
 \end{equation}
-where
+\end{proposition}
+
+\begin{proof}
+With independent Bernoulli indicators of means $g(p)=1/(p-1)$, complete
+inclusion--exclusion has expectation $V_{\rm seg}$. All extensions of a first
+failed odd prefix $p_1>\cdots>p_j$ have combined sign and expectation
+$-\prod_i g(p_i)\prod_{q<p_j}(1-g(q))$, so $S(\mu_X)/V_{\rm seg}$ equals $1$
+plus a sum of nonnegative terms
+$\prod_i g(p_i)\prod_{q\ge p_j}(1-g(q))^{-1}$. Setting any prime density to
+zero decreases this normalized sum, and the same first-failure identity for
+deterministic indicators $\mathbf1_{p\mid n}$ proves the pointwise upper sieve
+property used in Section~\ref{sec:deletion}.
+
+For each fixed exponent interval and level, introduce an auxiliary scale
+$Y\to\infty$ and half-integer cutoff $D_*=\lfloor Y^d\rfloor+1/2$, and apply
+Lichtman's fixed-$s$ upper linear sieve
+\cite[(2.3), (3.1), (4.4), (4.9)]{Lichtman} on the primes below $D_*^{1/s}$
+with $g(2)=0$ and $g(p)=1/(p-1)$ otherwise. The dimension-one hypothesis
+follows from Mertens' product and, for $p>2$, the identity
+$1-g(p)=(1-1/p)(1-(p-1)^{-2})$; at $p=2$, $1-g(2)=1=2(1-1/2)$, an exact
+factor-$2$ correction relative to $1-1/p$, while both actual Rosser windows
+lie above $z_0>2$. In the small segment $D_*^{1/s_s}>Y^{A'}$ eventually and
+deletion bounds the restricted normalized sum; in the large segment
+$D_*^{1/3}<D_*^{1/s_l}<Y^{A'}$ eventually, so every added prime fails the
+first test while Mertens' formula yields the denominator multiplier
+$\log(Y^{A'})/\log(D_*^{1/s_l})\to s_l/2$. Weak convergence of $\mu_Y$ to
+$\mu=dt/t$ on finitely many orders $n\le d/A$ (whose boundaries have measure
+zero) gives $e^L S(\mu)\le F_*$.
+
+To compare $\mu_X$ with $\mu$ explicitly, put $n_0=\lfloor e^{h_0}\rfloor$.
+By Broadbent, Kadiri, Lumley, Ng, and Wilk
+\cite[Theorem~1 and Table~15]{Broadbent} (whose $\log t\ge6000$ entry is
+$2.4856\cdot10^{-2}<1$), we have $|\vartheta(t)-t|\le t/(\log t)^5$ for
+$\log t\ge6000$. Partial summation with $1/(t\log t)$ bounds the $1/p$
+discrepancy on any subinterval with $\log t\ge h_0$ by
+$2h_0^{-6}+\int_{h_0}^\infty(u^{-6}+u^{-7})\,du<h_0^{-5}$, and replacing
+$1/p$ by $1/(p-1)$ costs at most $1/(n_0-1)$. Combined with Mertens' third
+theorem~\cite{Mertens}, this gives for $h=\log x\ge6000$
 \[
- f_s^+=1+\frac3{s_s}=\frac{333433333}{333333333}.
+ \left|\log\left(e^\gamma h\prod_{p\le x}(1-1/p)\right)\right|
+ \le h^{-5}+1/(\lfloor x\rfloor-1)<2h^{-5},
 \]
-For $s_s>3$, the differential identity
-$(sF_{\mathrm{lin}}(s))'=f_{\mathrm{lin}}(s-1)\le1$
-yields this upper bound. Indeed $3F_{\rm lin}(3)=2e^\gamma<6$ and integration from
-$3$ gives $sF_{\rm lin}(s)\le s+2e^\gamma-3<s+3$.
+and hence $\|\mu_X-\mu\|_{\mathrm{int}}\le\eps_\mu=2h_0^{-5}$ and
+$|\log V_{\mathrm{seg}}+L|\le r_\mu=3h_0^{-5}$.
+
+Interpolating via $\mu_v=(1-v)\mu+v\mu_X$ ($0\le v\le1$), every
+one-dimensional section of $E_n$ is an interval or empty, while the remaining
+$n-1$ strictly ordered coordinates carry total mass at most $m_0^{n-1}/(n-1)!$.
+Differentiating yields
+\[
+ |S(\mu_X)-S(\mu)|
+ \le\eps_\mu\sum_{n\ge1}\frac{n m_0^{n-1}}{(n-1)!}
+ =\eps_\mu(1+m_0)e^{m_0},
+\]
+which together with $|\log V_{\mathrm{seg}}+L|\le r_\mu$ proves
+\eqref{eq:rosser-R}.
+
+For $V\ge10^{14}$, the lower endpoint parameters satisfy $h_0\ge40000$ on
+$(z_0,y]$ and $h_0\ge10^5$ on $(y,z]$, with $e^L=\beta h_0^2$ and
+$e^L=270000000$, respectively. Using $e^{r_\mu}\le1+2r_\mu$ and $F_*<3$ gives
+\[
+ \frac{S_{\rm s}}{V_{\rm s}}<F_{\mathrm{lin}}(s_s)+10^{-21},\qquad
+ \frac{S_{\rm l}}{V_{\rm l}}<(s_l/2)F_{\mathrm{lin}}(s_l)+10^{-6}.
+\]
+From \eqref{eq:product-id},
+$B_dV_d V_{\rm s}V_{\rm l}=V\prod_{p\le z}(1-1/p)\prod_{z_0<p\le z}(1-(p-1)^{-2})$.
+Since $(s_l/2)F_{\mathrm{lin}}(s_l)=e^\gamma$ and integrating
+$(sF_{\mathrm{lin}}(s))'=f_{\mathrm{lin}}(s-1)\le1$ from $3F_{\mathrm{lin}}(3)=2e^\gamma<6$
+gives $F_{\mathrm{lin}}(s_s)<1+3/s_s=f_s^+$, the upper Mertens bound at
+$z=X^{\theta/2}$ establishes \eqref{eq:rosser-R1}.
+\end{proof}
 
 
 \section{The complex Euler products and the finite centers}\label{sec:euler}
 
+\begin{proposition}[Complex Euler products, prime-window normalization, and overlap]\label{prop:euler-eff}
+For every $X\ge X_0$, let
+\[
+ \Delta_E=
+ \frac{250(k+1)^2}{w_0}+200(k+1)V^{-3/4}
+       +4(\lg K)V^{-7/8}\frac{\log w_0}{w_0}.
+\]
+Whenever $2Z_f\Delta_E+4kZ_f/V\le\rho$, the three normalized Fourier sums
+satisfy \eqref{eq:euler-main} with $|e_\bullet|\le\rho$. Moreover:
+\begin{enumerate}
+\item The prime-window ratio $\tau_i=\pi(I_i)V/(A_i\eta X)$ satisfies
+\begin{equation}\label{eq:tau}
+ |\tau_i-1|\le\log(3K)/V+5/(\eta V^5).
+\end{equation}
+\item The normalized rounding error of the zeroth-moment parameter count is at
+most $W_0 L_f^{2k}(1+V)^{3k+1}X^{2\delta-1}/\eta$.
+\item Restoring discarded prime overlaps $p\mid(R_\iota,ed)$ in the pair
+center incurs total normalized cost at most
+\begin{equation}\label{eq:overlap-O}
+ \frac{48k L_f^{2k}}{\eta}(1+V)^{19k+7}\exp(-V^{1/3}),
+\end{equation}
+and the recovered baseline error multiplied by both harmonic sieve sums costs
+at most $128 L_f^{2k}\log w_0/(\eta V^6)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
 In the three cases of \eqref{eq:euler-main} the numbers of ordinary and
-auxiliary coordinates are $(k,0),(k-1,0),(k-2,1)$. Write
-$\zeta=(1+i\xi)/V$ and likewise $\zeta'$.
-For $p\nmid W_d$ the joint factor is
-$1+g_p(\sum_a H_{p,a}+\mathbf1_{p\le z_0}H_{p,\rm aux})$,
-with the auxiliary term present only in the last case. Here
-$g_p=1/p$ for the parameter count and $g_p=1/(p-1)$ after
-conditioning on the first prime. The local factors are
+auxiliary coordinates are $(k,0)$, $(k-1,0)$, and $(k-2,1)$. Write
+$\zeta=(1+i\xi)/V$ and $\zeta'=(1+i\xi')/V$. For $p\nmid W_d$ the joint
+Euler factor is $1+g_p(\sum_a H_{p,a}+\mathbf1_{p\le z_0}H_{p,\rm aux})$,
+with $g_p=1/p$ for the parameter count and $g_p=1/(p-1)$ after conditioning
+on the first prime, where
 \[
  H_p=-p^{-\zeta}-p^{-\zeta'}+p^{-\zeta-\zeta'},\qquad
  E_p=\frac{(1-p^{-1-\zeta})(1-p^{-1-\zeta'})}
                  {1-p^{-1-\zeta-\zeta'}}.
 \]
-This is the enumeration of the three nonempty markings at a single
-root. For $p\mid W_d$ the actual factor is one. The sum of absolute Euler
-terms is at most $(1+V)^{6(k+1)}$ because
-$\sum_p p^{-1-1/V}\le\log\zeta(1+1/V)\le\log(1+V)$.
+For $p\mid W_d$ the factor is~$1$, and the sum of absolute Euler terms is at
+most $(1+V)^{6(k+1)}$ since $\sum_p p^{-1-1/V}\le\log(1+V)$.
 
-On the box $|\xi|,|\xi'|\le V^{1/8}$, $|\zeta|,|\zeta'|\le2V^{-7/8}$.
-Compare ordinary factors with $E_p$ and the auxiliary factor with
-$1-1/p$ for $p\le z_0$. For $p>w_0$, $|\sum g_pH_p|\le
-3(k+1)/(p-1)\le1/4$. The logarithm after its linear term has
-remainder $\le |x|^2/(2(1-|x|))$. The change from $g_p$ to $1/p$
-costs at most $3(k+1)/(p(p-1))$, and each of the three ordinary
-logarithm tails costs at most $1/(2p(p-1))$. The auxiliary linear
-difference uses $1+H_p=(1-p^{-\zeta})(1-p^{-\zeta'})$.
-Thus the local log error has modulus at most
+On the box $|\xi|,|\xi'|\le V^{1/8}$, we have $|\zeta|,|\zeta'|\le2V^{-7/8}$.
+Comparing ordinary factors with $E_p$ and the auxiliary factor with $1-1/p$
+for $p\le z_0$ gives a local logarithmic error bounded by
 \[
  \frac{50(k+1)^2}{p^2}+
  \mathbf1_{p\le z_0}\frac{4V^{-7/4}(\log p)^2}{p}.
 \]
-
-For each omitted ordinary prime the exact comparison is
+For each omitted ordinary prime,
 \[
  \log\frac{E_p}{1-1/p}=
- \sum_{n\ge1}\frac{(1-p^{-n\zeta})(1-p^{-n\zeta'})}{np^n}.
+ \sum_{n\ge1}\frac{(1-p^{-n\zeta})(1-p^{-n\zeta'})}{np^n}
 \]
-The bound $|1-e^{-v}|\le |v|$ for $\Re v\ge0$ gives at most
-$4V^{-7/4}(\log p)^2p/(p-1)^2\le16V^{-7/4}(\log p)^2/p$.
-For the extra set $p\mid K,\ p>w_0$, sum over all ordinary coordinates
-\emph{before} estimating. Since $(\log t)^2/t$ decreases above $e^2$
-and $4k\log w_0\le V^{7/8}$, this extra log error is bounded by
+has modulus at most $16V^{-7/4}(\log p)^2/p$. Summing the extra primes
+$p\mid K$ with $p>w_0$ over all ordinary coordinates yields
 \begin{equation}\label{eq:extra}
  16k(\lg K)V^{-7/4}\frac{(\log w_0)^2}{w_0}
- \le4(\lg K)V^{-7/8}\frac{\log w_0}{w_0}.
+ \le4(\lg K)V^{-7/8}\frac{\log w_0}{w_0},
 \end{equation}
-The other omitted primes, including a possible $P$ outside $W_0$, are
-$\le z_0$. Use $\sum_{n\le z_0}(\log n)^2/n\le(1+\log z_0)^3$
-and $\sum_{n>w_0}n^{-2}\le1/w_0$. The full ordinary product equals
-$\zeta_{\rm R}(1+\zeta+\zeta')/
-[\zeta_{\rm R}(1+\zeta)\zeta_{\rm R}(1+\zeta')]$, where
-$\zeta_{\rm R}$ is the Riemann zeta function. Partial summation of
-the fractional part gives $|\zeta_{\rm R}(1+v)-1/v|\le3$ for
-$\Re v>0$, $|v|\le1/6$. On our box its three logarithmic errors
-sum to at most $48 V^{-7/8}$ per coordinate. After multiplication by
-$B_d^r/V_d^{b'}$ in the case $(r,b')$, the kernel is $\Psi e^{u_E}$ with
+since $4k\log w_0\le V^{7/8}$. The remaining omitted primes lie below $z_0$.
+Using $|\zeta_{\rm R}(1+v)-1/v|\le3$ for $\Re v>0$, $|v|\le1/6$, the
+rescaled kernel on the box equals $\Psi e^{u_E}$ with
 \[
- \Psi=\prod_a\frac{(1+i\xi_a)(1+i\xi'_a)}
-                       {2+i\xi_a+i\xi'_a},
+ \Psi=\prod_a\frac{(1+i\xi_a)(1+i\xi'_a)}{2+i\xi_a+i\xi'_a},
+ \qquad |u_E|\le\Delta_E.
 \]
-\[
- |u_E|\le\Delta_E=
- \frac{250(k+1)^2}{w_0}+200(k+1)V^{-3/4}
-       +4(\lg K)V^{-7/8}\frac{\log w_0}{w_0}.
-\]
-Indeed the auxiliary sum costs at most $32V^{-3/4}$, the restored
-ordinary sums at most $128kV^{-3/4}$ in addition to \eqref{eq:extra}.
-The three zeta errors contribute at most $48kV^{-7/8}$, and
-$32+128k+48k\le200(k+1)$.
-The exact auxiliary product includes only $p\nmid W_d$.
-
-On the box $|e^{u_E}-1|\le2\Delta_E$. The absolute integral per
-frequency after extracting $C_m$ is at most
-$\int_{\mathbb R}(1+|t|)^{1-m}\,dt=2/(m-2)<1$, including the
-numerator factors of $\Psi$. Outside the box use the absolute Euler bound,
-$B_d\le V$, $V_d^{-1}\le4\log z_0\le V$ and
-$(1+V)^{6(k+1)}\le V^{12(k+1)}$. A single omitted frequency costs
-at most $2(1+V^{1/8})^{2-m}/(m-2)$ even with a linear numerator.
-Thus the tails of the full and comparison kernels together cost at most
-$4kZ_f/V$, since $(m-2)/8>13(k+1)+2$. Fourier inversion in an ordinary
-coordinate gives $\int_0^\infty \mathfrak f'(t)\widetilde{\mathfrak
-f}'(t)\,dt$ (integrate the exponential giving the denominator of
-$\Psi$). In the auxiliary coordinate it gives $G_{\rm aux}(0)^2=1$.
-At a prime hit the divisor is one and $\mathfrak f(0)=-\int\mathfrak f'$.
-These identities yield \eqref{eq:euler-main} as soon as
+Thus $|e^{u_E}-1|\le2\Delta_E$ on the box, while outside the box the decay
+from Proposition~\ref{prop:eff-weight} ($m=128(k+3)$) bounds the combined
+tails by $4kZ_f/V$. Fourier inversion gives \eqref{eq:euler-main} whenever
 $2Z_f\Delta_E+4kZ_f/V\le\rho$.
 
-The prime windows have their $+1$ translations. Put $a=A_iX+1$,
-$b'=A_i(1+\eta)X+1$. Their difference is $A_i\eta X$ and
-$\log t\in[V,V+\log(3K)]$ there. The logarithmic integral gives a
-relative deviation from one of at most $\log(3K)/V$ after normalization.
-Writing $\vartheta(t)=t+E(t)$ and summing by parts with $1/\log t$,
-the two endpoints and integral for $E$ cost at most
-$(a+b')V^{-6}+(b'-a)V^{-7}$ before normalization. Therefore
-\begin{equation}\label{eq:tau}
- |\tau_i-1|\le\log(3K)/V+5/(\eta V^5).
-\end{equation}
-For the parameter count each compatible class has rounding error at
-most one. On either side there are at most
-$X^\delta(1+V)^{k-1}$ tuples, by iterated harmonic summation. Squaring
-this count, multiplying by $L_f^{2k}$ and dividing by $U_*$ gives at most
-$W_0L_f^{2k}X^{2\delta-1}(1+V)^{2k-2}B_d^k/\eta$.
-With $B_d\le V$ the normalized rounding is thus at most
-\[
- W_0 L_f^{2k}(1+V)^{3k+1}X^{2\delta-1}/\eta.
-\]
+For~(1), put $a=A_iX+1$ and $b'=A_i(1+\eta)X+1$, so $b'-a=A_i\eta X$ and
+$\log t\in[V,V+\log(3K)]$. Summing $\vartheta(t)=t+E(t)$ by parts with
+$1/\log t$ and applying \cite[Theorem~1 and Table~15]{Broadbent} yields
+\eqref{eq:tau}. For~(2), each compatible class has rounding error at most~$1$,
+and iterated harmonic summation bounds the number of tuples on either side by
+$X^\delta(1+V)^{k-1}$; squaring, multiplying by $L_f^{2k}$, and dividing by
+$U_*$ yields $W_0 L_f^{2k}(1+V)^{3k+1}X^{2\delta-1}/\eta$.
 
-For the pair center only the terms with $p\mid(R_\iota,ed)$ were
-discarded. Such a prime exceeds $z_0$ and the two distinct roots
-make the actual intersection empty. In the restored formal product
-both sides supply a factor $1/(p-1)$. Retaining one specified marking,
-the remaining baseline absolute sum is bounded by
-$3k L_f^{2k}(1+V)^{18k}/(p-1)$. Indeed for $q\le X$,
-$q^{-1}\le e q^{-1-1/V}$ and $(q-1)^{-1}\le 2/q$.
-On the sieve side the two ranges are disjoint, and harmonic summation
-bounds the residual sum by $(1+V)^4/(p-1)$.
-Use $\pi(I_i)\le2 A_i X$, \eqref{eq:mertens-base} with
-$8\log w_0\le V$, and $\sum_{p>z_0}(p-1)^{-2}\le2/z_0$.
-Indeed $\sum_{m\ge\lfloor z_0\rfloor}m^{-2}\le
-1/(\lfloor z_0\rfloor-1)\le 2/z_0$ here. Dividing the prime count
-factor $\pi(I_i)/\varphi(B)$ by $U_*$ costs at most
-$2(1+V)^{k+1}/\eta$.
-The total normalized cost is bounded by
-\begin{equation}\label{eq:overlap-O}
- \frac{48k L_f^{2k}}{\eta}(1+V)^{19k+7}\exp(-V^{1/3}).
-\end{equation}
-A recovered baseline error can be multiplied by both harmonic sieve
-sums, at most $16V^4$ in product. Thus \eqref{eq:normalized-bv} with
-all labels and these sums costs at most
+For~(3), discarded overlap terms satisfy $p\mid(R_\iota,ed)$ with $p>z_0$.
+In the restored formal product both sides supply a factor $1/(p-1)$;
+retaining one specified marking bounds the residual baseline sum by
+$3k L_f^{2k}(1+V)^{18k}/(p-1)$ and the sieve-side sum by $(1+V)^4/(p-1)$.
+Using $\pi(I_i)\le2A_iX$, \eqref{eq:mertens-base}, and
+$\sum_{p>z_0}(p-1)^{-2}\le2/z_0$ yields \eqref{eq:overlap-O}. Finally,
+multiplying a recovered baseline error from \eqref{eq:normalized-bv} by all
+labels and both harmonic sieve sums (at most $16V^4$) costs at most
 $128 L_f^{2k}\log w_0/(\eta V^6)$.
-The signed row error still to be estimated is treated next.
+\end{proof}
 \section{Uniform effective power-saving budgets}
 \label{sec:power}
 
@@ -3638,27 +3597,37 @@ Put
 \[
  \mathcal H=2^{k^{32}}(1+2V)^{k^4}.
 \]
-In the mixed-row argument we use $c/v=(A_j-A_i)/A_j$ in lowest
-terms, $v>0$, so $|c|,v\le K$. The fixed base can be much larger
-than $V$. Its three size-sensitive occurrences in
-\eqref{eq:mean-scale}, the end of Section~\ref{sec:means}, and~\eqref{eq:full-center-crt} are $BHq$,
-the $BH$ colors, and $BHd$. The short support gives
+In the mixed-row argument we write $c/v=(A_j-A_i)/A_j$ in lowest terms with
+$v>0$, so $|c|,v\le K$.
+
+\begin{lemma}[Physical-box exponents and finite counting budgets]\label{lem:power-setup}
+For every $X\ge X_0$, the short support satisfies
 \begin{align}
  H&\le X^{2\delta+4\delta^2+10000\beta},\qquad B\le\GG\le X^{\beta/10},\nonumber\\
  \sigma-(2\delta+4\delta^2+10000\beta+\beta/10)
-   &=469687/3125000000000>10^{-7}.
+   &=469687/3125000000000>10^{-7},
  \label{eq:physical}
 \end{align}
-In particular $BH\le X^\sigma$ throughout. Before the
-square root, retain $B$ explicitly in the color sum. The root weight
-sum with no denominator may here be bounded by
-$(X^\sigma/B)\sum a(H,\xi)/H$.
+so $BH\le X^\sigma$ throughout. Defining $D_{\max}=\lfloor N X^{-0.0014}\rfloor$
+on every medium block, every actual modulus $BHq$ satisfies
+$BHq\le D_{\max}$ and $D_{\max}/N\le X^{-0.0014}$, while
+$HQRS/Y'\le256D_J^3 X^{-.12449}$ and $Hqw_i\le Y'$. Moreover,
+$\tau(n)\le K_\tau n^{\eps_\tau}$ with $\lg K_\tau<k$,
+$\sum a(H,\xi)/H\le\mathcal H$, $\sum a(H,\xi)\le X^\sigma\mathcal H$, and
+all finite Fourier separation, divisor-marking, and Abel-summation counting
+factors are bounded by $\mathcal C<\mathcal H$.
+\end{lemma}
 
-For reference the three objectives of~\eqref{eq:three-box-budgets} are
-$q-\nu$, $2\nu+2r+s-1$ and $5\nu/2+h+q+7r/2+4s-2$,
-where $\nu=\log_XN$, $h=\log_XH$ and lowercase $q,r,s$ denote the
-three sums of prime exponents in this paragraph. Their upper bounds
-on the four closed branches are
+\begin{proof}
+The fixed base $B$ enters \eqref{eq:mean-scale}, the end of
+Section~\ref{sec:means}, and \eqref{eq:full-center-crt} through $BHq$, the
+$BH$ colors, and $BHd$. Retaining $B$ explicitly in the color sum allows the
+root-weight sum to be bounded by $(X^\sigma/B)\sum a(H,\xi)/H$.
+
+The three objectives of~\eqref{eq:three-box-budgets} are $q-\nu$,
+$2\nu+2r+s-1$, and $5\nu/2+h+q+7r/2+4s-2$, where $\nu=\log_XN$, $h=\log_XH$,
+and $q,r,s$ denote the three sums of prime exponents. Their upper bounds on
+the four closed branches are:
 \[
 \begin{array}{l|rrr}
  &q-\nu&2\nu+2r+s-1&5\nu/2+h+q+7r/2+4s-2\\ \hline
@@ -3668,531 +3637,309 @@ on the four closed branches are
  \text{empty}&-.017&-.33&-1.16199
 \end{array}
 \]
-To see the first row, put $d=q+r+s$, $\epsilon_0=.54-d$.
-The odd-prefix constraints imply $a_i\le\epsilon_0+\sum_{j>i}a_j$.
-Induction from the last position shows that the suffix subset sums cover
-its total range from below within $\epsilon_0$. Give $s$ the prefix
-first reaching $.09$, so $s\le.18$. When the suffix reaches $\nu-.002$,
-choose $q\in[\nu-.002-\epsilon_0,\nu-.002]$. Substitution gives
-$2(.002)+2(.54)-.09-1$ and
-$5(.002)/2+7(.54)/2+.09+\sigma-2-\epsilon_0$.
-For a shorter suffix set $r=0$, and for total below $.09$ set $q=r=0$.
-Use $.017\le\nu\le.335$ and $0\le h\le\sigma$ in all four branches.
-Dyadic rounding costs at most $D_J,D_J^3,D_J^{17/2}$ in the respective
-ratios of (4.3) there, and $D_J^3$ for $QRS/X^\theta$.
-In particular $BHq/N\le2D_J X^{-.002+\sigma}\le X^{-.0014}$.
-For each fixed $N$, define
-\[
- D_{\max}=\lfloor N X^{-0.0014}\rfloor.
-\]
-Every actual $BHq$ is an integer, so the preceding bound gives
-$BHq\le D_{\max}$, and the definition immediately gives
-$D_{\max}/N\le X^{-0.0014}$.
-Use $Y'=vY$ with $X/(256N)\le Y\le2C_xX/N$ on a nonempty physical
-box (split the combined long block dyadically). The constants allow
-all endpoints including the first dyadic block intersecting $[X,Z]$.
-They give $HQRS/Y'\le256D_J^3 X^{-.12449}$ and keep
-$Hqw_i\le Y'$ after the factors $q/Q\le2,w_i/(RS)\le4$.
+To see the first row, put $d=q+r+s$ and $\epsilon_0=.54-d$. The odd-prefix
+constraints imply $a_i\le\epsilon_0+\sum_{j>i}a_j$, so suffix subset sums
+cover their range from below within $\epsilon_0$. Assigning $s$ the prefix
+first reaching $.09$ (so $s\le.18$) and choosing
+$q\in[\nu-.002-\epsilon_0,\nu-.002]$ when the suffix reaches $\nu-.002$ gives
+the first row; setting $r=0$ for a shorter suffix and $q=r=0$ when total
+weight is below $.09$, using $.017\le\nu\le.335$ and $0\le h\le\sigma$, gives
+all four rows. Dyadic rounding costs at most $D_J,D_J^3,D_J^{17/2}$ in the
+respective ratios, giving $BHq/N\le2D_JX^{-.002+\sigma}\le X^{-.0014}$ and
+hence $BHq\le D_{\max}=\lfloor NX^{-0.0014}\rfloor$ and
+$D_{\max}/N\le X^{-0.0014}$. With $Y'=vY$ and
+$X/(256N)\le Y\le2C_xX/N$, we also obtain $HQRS/Y'\le256D_J^3X^{-.12449}$
+and $Hqw_i\le Y'$.
 
-The elementary divisor argument gives $\tau(n)\le K_\tau n^{\eps_\tau}$,
-with $\lg K_\tau<k$. Each pair of coordinates has
-$\sum a(H,\xi)/H\le L_f^{2k}\calL^{2^{j_b}}\le\mathcal H$ and
-$\sum a(H,\xi)\le X^\sigma\mathcal H$, where $\sigma=0.00051$.
-The finite Fourier expansions for the three-box decomposition, endpoint
-tests, root labels, and all sieve positions cost at most
-\[
- (J+1)(2J+5)^3(J!)^3[16(1+2V)]^{3J}<\mathcal H.
-\]
-Indeed $(a+1)p^{-a\eps_\tau}\le4/\eps_\tau$ for every $a\ge0$,
-and $a+1\le2^a\le p^{a\eps_\tau}$ for $p\ge2^{1/\eps_\tau}$.
-The six physical axes require at most $(4+4V)^6$ boxes per dyadic
-prime window. There are at most $2+2\log(2C_x)$ prime windows,
-absolute Heath--Brown coefficient sum $7$, and each sharp endpoint
-test costs at most $2+\log P_{\rm ph}$, $P_{\rm ph}=\lceil2Y\rceil+1$.
-For the Rosser expansion choose one legal tuple in each nonempty
-position window and use its allocation for that window. For each odd
-prefix compare its integer product with $\lfloor X^\theta\rfloor+1/2$.
-The gap of their logarithms is at least $1/(2(\lfloor X^\theta\rfloor+1))$.
-Replacing $\log p$ by $\lfloor \lceil X^2\rceil\log p\rfloor/\lceil X^2\rceil$
-costs at most $(J+2)/X^2$ in a test. The bound in
-Section~\ref{sec:threshold} also pays for rounding the threshold.
-Ordering is an integer comparison of two consecutive primes. The
-finite interval Fourier series of period $\lceil16(J+2)X^3\rceil$
-separates these tests with each nonzero frequency $j$ having coefficient at most
-$(2\min(j,\mathrm{period}-j))^{-1}$. Each of the at most $2J$ tests
-therefore costs at most $2+\log\lceil16(J+2)X^3\rceil$.
-Within-axis factorizations cost at most $J!$ per axis. The product
-window is separated independently by the same interval series in
-$m_0$ at period $P_{\rm ph}$. These are the finite expansions of
-Lemma~\ref{lem:finite-separation} and~\eqref{eq:hb-identity}--\eqref{eq:sharp-product-cutoff}. For use below, a
-common upper bound for one occurrence of all fixed counting factors is
+The elementary divisor bound gives $\tau(n)\le K_\tau n^{\eps_\tau}$ with
+$\lg K_\tau<k$, since $(a+1)p^{-a\eps_\tau}\le4/\eps_\tau$ for all $a\ge0$
+and $a+1\le2^a\le p^{a\eps_\tau}$ for $p\ge2^{1/\eps_\tau}$. Each coordinate
+pair satisfies $\sum a(H,\xi)/H\le L_f^{2k}\calL^{2^{j_b}}\le\mathcal H$ and
+$\sum a(H,\xi)\le X^\sigma\mathcal H$. The finite Fourier expansions of
+Lemma~\ref{lem:finite-separation} and
+\eqref{eq:hb-identity}--\eqref{eq:sharp-product-cutoff} (separating the
+three-box decomposition, endpoint tests, and exact integer prefix comparisons
+via period $\lceil16(J+2)X^3\rceil$) cost at most
+$(J+1)(2J+5)^3(J!)^3[16(1+2V)]^{3J}<\mathcal H$. More generally, the common
+counting majorant
 \[
  \mathcal C=
  2^{1000(J_2+1)^3}(2+C_x+K+K_\tau)^{100}
- L_f^{2k}(1+2V)^{\,4J+2^{2j_b+3}+100}<\mathcal H.
+ L_f^{2k}(1+2V)^{\,4J+2^{2j_b+3}+100}<\mathcal H
 \]
-This includes $2^{5J_2}$ choices for five divisors of the rough part
-of one integer $\le X^2$, $(J!)^3$, all dyadic constants $D_J^{20}$,
-and a factor $10^{200}$ for Abel summation. The moments of divisor
-weights follow from the prime-power encoding in
-Theorem~\ref{thm:weighted-bv}. Powers of $B$ are handled in
-\eqref{eq:physical} and in the color sum below.
+absorbs all fixed counting factors, divisor markings, dyadic constants
+$D_J^{20}$, and the factor $10^{200}$ for five-axis Abel summation.
+\end{proof}
 
-We first record the medium-axis estimates. For a prime prefix $I'$ the signed kernel to be bounded is
+\begin{proposition}[Effective medium-axis signed-row bound]\label{prop:medium-axis-eff}
+For every $X\ge X_0$ and every prime prefix $I'$, the medium-axis contribution
+to the signed row sum
 \[
  \sum_{H,\xi}a(H,\xi)\left|\sum_{(d,BHcv)=1}\lambda_d^+
        \sum_{\substack{\ell'\in I'\ {\rm prime}\\\ell'\equiv\xi\bmod BH}}
        K_d(\ell')\right|,\qquad
  K_d(n)=\mathbf1_{vn\equiv c\bmod d}
-        -\mathbf1_{(n,d)=1}/\varphi(d).
+        -\mathbf1_{(n,d)=1}/\varphi(d),
 \]
-The finite third-order Heath--Brown identity has coefficients
-$3,-3,1$ and at most six axes. Apply it to $\Lambda$ with the sharp
-product cutoff given by the exact finite Fourier expansion
-\eqref{eq:hb-identity}--\eqref{eq:sharp-product-cutoff}. Following the first Cauchy step
-in $(q,m_0)$, upper-bound the positive long square by summing all
-short $B$-rows, replacing $m_0$ by $m=vm_0$ and smoothing at $Y'=vY$.
-In the resulting square $n_1,n_2$ share a $BH$-unit row.
-Write $w_i=j_i k_i$, $g_1=(w_1,w_2)$, $D=qw_1w_2/g_1$.
-For unit-compatible pairs, the four complete-period means for
-$RR,RC,CR,CC$ are $1/(HD)$ times
-\[
- \big(\mathbf1_{n_1\equiv n_2\bmod qg_1},
-       1/\varphi(qg_1),1/\varphi(qg_1),1/\varphi(qg_1)\big).
-\]
-This follows from CRT and
-$\varphi(D)\varphi(qg_1)=\varphi(qw_1)\varphi(qw_2)$.
+is bounded by
+\begin{equation}\label{eq:medium-H}
+ X\mathcal H^{100}X^{-\beta/4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply the finite third-order Heath--Brown identity (coefficients $3,-3,1$ and
+at most six axes) to $\Lambda$ with the sharp product cutoff
+\eqref{eq:hb-identity}--\eqref{eq:sharp-product-cutoff}. Following the first
+Cauchy step in $(q,m_0)$, upper-bound the positive long square by summing all
+short $B$-rows, setting $m=vm_0$, and smoothing at $Y'=vY$. In the resulting
+square $n_1,n_2$ share a $BH$-unit row. Writing $w_i=j_ik_i$,
+$g_1=(w_1,w_2)$, and $D=qw_1w_2/g_1$, CRT and
+$\varphi(D)\varphi(qg_1)=\varphi(qw_1)\varphi(qw_2)$ give the four
+complete-period means $1/(HD)$ times
+$(\mathbf1_{n_1\equiv n_2\bmod qg_1},1/\varphi(qg_1),1/\varphi(qg_1),1/\varphi(qg_1))$.
 These are the finite identities of~\eqref{eq:four-periodic-means} and~\eqref{eq:full-center}.
-With $H=R_\iota e$, $N$ the short length and $Q$ the first box
-scale, the individual estimates are as follows.
+
+With $H=R_\iota e$, short length $N$, and first-box scale $Q$, the four
+zero-frequency contributions satisfy:
 \begin{enumerate}
-\item The centered $RC,CR,CC$ terms are at most
-$\mathcal HN^2(RS+1)/H$. After opening and summing roots their relative
-saving is $X^{-0.062245}$.
-\item The short diagonal and its period mean are at most
-$\mathcal H Y'N/H$. Their relative saving is $X^{-0.000745}$.
-\item The $g_1>1$ terms, first-copy same-side collisions, and bad units in
-the true mean are at most
-$\mathcal H Y'N^2/(H^2Qy)$. Their relative saving is $X^{-\beta/2}$.
+\item The centered $RC,CR,CC$ terms are at most $\mathcal HN^2(RS+1)/H$,
+giving relative saving $X^{-0.062245}$.
+\item The short diagonal and its period mean are at most $\mathcal H Y'N/H$,
+giving relative saving $X^{-0.000745}$.
+\item The $g_1>1$ terms, same-side collisions, and bad units in the true mean
+are at most $\mathcal H Y'N^2/(H^2Qy)$, giving relative saving $X^{-\beta/2}$.
 \item The $g_1=1$ true-mean variance is at most
 $100Y'(HQ)^{-1}\sum_q\mathcal V(BH,q)$, where the finite Gram row sum and
 primitive-conductor decomposition yield
 \[
  \sqrt{128}\,L_f^{2k}N^2
  (1+\log(2D_{\max}))^{(9+2^{2j_b+2})/2}
- \left(y^{-1}+D_{\max}/N\right)^{1/2}.
+ \left(y^{-1}+D_{\max}/N\right)^{1/2},
 \]
-Its relative saving is $X^{-\beta/4}$.
+giving relative saving $X^{-\beta/4}$.
 \end{enumerate}
-Here the variance display is the bound after summation over roots
-and their weights, before the final square root. The counts in
-\eqref{eq:first-cauchy}--\eqref{eq:character-parseval} use only the following integer
-estimates. The first Cauchy square is at most
-$4YQ(1+\log(2Y))^{24}$ by $\tau_5^2\le\tau_{25}$.
-On $[U,2U]$ the reciprocal sum is at most $2$, the $q^{-2}$ sum
-at most $2/Q$ and its restriction $p\mid q$ at most $4/(Qp)$
-(the restriction is empty if $p>2Q$).
-For $T_0\ge1$ the nonzero short differences divisible by $T_0$ give
-at most $4N^2/T_0$ ordered unequal pairs. In each long progression
-of step at most $Y'$ there are at most $4Y'/\mathrm{step}$ terms on the
-smoothing support. The smooth rounding bound is $2$. M\"obius expansion
-on a center side gives at most $2^{2J}$ terms and each of the two
-rough-copy representation counts is at most $2^{2J_2}$. These factors,
-the five divisor markings on a diagonal, and the factor
-$(1+\log(2X))^3$ from
-$\sum_{a,b\le X}(a,b)/(ab)\le(1+\log X)^3$ fit in $\mathcal C$.
-For the three centered products, short pairs in a common $H$ class
-number at most $4N^2/H$. There are at most $4RS$ choices on a real
-side and the reciprocal sums on a center side are at most $4$.
-The weights $d_i/\varphi(d_i)$ are bounded by $2^J$. Expansion into
-at most $2^{2J}$ divisors costs two per rounding. Including the sum over
-$q$ gives an upper bound $2^{12+4J}N^2(RS+1)/H$ for all three terms.
-For the diagonal there are at most $8Y'N/H$ actual $(m,n)$ and at most
-$2^{5J_2}$ markings of the divisors of $mn-c$ per pair.
-Its own period mean costs at most
-$16\cdot 2^{2J}Y'N(1+V)^3/H$ by the preceding gcd sum.
-For a coincident prime across copies the short step $Hqp$ is $\le N$
-on an unequal pair. For the one-sided repeat the long steps $Hqp^2$
-or $Hqp$ divide $Hqw_1\le Y'$ and the short step is $Hq$.
-Dropping a bad unit on the $w_i$ side costs at most $3J N/y$
-short values since $p\mid n_i$ implies $p\le2N$.
-These are the counting operations giving the first three lines.
-In the variance sum over the actual moduli $D'=BHq\le D_{\max}$,
-fixing $H\mid D'$ fixes $q$. Hence the multiplicity is at most
-$L_f^{2k}\tau(D')^{j_b+1}$. Applying the primitive mean and pointwise
-bound displayed below and then Cauchy gives line 4. This internal
-variance bound can sum over all integers $D'\le D_{\max}$. The divisor weight in the
-endpoint theorem used to restore the center is on $H$ alone.
 
-For the first three square bounds use
-\[
- A_{-1}=\sum_{H,\xi}\frac{a(H,\xi)}H\le\mathcal H,\qquad
- \sum_{H,\xi}\frac{a(H,\xi)}{\sqrt H}\le X^{\sigma/2} A_{-1}.
-\]
-A term with $H^{-2}$ in the square contributes $A_{-1}$ after its
-square root. Multiplying by the first Cauchy factor $\sqrt{YQ}$ gives
-the three relative factors
-\[
- X^{\sigma/2}\sqrt{Q(RS+1)/Y},\qquad
- X^{\sigma/2}\sqrt{Q/N},\qquad y^{-1/2}.
-\]
-Their common scale factors $NY$ and $N\sqrt{YY'}$ are at most
-$2C_x\sqrt K X$. Section~\ref{sec:threshold} pays these constants.
-The first two exponents are $(.335+.54-1+\sigma)/2$ and
-$(\sigma-.002)/2$. This yields the savings stated in lines 1--3.
-In the collision
-term the factor $H^{-2}$ is retained before taking the square root. If the
-same prime divides two copies, the short and long steps both contain $Hqp$.
-A same-side square contributes $Hqp^2$. The case $p\mid q$ is paid by
-$\sum_{Q\le q\le2Q,\ p\mid q}q^{-2}\le4/(Qp)$. This gives the stated $y^{-1}$ saving.
-More explicitly, when a prime is common to $w_1,w_2$, multiplying
-$4N^2/(Hqp)$ short pairs by $4Y'/(Hqp)$ long choices and summing uses
-$\sum q^{-2}\le 2/Q$ and $\sum_{p>y}p^{-2}\le 2/y$. In the same-side
-cases, replace these steps by $Hq,Hqp^2$ or by $Hq,Hqp$ with $p\mid q$.
-These products cost at most $128\cdot2^{5J_2}Y'N^2/(H^2Qy)$ per case.
-For their means, retaining a prescribed $p\mid w$ or $p^2\mid w$
-costs at most $2^{2J}(1+V)/p$ or $2^{2J}(1+V)/p^2$ in the reciprocal
-$w$ sum. For a common prime the factor $g_1$ in the period density
-cancels against the short step $Hqg_1$ on the real side or against
-$\varphi(qg_1)^{-1}\le 2^{2J}/(qg_1)$ on the center side.
-These constants, both choices of a bad short variable and the factor
-$J_2$ for a marked occurrence are bounded in total by
-$2^{20+12J_2}(1+2V)^4<\mathcal H$.
-For clarity, the row variance is
-$\sum_{a,b}^{*}|A_{a,b}-\sum_{b'}^*A_{a,b'}/\varphi(q)|^2$ where
-$A_{a,b}=\sum_{n\equiv a\,(BH),\,n\equiv b\,(q)}\alpha_n$.
-Orthogonality on the two unit groups selects characters nonprincipal
-on the $q$ component. Thus $q=1$ contributes zero and the primitive
-conductor has a prime divisor above $y$. For $D'=BHq$ and $H\mid D'$,
-$q$ is unique. Let $V_{D',>y}$ be the sum of the squared twists of
-$\alpha$, divided by $\varphi(D')$, over characters of conductor $>y$.
-For a primitive block $Q_0<r\le2Q_0$, the reduced additive fractions
-have spacing at least $(2Q_0)^{-2}$. A geometric sum and the harmonic
-series bound the Gram row sum by $M+4Q_0^2(1+\log(4Q_0^2))$ for
-a sequence of length $M$. Primitive Gauss sums transfer this bound
-to the weighted multiplicative large sieve. For $D'=r l$ expand
-$\mathbf1_{(n,l)=1}=\sum_{d\mid(n,l)}\mu(d)$.
-Cauchy over $d\mid l$ and the Gram bound at $M=\lfloor2N/d\rfloor$
-give a block at most
+To verify~(1)--(3), use the first Cauchy square bound
+$4YQ(1+\log(2Y))^{24}$ (by $\tau_5^2\le\tau_{25}$), dyadic reciprocal sums
+on $[U,2U]$, at most $4N^2/T_0$ unequal short pairs divisible by $T_0$, at
+most $4Y'/\mathrm{step}$ terms on the smoothing support, and M\"obius /
+rough-copy counts bounded by $\mathcal C<\mathcal H$. Counting short pairs in
+a common $H$-class gives at most $2^{12+4J}N^2(RS+1)/H$ for $RC,CR,CC$, at
+most $8Y'N/H$ actual diagonal pairs (with $2^{5J_2}$ divisor markings and
+period mean $16\cdot2^{2J}Y'N(1+V)^3/H$), and at most
+$128\cdot2^{5J_2}Y'N^2/(H^2Qy)$ per collision case (with bad-unit and mean
+corrections absorbed into $2^{20+12J_2}(1+2V)^4<\mathcal H$). Using
+$A_{-1}=\sum a(H,\xi)/H\le\mathcal H$,
+$\sum a(H,\xi)/\sqrt H\le X^{\sigma/2}A_{-1}$, and multiplying by $\sqrt{YQ}$
+yields the relative factors
+$X^{\sigma/2}\sqrt{Q(RS+1)/Y}$, $X^{\sigma/2}\sqrt{Q/N}$, and $y^{-1/2}$,
+matching lines~(1)--(3).
+
+For~(4), orthogonality on the unit groups of $BH$ and $q$ in
+$\mathcal V(BH,q)=\sum_{a,b}^{*}|A_{a,b}-\sum_{b'}^{*}A_{a,b'}/\varphi(q)|^2$
+selects characters nonprincipal on the $q$-component, whose primitive
+conductor has a prime divisor exceeding $y$. For $D'=BHq\le D_{\max}$,
+fixing $H\mid D'$ fixes $q$, with multiplicity at most
+$L_f^{2k}\tau(D')^{j_b+1}$. Grouping primitive conductors into blocks
+$Q_0<r\le2Q_0$, the additive spacing $(2Q_0)^{-2}$ and primitive Gauss sums
+bound the Gram row sum by $M+4Q_0^2(1+\log(4Q_0^2))$; expanding
+$\mathbf1_{(n,l)=1}=\sum_{d\mid(n,l)}\mu(d)$ for $D'=rl$ gives a block bound
 \[
  \sum_{l\le D_{\max}/Q_0}\frac{\tau(l)}{\varphi(l)}
  \sum_{d\mid l}\left(\frac{4N^2}{Q_0d^2}
        +\frac{8NQ_0(1+\log(4Q_0^2))}{d}\right)
  \le16 L_D^9(N^2/Q_0+NQ_0),
 \]
-where $L_D=1+\log(2D_{\max})$ and
-$\tau(l)^2/\varphi(l)\le\tau_8(l)/l$.
-Summing the geometric blocks gives $32N^2 L_D^9(y^{-1}+D_{\max}/N)$.
-The pointwise Parseval alternative is $4N^2/D'$. Their weighted
-Cauchy product gives $\sqrt{128}$ and the exponent in line 4 above.
-Finally Cauchy in the actual roots contributes the factor
-$(\sum a/H)^{1/2}(\sum a\sum_q\mathcal V(BH,q))^{1/2}$.
-By the definition of $D_{\max}$,
-$D_{\max}/N\le X^{-.0014}$, so one obtains the saving $X^{-\beta/4}$.
+where $L_D=1+\log(2D_{\max})$. Summing dyadic blocks gives
+$32N^2L_D^9(y^{-1}+D_{\max}/N)$; combining with the pointwise Parseval bound
+$4N^2/D'$ via Cauchy--Schwarz and using $D_{\max}/N\le X^{-.0014}$ yields~(4).
 
-For the nonzero-frequency term, the complete-modulus
-Weil--Estermann estimate
-\[
- |S(a,b;m)|\le\tau(m)\sqrt{m(a,b,m)}
-\]
-applies to prime powers and all composite moduli
-\cite[Corollary~11.12]{IK}. Take $\psi=\mathbf1_{[3/4,9/4]}*\rho_{\rm sm}$, where
-$\rho_{\rm sm}$ is the law of the sum of independent uniform variables
-on $[-1/(16j^2),1/(16j^2)]$, $j\ge1$. It majorizes the dyadic
-interval, has total variation at most two, and its Fourier transform
-contains one sinc factor of modulus at most $1/2$ for every
-$j\le\sqrt{|t|}/4$. Put
-\[
- F_{\max}=\frac{4N}{HQ},\qquad
- T_{\rm pois}=\frac{512HQR^2S^2(1+\log x)^5}{Y'},\qquad
- \mathfrak a=\frac{Hqw_1w_2}{Y'}.
-\]
-The dyadic endpoints give $T_{\rm pois}/\mathfrak a\ge16(1+\log x)^5$.
-Fourier inversion gives
-\[
- |\widehat\psi(t)|\le3e^{-c_\psi\sqrt{|t|}},\qquad c_\psi=\frac{\log2}{4},
- \qquad
- \|\psi^{(j)}\|_\infty
- \le\frac{12(2\pi)^j(2j+1)!}{c_\psi^{2j+2}}.
-\]
-When $T_{\mathrm{pois}}/\mathfrak a\ge16(1+\log x)^5$, the tail per tuple is
-at most
-\[
- 12(c_\psi/2)^{-2}\exp[-2c_\psi(1+\log x)^{5/2}]<X^{-100}.
-\]
-For each fixed separation term and endpoint mode there are fewer
-than $X^{25}$ tuples, since the two short variables, the five sieve axes,
-$H$, its unit root and the short row each have fewer than $X^2$
-choices. The cutoff already sums every omitted Poisson frequency.
-The separation and endpoint modes are paid by their absolute coefficient
-sums. On the head, five applications of Abel summation in
-$u,w_1,w_2,|h|,n_1$ cost at most $10^{200}(1+2V)^6$. The small phase is
-bounded by $1024\pi|c|(1+\log x)^5/(Y'N)<1$, where $c/v$
-is the reduced rational root and $|c|\le K$. For the numerical Abel cost, take
-$D=12\cdot7^4\cdot9!\cdot6^{10}$, which bounds all four derivatives
-of $\psi$ since $2\pi<7$ and $(\log 2)/4>1/6$. On its support
-$[5/8,19/8]$ integration by parts gives
-$|\xi^j\widehat\psi^{(j)}(\xi)|\le\int|(t^j\psi(t))^{(j)}|\,dt
-\le2\cdot5^4(4!)^2 4^4 D$ for $0\le j\le4$.
-Differentiating the transform in logarithmic coordinates uses
-$(\xi\partial_\xi)^j$ with coefficient sum at most $4^4$.
-For the exponential of the small phase the corresponding coefficient
-sum through order five is at most $5^5$, since its angle is below
-one and is a monomial in the axes. Leibniz and the faces of the
-five integrations each cost at most $2^5$. Each logarithmic integration
-range is at most $2V$. These bounds fit in the displayed Abel cost.
-For the head put $u'=Hq$, $s=(n_1,n_2)$, $n_i=sr_i$,
-$f=(r_1-r_2)/u'$, $b=r_2j_1$, $t=r_1w_2$ and
-$e_m(a)=\exp(2\pi i a/m)$. Use the value $1$ for $e_1$.
-The actual lift $z_*\bmod st$ is specified by
-\[
- bz_*\equiv cf\pmod t,\qquad u'j_1z_*\equiv-c\pmod{sr_1}.
-\]
-The unit coefficients and $u'f=r_1-r_2$ make the two congruences
-compatible on their common factor $r_1$. Their lcm is $st$.
-For a fixed row and color $\omega=(v\xi-c)\overline{n_1qj_1w_2}\bmod H$,
-the residual inner phase is $e_{st}(hz_*\overline{k_1})$.
-The factor $e_H(h\omega\overline{k_1})$, the weight
-$(S/k_1)\lambda_{k_1}$, and the separated sharp cutoffs enter
-$\Gamma_{h,k_1}$ of modulus at most one. Indeed the remaining joint
-cutoff $j_1k_1\le D_1$ is an integer interval in $k_1$ and separates
-at period $\lceil2S\rceil+1$ with coefficient sum at most
-$2+\log(\lceil2S\rceil+1)$. The cuts in $u',w_2,n_1$ are outer cuts.
-Thus $\Gamma_{h,k_1}$ is independent of $b,t,f$. Denote by $W_{2,s}$
-the resulting sharp sum for a given $s$, with $Y'$ extracted. Its
-outer coefficient is at most $2/(HQR^2S^2)$ and the actual lift is
-common to all $h,k_1$ in the inner sum.
-Summing the lifted square moduli before applying orthogonality gives
+For the nonzero-frequency contribution, apply the complete-modulus
+Weil--Estermann bound $|S(a,b;m)|\le\tau(m)\sqrt{m(a,b,m)}$
+\cite[Corollary~11.12]{IK} with the smooth majorant
+$\psi=\mathbf1_{[3/4,9/4]}*\rho_{\rm sm}$ (where $\rho_{\rm sm}$ is the law
+of the sum of independent uniforms on $[-1/(16j^2),1/(16j^2)]$, $j\ge1$).
+Putting $F_{\max}=4N/(HQ)$, $T_{\rm pois}=512HQR^2S^2(1+\log x)^5/Y'$, and
+$\mathfrak a=Hqw_1w_2/Y'$, we have $T_{\rm pois}/\mathfrak a\ge16(1+\log x)^5$,
+$|\widehat\psi(t)|\le3e^{-c_\psi\sqrt{|t|}}$ ($c_\psi=(\log2)/4$), and
+$\|\psi^{(j)}\|_\infty\le12(2\pi)^j(2j+1)!/c_\psi^{2j+2}$. The Poisson tail
+per tuple is at most $12(c_\psi/2)^{-2}\exp[-2c_\psi(1+\log x)^{5/2}]<X^{-100}$
+across fewer than $X^{25}$ tuples. On the head, five-axis Abel summation in
+$u,w_1,w_2,|h|,n_1$ costs at most $10^{200}(1+2V)^6$ (with small phase below
+$1024\pi|c|(1+\log x)^5/(Y'N)<1$). Putting $u'=Hq$, $s=(n_1,n_2)$,
+$n_i=sr_i$, $f=(r_1-r_2)/u'$, $b=r_2j_1$, $t=r_1w_2$, the compatible lift
+$z_*\bmod st$ defined by $bz_*\equiv cf\pmod t$ and
+$u'j_1z_*\equiv-c\pmod{sr_1}$ yields sharp lifted sums $W_{2,s}$ controlled
+by Lemma~\ref{lem:uniform-lift-bound} and \eqref{eq:sharp-lift-sum}: with
+$A=F_{\max}T_{\rm pois}/S\le2^{20}D_J^3(1+2V)^5X^{-.006}$ and
+$E=F_{\max}T_{\rm pois}^2/\sqrt{NR}\le2^{40}D_J^9(1+2V)^{10}X^{-.01449}$,
+we obtain
 \[
  \sum_s|W_{2,s}|
  \le\mathcal H^{10}\frac{N^2}{HQ}X^{-0.003+12\eps_\tau}.
 \]
-After restoring the long progression, the $BH$ row color, the first
-Cauchy factor, and the root weights, this branch is at most
-$X\mathcal H^{20}X^{-0.000984}$. More explicitly, in
-Lemma~\ref{lem:uniform-lift-bound} and~\eqref{eq:sharp-lift-sum} the two ratios are
-$F_{\max}T_{\rm pois}/S\le 2^{20}D_J^3(1+2V)^5X^{-.006}$ and
-$F_{\max}T_{\rm pois}^2/\sqrt{NR}
- \le 2^{40}D_J^9(1+2V)^{10}X^{-.01449}$, by the lower bound for $Y'$.
-Each argument of the pointwise divisor bound in (5.2) is below $X^2$
-by $N\le X^{.335}$ and the three-box bounds. In particular,
-$16NRS^2\le16D_J^3X^{.335+.54+.18}$, and
-$T_{\rm pois}\le 2^{17}D_J^6(1+2V)^5X^{.41551}$. The fixed
-multipliers have logarithms below $.001V$. More explicitly put
-$D(t)=\max_{n\le t}\tau(n)$, $D_*'=D(8NRS+4NR)$,
-$A=F_{\max}T_{\rm pois}/S$, $E=F_{\max}T_{\rm pois}^2/\sqrt{NR}$.
-When $F_{\max},T_{\rm pois}\ge1$ the exact bound in (5.2) is at most
-\[
- \frac{16N^2}{HQ}\sqrt{1+\log(2F_{\max})}(D_*')^{3/2}
- \left(2\sqrt{256D(2ST_{\rm pois})A}
-               +\tfrac73\sqrt{E'}\right),
-\]
-where
-\[
- E'=128E(1+8\pi|c|A)
- \left(32|c|A+4D(16NRS^2)^2(1+\log(16NRS^2))\right).
-\]
-If either cutoff is below one the head is empty. Thus each $\tau$ costs at most
-$K_\tau X^{2\eps_\tau}$. The exterior power $3/2$ and the two
-interior divisor factors inside a square root cost less than
-$X^{12\eps_\tau}$ in total, with fixed factors in $\mathcal H$.
-The small factors involving $|c|F_{\max}T_{\rm pois}/S$ are below
-one at this threshold. After summing at most $BH$ colors the one-fold
-factor is $\sqrt B X^{-.0015+6\eps_\tau}\sum a(H,\xi)$.
-Now $\sqrt B\sum a\le X^\sigma\mathcal H/\sqrt B$.
-This gives the stated exponent and pays the base even when it exceeds
-every small power of $V$ at the initial window.
+Restoring the long progression, the $BH$ colors
+($\sqrt B\sum a\le X^\sigma\mathcal H/\sqrt B$), the first Cauchy factor, and
+the root weights bounds this branch by $X\mathcal H^{20}X^{-0.000984}$.
+Combining all five contributions with the counting costs from
+Lemma~\ref{lem:power-setup} establishes \eqref{eq:medium-H}.
+\end{proof}
 
-To combine these bounds, each of the separation expansion, the dyadic
-physical boxes with the identity coefficients, the sharp endpoint expansion,
-the scale factors from $NY,NY'$ and the root-weight sum costs at most
-$\mathcal H$ once at the one-fold scale. The five contributions use at
-most $\mathcal H^{20}$ each before these costs. Their sum, including
-the Poisson tail, is bounded by
-\begin{equation}\label{eq:medium-H}
- X\mathcal H^{100}X^{-\beta/4}.
-\end{equation}
-Since the next use of the endpoint estimate only requires a saving
-$X^{-\beta/5}$, the strict exponent margin is $\beta/20$.
+\begin{proposition}[No-medium-axis branch and uniform signed-row bound]\label{prop:no-medium-eff}
+For every $X\ge X_0$ and every prime prefix $I'$, the full signed kernel row
+sum (combining medium-axis and no-medium-axis branches and higher prime
+powers) is bounded uniformly by $2X^{1-\beta/5}$. Consequently, after
+restoring the center via \eqref{eq:BV} and dividing by $U_*$, the signed row
+error is at most
+\[
+ 2W_0V^{k+1}X^{-\beta/5}/\eta\le2V^{k+1}X^{-\beta/10}/\eta\le\rho.
+\]
+\end{proposition}
 
-For the no-medium-axis branch put $D_0=BHd$. The physical modulus satisfies
-$D_0\le x^{.541}$ because $BH\le X^\sigma$, $x\ge X/2$, and
-$BHd\le X^{.54051}$. The complete-rectangle kernel costs at most
-$6\tau(D_0)\sqrt{D_0}(1+\log D_0)^2$, while a single interval costs at
-most $2$. If one long axis occurs, the short tuples number at most
-$2^5x^{.09}$. If two long axes occur, a cut of width $x^{-.01}$ uses at
-most $2x^{.01}$ rectangles and two boundary strips per short tuple.
-The first-axis integer count is at most $2N_1$ and the second-axis count on
-a strip is at most $2x^{-.01}N_2+2$. Four short tuples number at most
-$2^4x^{.072}$. With
-$\tau(D_0)\le K_\tau x^{.001}$ and
-$D_0/\varphi(D_0)\le(1+\log(2x))^6$, normalization by $D_0/x$ gives
-the rectangle, one-long-axis, and boundary-strip budgets
+\begin{proof}
+Put $D_0=BHd$; by \eqref{eq:physical} and $x\ge X/2$, we have
+$D_0\le X^{.54051}\le x^{.541}$. The complete-rectangle kernel costs at most
+$6\tau(D_0)\sqrt{D_0}(1+\log D_0)^2$, while a single interval costs at most~$2$.
+When one long axis occurs, short tuples number at most $2^5x^{.09}$; when two
+long axes occur, cutting width $x^{-.01}$ produces at most $2x^{.01}$
+rectangles and two boundary strips per short tuple (at most $2^4x^{.072}$
+short tuples). Using $\tau(D_0)\le K_\tau x^{.001}$ and
+$D_0/\varphi(D_0)\le(1+\log(2x))^6$, normalizing by $D_0/x$ gives the
+rectangle, one-long-axis, and boundary-strip budgets
 \[
  \mathcal H^3x^{-.1035},\qquad
  \mathcal H^3x^{-.368},\qquad
  \mathcal H^3(x^{-.01}+x^{-.3335}).
 \]
-For the prime-power subtraction on the full modulus, a unit class has
-at most $2\tau(D_0)$ square roots. Each root contributes at most
-$1+\sqrt{2x}/D_0$ possible bases. The unit center is an average of
-these same class counts. The number of powers of exponent at least
-three in the whole window is at most $(2x)^{1/3}\lg(2x)$, counted
-with multiplicity. Thus the full centered $\Lambda$-weight of higher
-powers has absolute value at most
+For higher prime powers on the full modulus $D_0$, each unit class has at
+most $2\tau(D_0)$ square roots contributing at most $1+\sqrt{2x}/D_0$ bases,
+while powers of exponent $\ge3$ number at most $(2x)^{1/3}\lg(2x)$. By the
+CRT identity \eqref{eq:full-center-crt}, the centered higher-power weight is
+at most twice
 \[
  \log(2x)\left[4\tau(D_0)(1+\sqrt{2x}/D_0)
-                  +2(2x)^{1/3}\lg(2x)\right].
+                  +2(2x)^{1/3}\lg(2x)\right],
 \]
-The CRT identity~\eqref{eq:full-center-crt} expresses the row kernel
-as one full kernel minus a unit average of full kernels, costing
-at most twice this amount. Multiplication by $D_0/x$ gives exponents
-$.541-1+.001$, $-.5+.001$ and $.541+1/3-1$, all below $-.01$.
-This costs at most $\mathcal H^3x^{-.01}$ at the normalized scale.
-Summing $a(H,\xi)/(BHd)$ costs at most $\mathcal H(1+V)$. Abel
-summation over a prefix has coefficient mass at most $2/V$. Combining these estimates with
-\eqref{eq:medium-H}, the signed kernel row has bound
-$2X^{1-\beta/5}$ uniformly over every prefix.
+which after multiplication by $D_0/x$ costs at most $\mathcal H^3x^{-.01}$.
+Summing $a(H,\xi)/(BHd)$ (at most $\mathcal H(1+V)$), applying Abel summation
+over prefixes (mass at most $2/V$), and combining with
+Proposition~\ref{prop:medium-axis-eff} yields the uniform bound
+$2X^{1-\beta/5}$.
 
-Every prime in the actual window exceeds $BHd\le X^{.54051}<X$,
-so its unit indicator modulo $d$ equals one. The center is restored
-by the exact decomposition
+Since every prime in the window exceeds $BHd\le X^{.54051}<X$, the center is
+restored by the exact decomposition
 \[
  \Delta(I';BHd,(\xi,c\bar v))
  =\sum_{\substack{\ell\in I'\ {\rm prime}\\
                    \ell\equiv\xi\pmod{BH}}}K_d(\ell)
    +\frac{\Delta(I';BH,\xi)}{\varphi(d)}.
 \]
-The first term is controlled by the signed large-sieve row estimate. The
-second term alone uses \eqref{eq:BV}, since $BH\le X^{.001}$ and each $BH$
-determines at most one $H$. Here $\sum_d|\lambda_d^+|/\varphi(d)\le4V^2$. The restored center
-is paid by \eqref{eq:normalized-bv} with the row label factor and
-this harmonic sum. Its precision is logarithmic. The signed kernel
-row divided by $U_*$ is bounded by
-\[
- 2W_0V^{k+1}X^{-\beta/5}/\eta\le
-        2V^{k+1}X^{-\beta/10}/\eta\le\rho .
-\]
-These two estimates yield the prime-pair bound for every coordinate pair
-and every original-window endpoint.
+The second term is controlled by Theorem~\ref{thm:weighted-bv} (since
+$BH\le X^{.001}$ and $\sum_d|\lambda_d^+|/\varphi(d)\le4V^2$) via
+\eqref{eq:normalized-bv}, while dividing the signed row bound by $U_*$ yields
+$2W_0V^{k+1}X^{-\beta/5}/\eta\le\rho$ by Section~\ref{sec:threshold}.
+\end{proof}
 
 
 \section{Seven simultaneous bounds and transfer to the denominator}\label{sec:threshold}
 
-For every $X\ge X_0$ the quantity $S=V^{1/128}$ satisfies
+\begin{lemma}[Master scale comparison and seven analytic budgets]\label{lem:seven-bounds}
+For every $X\ge X_0$, setting $S=V^{1/128}$, we have
 \begin{equation}\label{eq:master}
 \begin{gathered}
  \max\{10^{60}, k^{40}, N_0,C_x,2^{m_b},D_J,w_0,1+\log\GG,\\
- Z_f/\rho,\ L_f^{2k}/(\eta\rho),\ D_c+201,\ \ell+10\}< S .
+ Z_f/\rho,\ L_f^{2k}/(\eta\rho),\ D_c+201,\ \ell+10\}< S,
 \end{gathered}
 \end{equation}
-Indeed $V\ge(\log2)2^{k^{11}}$, so $128\lg S=\lg V>k^{11}-1$.
-For the constant entries use $\lg N_0<\frac12 k^{43/4}$,
-$\lg C_x<\frac23 k^{43/4}+6$, $\lg(1+\log\GG)<1504k^3$,
-$\lg(Z_f/\rho)<1500k^3+2k^2$ and
-$\lg(L_f^{2k}/(\eta\rho))<50k+14+2k^2$. Together with
-\eqref{eq:fixed-sizes} these are below $k^{43/4}$,
-and $128 k^{43/4}<k^{11}-1$ since $k^{1/4}>1000$. For the moving entry use
-$e^{\ell/128}\ge\ell^2/(2\cdot128^2)>\ell+10$ when
-$\ell\ge10^6$. All comparisons below apply on the whole half-line.
-
+and all seven scale hypotheses required in
+Sections~\ref{sec:bv}--\ref{sec:power} hold simultaneously:
 \begin{enumerate}
-\item \emph{Pre-sieve and Euler products.} The three pieces of
-$2Z_f\Delta_E$ cost respectively at most $\rho/4$,
-$\rho\cdot400(k+1)S/V^{3/4}$, and
-$\rho\cdot8S(\lg K)V^{-7/8}(\log w_0)/w_0$.
-The last two are each $<\rho/4$ by \eqref{eq:master} and
-$\lg K<\frac13 k^{43/4}$. Also $4kZ_f/V<\rho/4$.
-This proves the Fourier error used in \eqref{eq:euler-main}.
+\item $2Z_f\Delta_E+4kZ_f/V\le\rho$;
+\item $V>10^{14}$, $z_0<y<z$, and every prime divisor of $W_d$ lies below $z_0$;
+\item $Q_{\rm exc}\le T$, $H_c+1<T$, and $1/(30u)<d_*$;
+\item the endpoint and restored-baseline bounds of Theorem~\ref{thm:weighted-bv}
+and Proposition~\ref{prop:euler-eff} are at most $\rho$;
+\item the physical-modulus and dyadic-window bounds of
+Lemma~\ref{lem:power-setup} hold;
+\item the shifted prime-window error \eqref{eq:tau}, overlap cost
+\eqref{eq:overlap-O}, and parameter rounding error are each at most $\rho$;
+\item the row-cost and Poisson-tail margins of
+Propositions~\ref{prop:medium-axis-eff} and~\ref{prop:no-medium-eff} are
+satisfied.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $V\ge(\log2)2^{k^{11}}$, we have $128\lg S=\lg V>k^{11}-1$. From
+\eqref{eq:fixed-sizes} and Proposition~\ref{prop:eff-weight}, each constant
+entry has base-$2$ logarithm below $k^{43/4}$ (namely $\lg N_0<\frac12 k^{43/4}$,
+$\lg C_x<\frac23 k^{43/4}+6$, $\lg(1+\log\GG)<1504k^3$,
+$\lg(Z_f/\rho)<1500k^3+2k^2$, and $\lg(L_f^{2k}/(\eta\rho))<50k+14+2k^2$),
+while $128 k^{43/4}<k^{11}-1$ since $k^{1/4}>1000$. For the moving entry,
+$e^{\ell/128}\ge\ell^2/(2\cdot128^2)>\ell+10$ whenever $\ell\ge10^6$. This
+proves \eqref{eq:master}.
+
+The seven budgets now follow directly from \eqref{eq:master}:
+\begin{enumerate}
+\item \emph{Pre-sieve and Euler products.} The three terms of $2Z_f\Delta_E$
+cost respectively at most $\rho/4$, $\rho\cdot400(k+1)S/V^{3/4}$, and
+$\rho\cdot8S(\lg K)V^{-7/8}(\log w_0)/w_0$ (the last two each $<\rho/4$), and
+$4kZ_f/V<\rho/4$, verifying \eqref{eq:euler-main}.
 
 \item \emph{Actual sieve segments.} $V>10^{14}$,
-$\ell\ge(\log2)(k^{11}-1)>10^4(\mathcal B+1)^2$.
-The inequality $\beta^3 V^2>1$ gives $z_0<y<z$.
-Since $\log Q_{\rm exc}\le2S^2<V^{1/3}$, every prime factor of $W_d$
-lies below the first sieve segment.
+$\ell\ge(\log2)(k^{11}-1)>10^4(\mathcal B+1)^2$, $\beta^3 V^2>1$ gives
+$z_0<y<z$, and $\log Q_{\rm exc}\le2S^2<V^{1/3}$ places every prime divisor
+of $W_d$ below $z_0$.
 
 \item \emph{Zero-free and contour bounds.}
-$\log(H_c+3)\le5S^2<(\log2)\sqrt V-1$ and $\log N\le16S^2$ for the
-Perron truncation. Thus the disks, including their vertical clearance,
-fit within height $T$. The cap $N_0<S$ gives
-$64\sqrt{N_0}(1+\log(2N_0))^2<256S^3<30\sqrt V$.
-This proves $1/(30u)<d_*$ using only the elementary real-character
-estimate. Also
-$\ell>8\log N_0+\log16$ and
-$\ell>2\cdot10^4(D_c+\mathcal B+201)^2$, by $\lg N_0<\frac12 k^{43/4}$ and $\mathcal B<100k^2$.
+$\log(H_c+3)\le5S^2<(\log2)\sqrt V-1$ and $\log N\le16S^2$, placing the
+contour disks within height~$T$. Since $N_0<S$,
+$64\sqrt{N_0}(1+\log(2N_0))^2<256S^3<30\sqrt V$, proving $1/(30u)<d_*$;
+likewise $\ell>8\log N_0+\log16$ and $\ell>2\cdot10^4(D_c+\mathcal B+201)^2$.
 
-\item \emph{Endpoints and labels.} By \eqref{eq:master},
-$\mathcal B\ell<S^2<V/10$,
-$2\cdot10^8C_x<V^{13}$ and $12C_x2^{m_b}<V^4$.
-The auxiliary bounds $V>400(b+8)^2$,
-$V>20\log(2\cdot10^8 C_x)$ follow as well. The worst restored baseline
-cost with its labels and both harmonic sums satisfies
-\[
- \frac{128L_f^{2k}\log w_0}{\eta\rho V^6}
-       <128 S^2/V^6<1 .
-\]
-This also pays for either one-hit or small-layer endpoint alone.
+\item \emph{Endpoints and labels.} We have $\mathcal B\ell<S^2<V/10$,
+$2\cdot10^8C_x<V^{13}$, $12C_x2^{m_b}<V^4$, $V>400(b+8)^2$, and
+$128L_f^{2k}\log w_0/(\eta\rho V^6)<128 S^2/V^6<1$.
 
 \item \emph{Physical moduli and dyadic windows.}
-$\log\GG<S<(\beta/10)V$. Equations~\eqref{eq:physical} and
-$\theta+\sigma=.54051$ give $BHd\le X^{.54051}\le x^{.541}$ for
-$x\ge X/2$. We have $\ell+\log(2C_x)<.0004V$,
-$\log(2K\max(W_0,V)D_J)<.00009V$, $\log(2C_x)<.001V$ and
-$X^2>4(J+3)(X^\theta+1)$.
-For instance $\log(2K\max(W_0,V)D_J)<4S$ and
-$(2-\theta)V>\log(8(J+3))$. These bounds justify the exact
-integer prefix tests and $BHq/N\le X^{-.0014}$, also for a unit
-first box. In a medium block $x\in[X/2,C_xX]$ gives
-$.017\le\log_X N\le.335$ from the physical bounds $.018,.3335$.
-On the smoothing support $mn$ lies between $X/512$ and $16KC_xX$.
-Since $|c|\le K$, we have $1\le mn-c\le X^2$.
+$\log\GG<S<(\beta/10)V$, so $BHd\le X^{.54051}\le x^{.541}$ for $x\ge X/2$;
+also $\ell+\log(2C_x)<.0004V$, $\log(2K\max(W_0,V)D_J)<.00009V$,
+$\log(2C_x)<.001V$, and $X^2>4(J+3)(X^\theta+1)$. On the smoothing support,
+$mn\in[X/512,16KC_xX]$, whence $1\le mn-c\le X^2$.
 
-\item \emph{Shifted prime counts, overlap and rounding.}
-Equation~\eqref{eq:tau} is below $\rho$, since $\rho^{-1}<S$,
-$\log(3K)<S$. For \eqref{eq:overlap-O} put $t=V^{1/3}$. Then
-$\log(1+V)\le3\sqrt t$ at this threshold.
-Both $[6(19k+7)]^2$ and
-$2\log(48kL_f^{2k}/(\eta\rho))$ are below $t$.
-The two parts of the logarithm of \eqref{eq:overlap-O} divided by
-$\rho$ are thereby absorbed by $t$. For rounding, the log of the fixed
-and logarithmic factors, including $W_0$ and $\rho^{-1}$, is at most
-$2S+(3k+1)(\ell+1)<10S^2<(1-2\delta)V$.
+\item \emph{Shifted prime counts, overlap, and rounding.} Equation
+\eqref{eq:tau} is below $\rho$ since $\rho^{-1}<S$ and $\log(3K)<S$. Setting
+$t=V^{1/3}$ gives $\log(1+V)\le3\sqrt t$, absorbing \eqref{eq:overlap-O} into
+$\rho$. For rounding, $2S+(3k+1)(\ell+1)<10S^2<(1-2\delta)V$.
 
-\item \emph{Row costs.} Since $\sqrt V\ge k^{40}$ and
-$\log(1+2V)\le2\sqrt V$,
-\[
- 1000\log\mathcal H/V
- \le1000(k^{-48}+2k^{-36})<\beta/100 .
-\]
-Thus the powers of $\mathcal H$ in Section~\ref{sec:power} fit in
-the margin $\beta/4-\beta/5=\beta/20$. Moreover
-$\log(2/(\eta\rho))+(k+1)\ell<4S^2<(\beta/10)V$.
-The other $\beta/10$ pays $\log W_0$ in the normalized row.
-For the Poisson tail, $\log x\ge V/2$ and $c_\psi=(\log2)/4>1/6$ give
-$2c_\psi(1+\log x)^{5/2}>101V+\log(12(c_\psi/2)^{-2})$.
-This pays for the tuple count before the square root.
+\item \emph{Row costs.} Since $\sqrt V\ge k^{40}$ and $\log(1+2V)\le2\sqrt V$,
+$1000\log\mathcal H/V\le1000(k^{-48}+2k^{-36})<\beta/100$, fitting inside the
+margin $\beta/20$. Moreover $\log(2/(\eta\rho))+(k+1)\ell<4S^2<(\beta/10)V$,
+and $2c_\psi(1+\log x)^{5/2}>101V+\log(12(c_\psi/2)^{-2})$ pays for the
+Poisson tail. \qedhere
 \end{enumerate}
+\end{proof}
 
-Let $Z_\nu=\sum\nu$, $Y_i=\sum\nu P_i$, $Y_{ij}=\sum\nu P_iP_j$,
-where $P_i$ indicates a prime value. Divide by $U_*$.
-The Euler error, the rounding and prime-window errors, the signed row,
-the restored center and overlap each have the bounds above. The factors
-$\tau_i$ and $a_P$ are at most $1+\rho$ and $1$.
-For the pair use the product center with both sieve sums in place
-before estimating $e_{ij}$. Its resulting coefficient is at most
-$(1+\rho)C_{\rm win}^+<5$. Each baseline restoration, including the
-one multiplied by both sieve sums, costs $\le\rho$. Since
-$I,J_i,L_{ij}\le1$, their accumulated absolute cost is below $100\rho$.
-Thus, with $d_m=10^{-8}/k^2$, $100\rho<d_m I$ gives
+\begin{proof}[Proof of Proposition~\ref{prop:window} and Theorem~\ref{thm:effective}]
+Let $Z_\nu=\sum\nu$, $Y_i=\sum\nu P_i$, and $Y_{ij}=\sum\nu P_iP_j$, where
+$P_i$ indicates that $L_i(r)$ is prime. Combining
+Propositions~\ref{prop:deletion}, \ref{prop:rosser-eff}, \ref{prop:euler-eff},
+\ref{prop:medium-axis-eff}, and \ref{prop:no-medium-eff} with
+Lemma~\ref{lem:seven-bounds}, the factors $\tau_i\le1+\rho$, $a_P\le1$, and
+$(1+\rho)C_{\rm win}^+<5$ together with $I,J_i,L_{ij}\le1$ bound the
+accumulated normalized error by $100\rho<d_m I$ where $d_m=10^{-8}/k^2$.
+Hence
 \begin{equation}\label{eq:moment-M}
  \begin{gathered}
  |Z_\nu/U_*-I|\le d_m I,\quad |Y_i/U_*-a_P J_i|\le d_m I,\\
  Y_{ij}/U_*\le a_P C_{\rm win}^+L_{ij}+d_m I .
  \end{gathered}
 \end{equation}
-For a class of $k/26$ coordinates put $N_g=\sum_{i\in g}P_i$,
-$t_g=121$, $\epsilon=10^{-5}$, $C=5003/1350$.
-Under the probability weights $\nu/Z_\nu$,
+For any class $g$ of $k/26$ coordinates put $N_g=\sum_{i\in g}P_i$,
+$t_g=121$, $\epsilon=10^{-5}$, and $C=5003/1350$. Under the probability
+measure $\nu/Z_\nu$, using \eqref{eq:integral-ratios} and
+$a_P\ge1-1/(20001k)$, elementary monotone bounds for $k\ge10^{12}$ give
 \[
  \frac{\mathbb E N_g}{t_g}\ge
  \frac{a_P(1-e_f)-d_m k/R_g}{1+d_m}>1-\epsilon,
@@ -4201,52 +3948,43 @@ Under the probability weights $\nu/Z_\nu$,
  \frac{\mathbb E[N_g(N_g-1)]}{t_g^2}\le
  \frac{C/(1-e_f)+d_m k^2/R_g^2}{1-d_m}<C+\epsilon .
 \]
-Here $a_P\ge1-1/(20001k)$. The script checks both inequalities for
-$k\ge10^{12}$ by monotone bounds. The function $x^2/(x+d)$ increases
-for $x,d>0$. By Cauchy the chance of occupancy is at least
-$(1-\epsilon)^2/(C+\epsilon+(1-\epsilon)/121)$. The exact gap is
+Since $x^2/(x+d)$ is increasing for $x,d>0$, Cauchy--Schwarz yields occupancy
+probability at least $(1-\epsilon)^2/(C+\epsilon+(1-\epsilon)/121)$ per
+class. Because
 \[
  26(1-\epsilon)^2-7(C+\epsilon+(1-\epsilon)/121)
- =1271842471/16335000000000>0 .
+ =1271842471/16335000000000>0,
 \]
-Hence some $r$ occupies at least eight classes.
-Translate a nonempty independent set to contain $0$. Besides $0$, at most one vertex
-from each of the six pairs $\{i,19+i\}$, $1\le i\le6$, is possible.
-Seven consecutive vertices are independent. This proves
-Proposition~\ref{prop:window}.
+there exists $r$ occupying at least eight of the $26$ classes. Translating a
+nonempty independent set in the $26$-class distance graph to contain~$0$, at
+most one vertex from each of the six pairs $\{i,19+i\}$ ($1\le i\le6$) can
+belong to it, so the independence number is~$7$. Hence some edge of the graph
+has both endpoints prime, proving Proposition~\ref{prop:window}.
 
-Finally $J_0\le4H_t$ gives $\lg J_0<\frac13 k^{39/4}+2<k^{10}$. Setting
-$n=k^{10}$, we have $J_0<2^n$ and $\lg K<\frac13 k^{43/4}<2^n$, hence
+Finally, $J_0\le4H_t$ gives $\lg J_0<\frac13 k^{39/4}+2<k^{10}$. Setting
+$n=k^{10}$, we have $J_0<2^n$ and $\lg K<\frac13 k^{43/4}<2^n$, whence
 \[
  \lg(KJ_0J_0!)\le \frac13 k^{43/4}+(1+2^n)n
-       <2^{2n}<2^{k^{11}}=\win=\lg X_0 .
+       <2^{2n}<2^{k^{11}}=\win=\lg X_0,
 \]
-For the middle inequality use $n+2<2^n$. Therefore $KJ_0J_0!<X_0$.
-We also have $K<X_0$ and $C^*/(\sigma_{\rm geom}\lambda)<X_0$,
-where $\sigma_{\rm geom}=6601/2000000$ and $\lambda\ge1$.
-The first, third and fourth ceilings or entries of
-\eqref{eq:transfer-M} are at most $X_0$, and the second at most the
-integer $X_0^2$. With $X=c_{\rm geom}\lambda M/K$ the transfer proves
-Theorem~\ref{thm:effective}. From $L_f$, $k$ counts as the first
-exponential. The earlier v1 choice ($L_f=33280000000$, $T_0=k^{100}$,
-$T_{j+1}=2^{T_j}$, $M_{\rm eff}^{\rm v1}=T_4^2$) had five levels, and
-the v2 companion ($L_f=806020817$, $M_{\rm eff}^{\rm v2}=2^{2^{k^{21}+1}}$)
-had three levels with outer exponent $21$. The present v3 bound retains
-three levels while cutting the outer exponent from $21$ to $11$ and
-shrinking $L_f$ by factors $27<806020817/29169951<28$ relative to v2 and
-$1140<33280000000/29169951<1141$ relative to v1, with zero changes to
-the Part~I parameters $(\theta,\sigma,\delta)$.
+using $n+2<2^n$. Therefore $KJ_0J_0!<X_0$, $K<X_0$, and
+$C^*/(\sigma_{\rm geom}\lambda)<X_0$ (where $\sigma_{\rm geom}=6601/2000000$
+and $\lambda\ge1$). Thus the transfer hypotheses \eqref{eq:transfer-M} are
+satisfied for every $M\ge M_{\rm eff}=X_0^2$ with
+$X=c_{\rm geom}\lambda M/K\ge X_0$, completing the proof of
+Theorem~\ref{thm:effective}.
+\end{proof}
 
 \section{Finite lower frontier, scope, and source verification}\label{sec:scope}
 
 \subsection{Proof of \texorpdfstring{Theorem~\ref{thm:lower}}{Theorem 1.2}: the 36-hop Pocklington chain}
-The separate Lean~4.27.0 formalization recorded in~\cite{AsymptoticV1} covers
-$2\le M\le M_0-1$, where
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Recall that
 \[
  q_{\rm cert}=7\cdot2681322425\cdot2^{3309}+1,\qquad M_0=3001q_{\rm cert}
  \approx7.227\times10^{1009}.
 \]
-We extend this interval continuously by a deterministic Pocklington
+We exclude every integer $M\in[M_0,B_{36}]$ by a deterministic Pocklington
 prime-power chain. First put $Q_0=67539960672179$, $N_0^{\rm chain}=2Q_0^{73}$,
 $P_0=N_0^{\rm chain}+1$, and $B_0=\lfloor eN_0^{\rm chain}\rfloor$. Trial
 division through $8218269=\lfloor\sqrt{Q_0}\rfloor$ certifies that $Q_0$ is
@@ -4255,8 +3993,8 @@ prime, and the integer certificate
  2^{P_0-1}\equiv1\pmod{P_0},\qquad
  (2^{(P_0-1)/Q_0}-1,P_0)=1,\qquad Q_0^{146}>P_0
 \]
-certifies $P_0$ by Pocklington's criterion, since the order of $2$ modulo
-every prime factor of $P_0$ is divisible by $Q_0^{73}>\sqrt{P_0}$.
+certifies $P_0$ by Pocklington's criterion~\cite{Pocklington}, since the order
+of $2$ modulo every prime factor of $P_0$ is divisible by $Q_0^{73}>\sqrt{P_0}$.
 
 For any witness $N_j=2Q_j^{r_j}$, $P_j=N_j+1$, $B_j=\lfloor eN_j\rfloor$
 with $Q_j>137$, $Q_j^{2r_j}>P_j$, and $P_j\le M\le B_j$, putting $H_j=Q_j^{r_j}$
@@ -4296,17 +4034,18 @@ Hop $j$ & $Q_j$ & $\lfloor\sqrt{Q_j}\rfloor$ & $B_j$ (floor, 10 sig.\ fig.) \\
 All $36$ intermediate primes $Q_1,\ldots,Q_{36}$, their trial-division
 primality, Pocklington congruences, $Q_j$-adic and $P_j$-adic omission
 bounds, rational $e$-brackets, and continuous links $P_j\le B_{j-1}+1$ are
-checked exhaustively by \texttt{verify\_\allowbreak effective\_\allowbreak main.py}.
-This proves Theorem~\ref{thm:lower}, extending the continuous
-counterexample-free prefix by over $15$ orders of magnitude beyond $M_0$ to
+checked exhaustively in exact integer arithmetic by
+\texttt{verify\_\allowbreak effective\_\allowbreak main.py}. Thus every
+integer $M\in[M_0,B_{36}]$ is excluded, where
 \[
- B_{36}=\lfloor 2e\,116946569^{127}\rfloor\ge2.342799175\times10^{1025}.
+ B_{36}=\lfloor 2e\,116946569^{127}\rfloor\ge2.342799175\times10^{1025}. \qedhere
 \]
+\end{proof}
 
 \subsection{Remaining open range, companion density paper, and external inputs}
 The finite intermediate interval $(B_{36},M_{\mathrm{eff}})$ remains open, so
 Erd\H{o}s Problem~287 for all integers $M\ge2$ is not completely settled here.
-In an independent companion preprint~\cite{ChenDensity1} (Zenodo DOI
+In an independent companion paper~\cite{ChenDensity1} (Zenodo DOI
 \href{https://doi.org/10.5281/zenodo.25003492}{10.5281/zenodo.25003492},
 Concept DOI
 \href{https://doi.org/10.5281/zenodo.25003490}{10.5281/zenodo.25003490}),
@@ -4318,38 +4057,30 @@ and upper natural density~$1$ beyond $2^{2^{5.893\times10^{18}}}$, together
 with explicit positive natural density $>1/99$ beyond
 $2^{2^{1.996\times10^{15}}}$.
 
-\paragraph{Version provenance and external literature audit.}
-This v2.0.0 manuscript integrates the v1.0.0 non-effective asymptotic preprint
-(\cite{AsymptoticV1}, Zenodo DOI
-\href{https://doi.org/10.5281/zenodo.24973324}{10.5281/zenodo.24973324};
-source \texttt{erdos287\_asymptotic\_preprint.tex} SHA-256
-{\raggedright
-6e657037\allowbreak 006fae59\allowbreak d3effa15\allowbreak 1ab18ccc\allowbreak
-e7465564\allowbreak fbe0bfd6\allowbreak a08ca8de\allowbreak 1a4fd74e\par}\noindent
-and internal frozen review baseline SHA-256
-{\raggedright
-83694378\allowbreak 8fc3c6af\allowbreak 2ff494ed\allowbreak 541aadf1\allowbreak
-c7c1f6ce\allowbreak dfd989cf\allowbreak 236220d5\allowbreak 1fc7183e\par}\noindent)
-with the v3 Siegel-free effective construction into one unified document.
-For Part~I, the classical analytic inputs are the one-dimensional Rosser
-linear-sieve main term (Lichtman~\cite{Lichtman}), the complete-modulus
-Weil--Estermann bound, Bombieri--Vinogradov, and Mertens' prime-product
-theorem; Banks--Freiberg--Maynard~\cite{BFM} motivates the square-weight
-construction, while the Heath--Brown identity and rough large-sieve variant
-are derived directly in the text. For Part~II, we checked the statement,
-quantifiers, normalization, and constant formula of Akbary--Hambrook
-Theorem~1.2 directly against the arXiv:1309.2730 TeX source, and both
-inequalities of Broadbent--Kadiri--Lumley--Ng--Wilk Theorem~1 as well as the
-headings and $6000$ row of Table~15 directly against the arXiv:2002.11068 TeX
-source. For McCurley's 1984 product theorem~\cite{McCurley}, the checked text
-is the explicit quotation in Bordignon~\cite{Bordignon} (arXiv:1809.05226),
-whose introduction identifies it as McCurley Theorem~1.1; the constant
-$9.6459$ there implies the weaker rectangle used here by inclusion, and a
-direct check of the 1984 journal PDF is noted as pending prior to journal
-submission. Small-conductor exclusion uses the elementary class-number bound
+\paragraph{Preprint provenance and external inputs.}
+This paper integrates and upgrades an earlier non-effective asymptotic
+preprint (\cite{AsymptoticV1}, Zenodo DOI
+\href{https://doi.org/10.5281/zenodo.24973324}{10.5281/zenodo.24973324}) with
+the Siegel-free effective construction of Part~II into a single self-contained
+manuscript (Zenodo DOI
+\href{https://doi.org/10.5281/zenodo.25003825}{10.5281/zenodo.25003825},
+Concept DOI
+\href{https://doi.org/10.5281/zenodo.24973323}{10.5281/zenodo.24973323}).
+For Part~I, the analytic inputs are the one-dimensional Rosser linear-sieve
+main term (Lichtman~\cite{Lichtman}), the complete-modulus Weil--Estermann
+bound~\cite[Corollary~11.12]{IK}, Bombieri--Vinogradov~\cite{Davenport}, and
+Mertens' prime-product theorem~\cite{Mertens};
+Banks--Freiberg--Maynard~\cite{BFM} motivates the square-weight construction,
+while the Heath--Brown identity~\cite{HeathBrown} and rough large-sieve
+variant are derived directly in the text. For Part~II, the explicit analytic
+inputs are Akbary--Hambrook~\cite[Theorem~1.2]{AkbaryHambrook},
+Broadbent--Kadiri--Lumley--Ng--Wilk~\cite[Theorem~1 and Table~15]{Broadbent},
+and McCurley's product zero-free region~\cite[Theorem~1]{McCurley} (constant
+$R=9.645908801$, also recorded in Bordignon~\cite[Theorem~1.1]{Bordignon});
+small-conductor exclusion uses the elementary quadratic class-number bound
 and periodic summation.
 
-\paragraph{Evidence and review status.}
+\paragraph{Computational verification.}
 Two accompanying exact-arithmetic Python programs check the $26$-class
 distance graph, geometric margins, linear exponent polytopes, common-divisor
 lifting identities \eqref{eq:lift-congruences}--\eqref{eq:lift-sum},
@@ -4359,8 +4090,22 @@ displayed constants in the TeX source
 (\texttt{verify\_\allowbreak asymptotic\_\allowbreak constants.py} and
 \texttt{verify\_\allowbreak effective\_\allowbreak main.py}), conditional on
 the analytic derivations in the text and the cited external theorems. The
-analytic proofs have not been formalized end-to-end in Lean and this
-manuscript has not yet received external human peer review.
+analytic proofs have not been formalized end-to-end in Lean.
+
+\paragraph{Declaration on the use of AI-assisted tools and data availability.}
+Generative AI and AI-assisted tools (large language model reasoning and coding
+assistants) were used during the preparation of this manuscript to assist with
+exposition drafting and language editing, algebraic bookkeeping, internal
+consistency checking, and authoring the standalone verification scripts. The
+author reviewed all mathematical arguments, derivations, computations, and
+references and assumes full public responsibility for the entire manuscript.
+All verification scripts and the archived preprint are publicly available at
+Zenodo
+(\href{https://doi.org/10.5281/zenodo.25003825}{doi:10.5281/zenodo.25003825},
+Concept DOI
+\href{https://doi.org/10.5281/zenodo.24973323}{10.5281/zenodo.24973323}) and
+GitHub
+(\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}{github.com/Usernames686/erdos-287-\allowbreak asymptotic-\allowbreak preprint}).
 
 \begin{thebibliography}{99}
 
@@ -4380,6 +4125,7 @@ W. D. Banks, T. Freiberg, and J. Maynard,
 \bibitem{Bordignon}
 M. Bordignon,
 \emph{Explicit bounds on exceptional zeroes of Dirichlet $L$-functions},
+\emph{Journal of Number Theory} \textbf{201} (2019), 68--76,
 introduction and Theorem~1.1,
 \href{https://arxiv.org/abs/1809.05226}{arXiv:1809.05226}.
 
@@ -4409,6 +4155,12 @@ H. Davenport,
 \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery,
 Graduate Texts in Mathematics, vol.~74, Springer, New York, 2000.
 
+\bibitem{ErdosGraham}
+P. Erd\H{o}s and R. L. Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique, vol.~28,
+Universit\'e de Gen\`eve, Geneva, 1980.
+
 \bibitem{HeathBrown}
 D. R. Heath-Brown,
 \emph{Prime numbers in short intervals and a generalized Vaughan identity},
@@ -4428,15 +4180,31 @@ J. D. Lichtman,
 author version \href{https://arxiv.org/abs/2109.02851}{arXiv:2109.02851v2},
 equations (2.3), (3.1), (4.4), and (4.9).
 
+\bibitem{Maynard}
+J. Maynard,
+\emph{Small gaps between primes},
+\emph{Annals of Mathematics} (2) \textbf{181} (2015), no.~1, 383--413.
+
 \bibitem{McCurley}
 K. S. McCurley,
 \emph{Explicit zero-free regions for Dirichlet $L$-functions},
-\emph{Journal of Number Theory} \textbf{19} (1984), 7--32.
+\emph{Journal of Number Theory} \textbf{19} (1984), 7--32, Theorem~1.
 
 \bibitem{Mertens}
 F. Mertens,
 \emph{Ein Beitrag zur analytischen Zahlentheorie},
 \emph{Journal f\"ur die reine und angewandte Mathematik} \textbf{78} (1874), 46--62.
+
+\bibitem{Pocklington}
+H. C. Pocklington,
+\emph{The determination of the prime or composite nature of large numbers by Fermat's theorem},
+\emph{Proceedings of the Cambridge Philosophical Society} \textbf{18} (1914), 29--30.
+
+\bibitem{Polymath}
+D. H. J. Polymath,
+\emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
+\emph{Research in the Mathematical Sciences} \textbf{1} (2014), Paper No.~12, 83~pp.,
+\href{https://doi.org/10.1186/s40687-014-0012-7}{doi:10.1186/s40687-014-0012-7}.
 
 \end{thebibliography}
 

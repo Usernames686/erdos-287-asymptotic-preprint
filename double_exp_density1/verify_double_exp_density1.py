@@ -738,8 +738,8 @@ def render_coefficient_table(coefficients):
 def manuscript(constants, coefficients):
     text = PAPER.read_text(encoding="utf-8")
     required = {
-        "theorem title": "Explicit Double-Exponential Bad-Dyadic-Block Bound, Logarithmic Density One, and Upper Natural Density One",
-        "positive-density theorem title": "Explicit Double-Exponential Positive Density",
+        "theorem title": "Logarithmic density one and upper natural density one",
+        "positive-density theorem title": "Positive natural and logarithmic density",
         "author": r"\author{Wankang Chen}",
         "email": r"\email{aaa12345678abcw@qq.com}",
         "MSC primary": "11D68",
