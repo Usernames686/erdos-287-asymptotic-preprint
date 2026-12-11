@@ -72,14 +72,6 @@ def check_geometry_and_moments():
     e_gap = KAPPA - 1 / e_lower
     assert e_gap == F(22, 244625)
     assert 11119 * e_gap < 1 < 11120 * e_gap
-    alternative_a = F(11, 10) * GROUPS * 125 / delta
-    alternative_loss = 200 / (alternative_a - 20)**2
-    assert alternative_a == 35_750_000 and alternative_loss < epsilon
-    assert pair_c / (1 - alternative_loss) < pair_c + epsilon
-    alternative_gap = GROUPS * (1 - epsilon)**2 - G * (pair_c + epsilon + (1 - epsilon) / 125)
-    assert alternative_gap == F(260425951, 135000000000) > 0
-    log_2_lower = 2 * (F(1, 3) + F(1, 81) + F(1, 1215))
-    assert (alternative_a + 1) / log_2_lower < 51_600_000
     print(f"Graph: alpha={G}; {independent_count} independent subsets, {maximum_count} maximum")
     print(f"Moments and geometry: gaps {cauchy_gap}, {lower}, {upper}; e and M>=11120 checked")
 
@@ -173,7 +165,7 @@ def check_box_vertices():
               + ", ".join(str(x) for x in maxima))
 
     assert tuple(global_max) == polytopes[0][3]
-    assert polytopes[1][3][2] < F("-.08199")  # The looser bound used in the proof.
+    assert polytopes[1][3][2] < F("-.08199")
     for axis in (q_axis, r_axis):
         face = vertices(long_tail, ((axis, 0),))
         assert face and face <= vertices(long_tail)
@@ -386,8 +378,8 @@ def check_lifts():
         totals = [a + b for a, b in zip(totals, counts)]
     assert simultaneous >= 2 and q_first_overlap and overlap_with_second_short and colour_checks
     assert all(totals)
-    print(f"Lifts (2)-(4): {len(cases)} cases, {simultaneous} simultaneous non-coprime extremes;"
-          f" (4) counts={tuple(totals)}")
+    print(f"Lifts (5.1)-(5.3): {len(cases)} cases, {simultaneous} simultaneous non-coprime extremes;"
+          f" (5.3) counts={tuple(totals)}")
 
 
 @lru_cache(maxsize=None)
@@ -446,7 +438,7 @@ def check_period_means():
     results = [period_case(*case) for case in cases]
     assert any(unit and repeat for unit, repeat in results)
     assert any(not unit for unit, _ in results)
-    print(f"Four periodic means (5): {len(cases)} periods, including prime-power overlaps")
+    print(f"Four periodic means (6.3): {len(cases)} periods, including prime-power overlaps")
 
 
 def check_curved_cover():

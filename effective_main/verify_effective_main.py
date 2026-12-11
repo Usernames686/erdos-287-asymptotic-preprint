@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact arithmetic certificate for the fixed-base companion (Python 3.9+)."""
+"""Exact arithmetic certificate for the unified effective main paper (Python 3.9+)."""
 from __future__ import annotations
 
 import argparse
@@ -31,23 +31,10 @@ CHAIN_Q = (
 KMIN, SMIN = 10**12, 10**60
 GAP, NU_MIN, NU_MAX = Q(".002"), Q(".017"), Q(".335")
 S_MIN, S_MAX = Q(".09"), Q(".18")
-UPSTREAM_HASHES = {
-    "v1": ('英文有效化伴随附录包/erdos287_effective_companion.tex', "c832df085cc751ecf513a6aa2ccfded7308ba3f3565a3d7ed671db60f9399ede"),
-    "v1py": ('英文有效化伴随附录包/verify_effective_constants.py', "c0af4e3cf6a22d53f79999c82d491ca11c73ba2cccc59ab4af72ce21308c0f67"),
-    "c": ('R12-全剩余路线总攻与有效化降塔/R12-C-有效化降塔与三文献精确核校/R12-C-三文献逐字核校与M_eff降塔总报告.md', "b47c3f5bae1da131d82abb31b115d061f86ada6b4686f5e2115a383582e2159e"),
-    "cpy": ('R12-全剩余路线总攻与有效化降塔/R12-C-有效化降塔与三文献精确核校/verify_r12c_crushed_Meff.py', "a8173d001ba3eb3616fe143871629ea5cea8aca48f10c1f06fa587afdadd979f"),
-    "a": ('R12-全剩余路线总攻与有效化降塔/R12-A-外部乘性伸缩与非对称阈值/R12-A-解析中段三路线攻防总报告.md', "712268b00aa7a1a2594d3853757444a98ad0d3ca4c159b7272cd1d75f12cb790"),
-    "ah": ('R12-全剩余路线总攻与有效化降塔/refs/1309.2730/Akbary-Hambrook-2013.tex', "e764bd0b6347959a151b2f53efc4561ee03b346ba1fb973877d3a1c1a88e41ea"),
-    "bk": ('R12-全剩余路线总攻与有效化降塔/refs/2002.11068/sharper-bounds-psi-theta-May2020-resubmittedMathComp.tex', "f656345f1300179bf826381cbd2b6f93fc84693b820ab5e7ab17dcb84a419f9f"),
-    "bo": ('R12-全剩余路线总攻与有效化降塔/refs/1809.05226/Bordignon-2019.tex', "38d2770ee75d8ba06d3faa5ce32b4932a5d6a6869469d614a947cd32fff95b76"),
-}
-MAIN_SOURCES = {
-    "public v1.0.0 release (Zenodo 10.5281/zenodo.24973324)": (
-        '对外首发投稿包-v1/github_repo_ready/paper/erdos287_asymptotic_preprint.tex',
-        "6e657037006fae59d3effa151ab18ccce7465564fbe0bfd6a08ca8de1a4fd74e"),
-    "internal frozen review baseline": (
-        '英文预印本投稿包/erdos287_asymptotic_preprint.tex',
-        "836943788fc3c6af2ff494ed541aadf1c7c1f6cedfd989cf236220d51fc7183e"),
+EXTERNAL_SOURCES = {
+    "ah": ("1309.2730/Akbary-Hambrook-2013.tex", "e764bd0b6347959a151b2f53efc4561ee03b346ba1fb973877d3a1c1a88e41ea"),
+    "bk": ("2002.11068/sharper-bounds-psi-theta-May2020-resubmittedMathComp.tex", "f656345f1300179bf826381cbd2b6f93fc84693b820ab5e7ab17dcb84a419f9f"),
+    "bo": ("1809.05226/Bordignon-2019.tex", "38d2770ee75d8ba06d3faa5ce32b4932a5d6a6869469d614a947cd32fff95b76"),
 }
 GROUP = ""
 COUNTS = Counter()
@@ -176,50 +163,24 @@ def vertices(inequalities, equalities=()):
 
 
 
-def provenance(root, check_upstream=False, asymptotic_source=None):
+def external_literature(refs_dir):
+    refs = Path(refs_dir)
+    if not refs.is_dir():
+        raise FileNotFoundError(
+            f"External arXiv reference directory not found: {refs} "
+            "(pass --refs-dir PATH to verify local arXiv TeX sources)."
+        )
     texts = {}
-    if check_upstream:
-        for key, (relative, expected) in UPSTREAM_HASHES.items():
-            data = (root / relative).read_bytes()
-            check(hashlib.sha256(data).hexdigest() == expected, f"source fingerprint {key}")
-            texts[key] = data.decode("utf-8")
-
-    if asymptotic_source is not None:
-        source_path = Path(asymptotic_source)
-        data = source_path.read_bytes()
-        digest = hashlib.sha256(data).hexdigest()
-        matched = next((name for name, (_, expected) in MAIN_SOURCES.items()
-                        if digest == expected), None)
-        check(matched is not None, "asymptotic manuscript fingerprint")
-        texts["selected-main"] = data.decode("utf-8")
-        message = f"Asymptotic manuscript fingerprint matched: {matched}; SHA-256 {digest}."
-        DETAILS.append(message)
-        print(message)
-    else:
-        matches = []
-        for name, (relative, expected) in MAIN_SOURCES.items():
-            source_path = root / relative
-            if not source_path.is_file():
-                continue
-            data = source_path.read_bytes()
-            digest = hashlib.sha256(data).hexdigest()
-            check(digest == expected, f"source fingerprint {name}")
-            key = "main-public" if name.startswith("public") else "main-baseline"
-            texts[key] = data.decode("utf-8")
-            matches.append((name, digest))
-            message = f"Asymptotic manuscript fingerprint matched: {name}; SHA-256 {digest}."
-            DETAILS.append(message)
-            print(message)
-        check(bool(matches), "at least one recognized asymptotic manuscript source")
+    for key, (relative, expected) in EXTERNAL_SOURCES.items():
+        data = (refs / relative).read_bytes()
+        check(hashlib.sha256(data).hexdigest() == expected, f"source fingerprint {key}")
+        texts[key] = data.decode("utf-8")
 
     def active(key):
         return "\n".join(re.split(r"(?<!\\)%", line)[0] for line in texts[key].splitlines())
 
     def compact(s):
         return "".join(s.split())
-
-    if not check_upstream:
-        return
 
     ah, bk, bo = (active(key).split(r"\begin{document}", 1)[1] for key in ("ah", "bk", "bo"))
     key = r"\label{TMVT}"
@@ -292,19 +253,6 @@ def provenance(root, check_upstream=False, asymptotic_source=None):
     check(r"\newtheorem{theorem}{Theorem}[section]" in active("bo")
           and bo.split(r"\begin{theorem}[McCurley]")[0].count(r"\section{")==1,
           "Bordignon theorem numbered 1.1")
-    main_keys = [key for key in texts if key.startswith("main-")]
-    if "selected-main" in texts:
-        main_keys.append("selected-main")
-    for main_key in main_keys:
-        main = active(main_key)
-        for term in (r"B=A_iW", r"H=R_\iota e", r"\sum_\xi a(H,\xi)\le C_a\tau(H)^{C_b}",
-                     r"\frac{\Delta(I'; BH,\xi)}{\varphi(d)}", r"3k", r"I=\int F^2",
-                     r"(A_iX+1,A_i(1+\eta)X+1]"):
-            check(compact(term) in compact(main), f"{main_key} asymptotic interface {term}")
-        check(r"\tag{5}\label{eq:four-periodic-means}" in main,
-              f"{main_key} four-periodic means are equation (5)")
-        check(r"\tag{6.3}\label{eq:full-center}" in main,
-              f"{main_key} signed full mean is equation (6.3)")
 
 
 def boxes():
@@ -350,10 +298,10 @@ def boxes():
 
 
 def trial_and_template():
-    check(LF == 29169951 and LF - 1 < Q(1001, 1000) * CB * RG / (Q(9, 10) * DELTA) <= LF, "v3 support ceiling")
-    check(27 * LF < 806020817 < 28 * LF and 1140 * LF < 33280000000 < 1141 * LF,
-          "v3 L_f compression ratios against v2 and v1")
-    check(64 * 52000 / Q(".0001") == 33280000000, "v1 trial length")
+    check(LF == 29169951 and LF - 1 < Q(1001, 1000) * CB * RG / (Q(9, 10) * DELTA) <= LF,
+          "Part II dyadic-box depth L_f")
+    check(64 * 52000 / Q(".0001") == 33280000000 and 1140 * LF < 33280000000 < 1141 * LF,
+          "Part I vs Part II trial depth")
     support = 2 * DELTA + 4 * DELTA**2 + 10000 * BETA
     check(support == Q(3186560001, 6250000000000), "variable support")
     room = SIGMA - support - BETA / 10
@@ -372,7 +320,6 @@ def trial_and_template():
     # lcm-CRT bounds in u = k^(1/4) >= 1000 (so k = u^4 >= 10^12, lg k < u).
     u_min = 1000
     check(u_min**4 == KMIN and 4000 * KMIN < KMIN * (KMIN - 1) // 2, "Q = 4000k < E for k >= 10^12")
-    below("lg A < u^9", [(9, 1)], 1, 9, u_min) if False else None
     # E < k^2/2, A <= E^E => lg A < (k^2/2)*(2 lg k) = k^2 lg k < u^9.
     check(Q(1, 2) * 2 == 1 and 13 < u_min, "lg A < k^(9/4) and lg Q < 13 k^(1/4)")
     below("lg B = lg Q + lg A < k^(5/2)", [(9, 1), (1, 13)], 1, 10, u_min)
@@ -548,7 +495,7 @@ def analytic_constants():
     check(aval[1] < Q(21,20) and cval[1] < 50, "published global Chebyshev and AH envelopes")
     check(Q("0.024856") + Q(1,10**6) < Q(1,40), "6000 row outward last place")
     check(Q(2,3) < LN2[0] <= LN2[1] < Q(7,10), "natural to binary logarithms")
-    DETAILS.append("AH c0 lies in (48.8321453354, 48.8321453355). BK Table 15 prints 0.024856. The McCurley quotation gives 9.6459.")
+    DETAILS.append("AH c_AH lies in (48.8321453354, 48.8321453355). BK Table 15 prints 0.024856. The McCurley quotation gives 9.6459.")
 
 
 def rosser_euler():
@@ -558,7 +505,7 @@ def rosser_euler():
     check(exp_upper(Q(2,6000**5)) < 1+Q(1,10**6), "explicit Mertens error")
     ratio = THETA/(2*BETA)
     check(ratio == 270000000 and log_bounds(ratio)[1]<20, "large endpoint ratio")
-    check(1<BETA*hs**2<2 and log_bounds(BETA*hs**2)[1]<1, "small-window decreasing majorant")
+    check(1 < BETA * hs**2 < 2 and 8 * 8 * BETA < Q(18, hs)**2, "small-window uniform majorant 8*beta^(5/2) < 18*beta^2/40000")
     for h, extra, tol in [(hs,18*BETA**2/hs,Q(1,10**21)),(hl,132*ratio**2/hl**5,Q(1,10**6))]:
         r = Q(3,h**5)
         check(exp_upper(r)<=1+2*r and (1+2*r)*extra+6*r < tol, "actual finite Rosser tolerance")
@@ -576,9 +523,8 @@ def rosser_euler():
           "Fourier tail, all larger k by slope")
     check(1+ETA+Q(1,10**14)<3, "translated prime window stays below 3KX")
     check((2+ETA)+2*Q(1,10**14)+ETA/10**14 < 5, "translated endpoints in tau_i")
-    check(3*2*3==18 and 2*3*2<=48 and 18+1==19 and 4+1<7, "overlap after fixed-base normalization")
-    check(2*3*2 <= 48 and (18+1,4+1) == (19,5) and 5 <= 7,
-          "overlap coefficient and degree in (1+V) after dividing by U*")
+    check(3*2*3 == 18 and 8*3*2 == 48 and (18+1, 4+1) == (19, 5) and 5 <= 7,
+          "overlap coefficient (8*3*2=48 with pi(I_i)<=A_i*eta*X) and degree in (1+V) after dividing by U*")
     check(2*DELTA<1 and 2*DELTA-1 < -Q(".99"), "rounding has negative X exponent")
     d = Q(1,10**8*KMIN**2)
     ap = 1-Q(1,20001*KMIN)
@@ -619,18 +565,14 @@ def group_one():
 
 
 def group_two():
-    below("ell >= 10^4(B1+1)^2", [(4, 10**4 * 101**2), (0, 1)], LN2[0], 11)
     on_scale("Q_exc log <= 2 S^2 < V^(1/3), cubed", [(6, 8)], 128)
     check(BETA < THETA / 2 and BETA**3 * (10**14)**2 > 1, "z0 < y < z on full half-line")
     on_scale("ln(w0) and ln K below ln z0", [(3, 1)], 128)
 
 
 def group_three():
-    u_min = 1000
     on_scale("Q_exc and Hc+1 below T", [(2, 5), (0, 1)], 64, LN2[0])
     on_scale("cap derivative bound < 30u", [(3, 256)], 64, 30)
-    below("ell >= 8 ln N0 + ln 16", [(43, 4), (0, 5)], LN2[0], 44, u_min)
-    below("ell >= 20000(Dc+B1+201)^2", [(4, 20000 * 301**2), (0, 1)], LN2[0], 11)
     # lg X = V / ln 2; the two ceils are bounded using
     # sqrt(V/ln2+1)+1 <= 2 sqrt V for V>=16.
     check(1 / LN2[0] + Q(1, 16) < Q(7, 4)**2 and Q(1, 4) + Q(7, 4) == 2, "rounded square-root height")
@@ -641,17 +583,14 @@ def group_four():
     on_scale("X^.1 >= V^B1",[(2,10)],128)
     on_scale("V^13 pays 2e8 Cx",[(1,2*10**8)],13*128)
     on_scale("V^4 pays 12 Cx 2^m_b",[(2,12)],4*128)
-    on_scale("V^5 pays fixed label normalization",[(1,64)],5*128)
-    on_scale("two restored harmonic sums with labels, all bases",[(2,128)],6*128)
-    on_scale("V pays 400(b+8)^2",[(2,400)],128)
-    on_scale("V pays 20 ln(2e8 Cx)",[(1,40)],128)
+    on_scale("V^8 pays Prop 14.3 restored low-modulus center",[(2,32)],8*128)
+    on_scale("V^6 pays Prop 13.1 two restored harmonic sums",[(2,128)],6*128)
 
 
 def group_five():
     on_scale("G <= X^(beta/10)",[(1,1)],128,BETA/10)
     on_scale("ell+ln(2Cx) <= .0004V",[(1,3)],128,Q(".0004"))
-    on_scale("ln(2K max(W0,V) D_J) <= .00009V",[(1,4)],128,Q(".00009"))
-    on_scale("ln(2Cx) <= .001V",[(1,2)],128,Q(".001"))
+    on_scale("ln(2 D_J) <= .00009V",[(1,2)],128,Q(".00009"))
     on_scale("integer prefix gap",[(1,2)],128,2-THETA)
     check(THETA+SIGMA==Q(".54051") and Q(".541")-(THETA+SIGMA)==Q(".00049"), "BHd relative to X")
     on_scale("dyadic X/2 in full modulus",[(0,Q(".541"))],128,Q(".00049"))
@@ -713,10 +652,20 @@ def group_seven():
     # 2c (V/2)^(5/2) >= V^2/12 for V>=2 and c>1/6.
     on_scale("Poisson tail, log(1728)<8",[(128,101),(0,8)],256,Q(1,12))
     check(LN2[0]/4>Q(1,6) and log_bounds(1728)[1]<8, "Poisson tail coefficient")
-    # Explicit fifth-order Abel bound: only four derivatives hit the Fourier transform.
-    deriv = 12*7**4*factorial(9)*6**10
-    moment = 2*5**4*factorial(4)**2*4**4*deriv
-    check(2**5*2**5*4**4*5**5*moment < 10**190, "head Abel mixed derivatives within 10^200")
+    # Explicit five-axis Abel bound matching Proposition 14.2 verbatim:
+    # c_psi = (log 2)/4 > 693/4000, pi < 315/100, and for 0 <= j <= 4:
+    # |xi^j \hat{\psi}^{(j)}(xi)| <= 2 * sum_{a=0}^j C(j,a) * (j!/a!) * (5/2)^a * ||\psi^{(a)}||_infty < 10^20.
+    c_lo, pi_hi = Q(693, 4000), Q(315, 100)
+    check(LN2[0] / 4 > c_lo and 4 * (4 * atan_bounds(5)[1] - atan_bounds(239)[0]) < pi_hi,
+          "c_psi lower bound and pi upper bound for five-axis Abel summation")
+    psi_d = [12 * (2 * pi_hi)**m * factorial(2 * m + 1) / c_lo**(2 * m + 2) for m in range(5)]
+    for j_ord in range(5):
+        hat_j = 2 * sum((Q(factorial(j_ord), factorial(a) * factorial(j_ord - a))
+                         * (factorial(j_ord) // factorial(a)) * Q(5, 2)**a * psi_d[a]
+                         for a in range(j_ord + 1)), Q())
+        check(hat_j < 10**20, f"Prop 14.2 Fourier moment order j={j_ord} below 10^20")
+    check(32 * 256 * 52 * 10**20 < 10**26 < 10**200,
+          "Prop 14.2 five-axis Abel mixed logarithmic derivative constant below 10^26 < 10^200")
     on_scale("log multiplier for the lifted divisor arguments", [(1,12),(0,25)],128,Q(".001"))
     on_scale("log coefficient of |c_root| Fmax*T/S", [(1,10),(0,25)],128,Q(".006"))
     on_scale("small Fourier phase uniformly below one",[(1,7),(0,22)],128)
@@ -756,12 +705,9 @@ def transfer_and_left():
             raise ValueError(operation)
         return int(operation == "exp2") + levels(argument)
     dimension = ("polynomial", ("exp2", "Lf"))
-    old = ("polynomial", dimension)
-    for _ in range(4):
-        old = ("exp2", old)
     cutoff = ("exp2", ("polynomial", dimension))
-    check(levels(("polynomial", old)) == 5 and levels(("polynomial", ("exp2", cutoff))) == 3,
-          "tower height from trial length, preserving fixed powers")
+    check(levels(("polynomial", ("exp2", cutoff))) == 3,
+          "triple-exponential tower height of M_eff from L_f")
     # Independent enumeration of the distance graph.
     masks = [sum(1 << j for j in range(26) if 7 <= abs(i - j) <= 19) for i in range(26)]
     @lru_cache(None)
@@ -809,8 +755,9 @@ def transfer_and_left():
             check(str(prev).startswith(milestones[idx]), f"hop {idx} milestone prefix")
     check(len(str(prev)) == 1026 and prev >= 2342799175 * 10**1016, "final 36-hop left frontier B_36 >= 2.342799175e1025")
     DETAILS.append(
-        "The deterministic 36-hop Pocklington prime-power chain extends continuously from the Lean prefix "
-        "through B_0 = 1.964550182...e1010 to the exact 1,026-digit endpoint B_36 = floor(2e * 116946569^127) >= 2.342799175e1025."
+        "The deterministic 36-hop Pocklington prime-power chain unconditionally excludes every integer in [M_0, B_36], "
+        "from M_0 = 3001 q_cert (~7.227e1009) through B_0 = 1.964550182...e1010 to the exact 1,026-digit endpoint "
+        "B_36 = floor(2e * 116946569^127) >= 2.342799175e1025."
     )
 
 
@@ -827,10 +774,23 @@ def manuscript():
     source_with_hash_breaks_removed = re.sub(r"\s*\\allowbreak\s*", "", src)
     for value in (str(LF), str(RG), "1271842471/16335000000000", "469687/3125000000000",
                   r"2^{2^{k^{11}+1}}", r"\frac{3400V^2(\log Z)^{7/2}}{\varphi(B)}",
-                  "10.5281/zenodo.24973324", "10.5281/zenodo.25003492", "116946569", "2.342799175",
-                  "10.5281/zenodo.25003825", "0009-0003-9969-0848",
+                  "10.5281/zenodo.24973324", "10.5281/zenodo.25078099", "67539960672179",
+                  "116946569", "2.342799175",
+                  "10.5281/zenodo.25078083", "0009-0003-9969-0848",
                   r"\author{Wankang Chen}", r"\email{aaa12345678abcw@qq.com}"):
         check(value in source_with_hash_breaks_removed, "manuscript value " + value)
+    # Verify all 37 Table 3 primes and 7-sig-fig B_j floors against exact floor(e*N_j).
+    e_num = e_den = 1
+    for j in range(1, 513):
+        e_num = j * e_num + 1
+        e_den *= j
+    e_lo = Q(e_num, e_den)
+    for idx, (q_hop, r_hop) in enumerate([(67539960672179, 73)] + [(q, 127) for q in CHAIN_Q]):
+        b_val = (e_lo * (2 * q_hop**r_hop)).__floor__()
+        b_str = str(b_val)
+        disp = f"{b_str[0]}.{b_str[1:7]}\\times10^{{{len(b_str) - 1}}}"
+        check(str(q_hop) in source_with_hash_breaks_removed, f"Table 3 prime Q_{idx}={q_hop}")
+        check(disp in compact_src, f"Table 3 endpoint B_{idx}={disp}")
     displayed_fragments = (
         r"=29169951,\quad k=26\cdot2^{L_f}",
         r"M_{\rm eff}=X_0^2=2^{2^{k^{11}+1}}",
@@ -906,8 +866,8 @@ def build():
         check(bool(match), "final TeX pass reports pages")
         data = pdf.read_bytes()
         check(data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF"), "PDF file signature and trailer")
-        check((scratch/pdf.name).read_bytes() == data, "audited and released PDF bytes agree")
-        DETAILS.append(f"{version} built the {match.group(1)}-page PDF. The final TeX log and both compiler transcripts contain zero errors, undefined references or duplicate destinations. The audited and release PDFs match byte for byte.")
+        check((scratch/pdf.name).read_bytes() == data, "reproducible Tectonic PDF bytes across passes")
+        DETAILS.append(f"{version} built the {match.group(1)}-page PDF. The final TeX log and compiler transcripts contain zero errors, undefined references or duplicate destinations. Two independent Tectonic passes produced identical PDF bytes.")
         DETAILS.append("PDF SHA-256 — "+hashlib.sha256(data).hexdigest())
         DETAILS.append(f"Compiler diagnostics: {len(error_lines)} errors and {len(warning_lines)} warnings.")
 
@@ -959,21 +919,13 @@ def build():
 def main():
     global GROUP
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check-upstream",action="store_true",
-                        help="check the upstream literature and historical source fingerprints")
-    parser.add_argument("--check-provenance",action="store_true",
-                        help="check recognized fingerprints for the asymptotic manuscript")
-    parser.add_argument("--source-root",type=Path,default=HERE.parent,
-                        help="root containing the upstream source packages")
-    parser.add_argument("--asymptotic-source",type=Path,
-                        help="check this asymptotic manuscript path and report its matched version")
+    parser.add_argument("--check-sources",action="store_true",
+                        help="check the three local external arXiv TeX source files")
+    parser.add_argument("--refs-dir",type=Path,default=HERE/"refs",
+                        help="directory containing local external arXiv TeX sources for --check-sources")
     parser.add_argument("--build",action="store_true",help="compile the PDF and check the final-pass log and driver diagnostics")
     parser.add_argument("-o","--output",type=Path,help="write the Markdown run summary")
-    parser.add_argument("--summary-only",action="store_true",
-                        help="write a concise R13-C fix summary instead of the grouped report")
     args = parser.parse_args()
-    if args.summary_only and (not args.output or not args.build):
-        parser.error("--summary-only requires --build and -o/--output")
     steps = [
         ("Trial function, CRT and exponent polytopes", trial_and_template),
         ("Presieve identities and quadratic conductors", local_data),
@@ -985,9 +937,8 @@ def main():
         ("5. Physical moduli and boxes",group_five), ("6. Finite centers and overlap",group_six),
         ("7. Signed row and Fourier costs",group_seven),
         ("Transfer and lower prime-power certificate",transfer_and_left), ("Manuscript consistency",manuscript)]
-    if args.check_upstream or args.check_provenance or args.asymptotic_source:
-        steps.insert(0, ("Upstream provenance", lambda: provenance(
-            args.source_root, args.check_upstream, args.asymptotic_source)))
+    if args.check_sources:
+        steps.insert(0, ("External literature sources", lambda: external_literature(args.refs_dir)))
     if args.build:
         steps.append(("Tectonic compilation",build))
     for GROUP, verify in steps:
@@ -996,55 +947,29 @@ def main():
     if args.output:
         path = args.output.resolve()
         if path.parent != HERE:
-            raise ValueError("The run summary must be in the companion directory.")
-        if args.check_upstream:
-            source_scope = "The optional full upstream fingerprint checks (nine entries) were run."
-        elif args.check_provenance or args.asymptotic_source:
-            source_scope = (
-                "The optional asymptotic-manuscript provenance check was run; "
-                "the other eight upstream literature and historical files were not read."
-            )
+            raise ValueError("The run summary must be in this package directory.")
+        if args.check_sources:
+            source_scope = "The optional external arXiv literature source checks (3 entries) were run."
         else:
-            source_scope = "No upstream files outside this directory were read."
+            source_scope = "No external files outside this directory were read."
         verification_scope = (
             "The verifier verifies the stated rational/integer inequalities, threshold comparisons, Pocklington primality certificate, and selected displayed constants in the TeX source, conditional on the analytic derivations in the text and the cited external theorems."
         )
-        if args.summary_only:
-            main_matches = [detail for detail in DETAILS if detail.startswith("Asymptotic manuscript fingerprint matched:")]
-            pdf_details = [detail for detail in DETAILS if detail.startswith("PyMuPDF:")]
-            compiler_details = [detail for detail in DETAILS if detail.startswith("Compiler diagnostics:")]
-            digest_details = [detail for detail in DETAILS if detail.startswith("PDF SHA-256")]
-            rows = [
-                "# R13-C fix summary", "",
-                f"**PASS.** {total} exact checks plus the requested build and PDF inspection.", "",
-                "All five Minor findings and all five Nit findings are closed in the TeX and verifier.",
-                "The independent default run uses only this directory. The optional upstream run checks the eight external and historical files and the recognized manuscript fingerprint set.",
-                source_scope,
-                *["- "+detail for detail in main_matches],
-                *["- "+detail for detail in compiler_details],
-                *["- "+detail for detail in pdf_details],
-                *["- "+detail for detail in digest_details],
-                "", verification_scope,
-                "", "The sufficient threshold remains $M_{\\mathrm{eff}}^{\\mathrm{new}}=2^{2^{k^{21}+1}}$, with $k=26\\cdot2^{806020817}$. The open interval above $\\lfloor eN\\rfloor$ remains open.", ""
-            ]
-        else:
-            rows = [f"| {name} | {count} |" for name,count in COUNTS.items()]
-            items = ["- "+detail for detail in DETAILS]
-            mode_parts = ["arithmetic", "local manuscript"]
-            if args.check_upstream:
-                mode_parts.append("full upstream provenance")
-            elif args.check_provenance or args.asymptotic_source:
-                mode_parts.append("asymptotic-manuscript provenance")
-            if args.build:
-                mode_parts.append("build")
-            mode = ", ".join(mode_parts[:-1]) + ", and " + mode_parts[-1] + " checks" if len(mode_parts) > 2 else " and ".join(mode_parts) + " checks"
-            rows = ["# Unified effective main paper (v2.0.0) verification", "", f"**PASS.** {total} exact checks. This run checked {mode}.",
-                    "", "| Check group | Passed |", "| --- | ---: |", *rows, "",
-                    "## Results", "", *items, "",
-                    "The sufficient upper threshold is $M_{\\mathrm{eff}}^{\\mathrm{v3}}=2^{2^{k^{11}+1}}$, with $k=26\\cdot2^{29169951}$. "
-                    "The interval of integer maxima between $B_{36}=\\lfloor 2e\\,116946569^{127}\\rfloor\\ge 2.342799175\\times10^{1025}$ and this threshold remains open.",
-                    "", verification_scope, source_scope,
-                    "Bordignon is the checked secondary source for McCurley. The Lean prefix is cited separately from the 36-hop Pocklington certificate chain rerun here.", ""]
+        rows = [f"| {name} | {count} |" for name,count in COUNTS.items()]
+        items = ["- "+detail for detail in DETAILS]
+        mode_parts = ["arithmetic", "local manuscript"]
+        if args.check_sources:
+            mode_parts.append("external literature")
+        if args.build:
+            mode_parts.append("build")
+        mode = ", ".join(mode_parts[:-1]) + ", and " + mode_parts[-1] + " checks" if len(mode_parts) > 2 else " and ".join(mode_parts) + " checks"
+        rows = ["# Effective Erdős Problem 287 main paper verification", "", f"**PASS.** {total} exact checks. This run checked {mode}.",
+                "", "| Check group | Passed |", "| --- | ---: |", *rows, "",
+                "## Results", "", *items, "",
+                "The sufficient upper threshold is $M_{\\mathrm{eff}}=2^{2^{k^{11}+1}}$, with $k=26\\cdot2^{29169951}$, and the 36-hop Pocklington chain excludes $[M_0,B_{36}]$ with $B_{36}=\\lfloor 2\\mathrm{e}\\,116946569^{127}\\rfloor\\ge 2.342799175\\times10^{1025}$. "
+                "Within this standalone verification, $[2,M_0)\\cup(B_{36},M_{\\mathrm{eff}})$ remains open.",
+                "", verification_scope, source_scope,
+                "Bordignon is the checked secondary source for McCurley. No external Lean prefix below M_0 is assumed or checked by this script.", ""]
         path.write_text("\n".join(rows),encoding="utf-8")
     print(f"PASS — {total} checks" + (f" — {args.output}" if args.output else ""))
 

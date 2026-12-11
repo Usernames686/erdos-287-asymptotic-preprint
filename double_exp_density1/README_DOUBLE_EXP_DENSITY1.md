@@ -1,70 +1,75 @@
-# Explicit Double-Exponential Density One for Erdős Problem 287
+# Explicit Double-Exponential Density One for Erdős Problem #287 (v1.2.0)
 
-This directory contains a standalone English amsart preprint and an exact
-reproduction package for the explicit double-exponential density theorem at classical level 1/2 (v1.1.0, 22 pages, polished journal-ready edition with two-column Appendix A and modular Lemma/Proposition/Proof structure).
+This directory contains a standalone English `amsart` preprint and an exact
+reproduction package for the explicit double-exponential density theorem at
+classical level 1/2 (v1.2.0, 29 pages, with Section 2 heuristic overview,
+modular Lemma/Proposition/Proof structure, Appendix A explicit constants &
+exponential-offset comparison, and two-column Appendix B listing all 218 exact
+rational polynomial coefficients).
 
 ## Mathematical scope
 
 The paper proves an explicit rate for logarithmic density one, upper natural
 density one, and double-exponential positive-density bounds for the set of
-maximum denominators excluded from Erdős Problem 287. Its proof has three
+maximum denominators excluded from Erdős Problem #287. Its proof has three
 finite and analytic components:
 
 1. A 63-dimensional degree-14 symmetric polynomial certificate with 218
-   nonzero rational coefficients.
+   nonzero rational coefficients (printed verbatim in Appendix B).
 2. A Siegel-free prime-distribution argument using the classical level 1/2,
    an explicit endpoint Bombieri–Vinogradov estimate, and finite Selberg
-   diagonalization.
+   diagonalization in the convolution algebra $\mathcal{A}_{2k}$.
 3. Geometric and equispaced quadratic-CRT templates, followed by transfer to
-   bad dyadic blocks and density estimates.
+   bad dyadic blocks, density estimates, and abstract natural-density barrier
+   models.
 
-The preprint cites W. Chen, *An asymptotic resolution of Erdős problem #287*,
-Zenodo preprint (2026), DOI
-[10.5281/zenodo.24973324](https://doi.org/10.5281/zenodo.24973324),
-Concept DOI [10.5281/zenodo.24973323](https://doi.org/10.5281/zenodo.24973323),
+The preprint cites the independent level-27/50 effective main paper: W. Chen,
+*An Effective Theorem for Erdős Problem 287: Triple-Exponential Upper Threshold
+and 36-Hop Pocklington Lower Frontier* (v2.2.0), Zenodo DOI
+[10.5281/zenodo.25078083](https://doi.org/10.5281/zenodo.25078083)
+(upgrading v1.0.0 DOI [10.5281/zenodo.24973324](https://doi.org/10.5281/zenodo.24973324);
+Concept DOI [10.5281/zenodo.24973323](https://doi.org/10.5281/zenodo.24973323)),
 and the [source repository](https://github.com/Usernames686/erdos-287-asymptotic-preprint).
 
 ## Reproduce
 
-The full default run uses Python 3.9 or later and its standard library. It
-recomputes the Gram integrals, all 218 coefficients, CRT bounds, rational
-error budgets, density constants, and the corresponding checks against the
-adjacent TeX file.
+The full default run uses Python 3.9 or later and its standard library (zero
+floating-point literals). It recomputes the 241×241 Gram integrals, all 218
+coefficients, CRT bounds, rational error budgets, density constants, and the
+corresponding checks against the adjacent TeX file:
 
-    python3 -B verify_double_exp_density1.py
+```sh
+python3 -B verify_double_exp_density1.py
+```
 
-To check the quoted local literature sources, compile the paper, inspect each
-PDF page and link with PyMuPDF, and write verification_report.md, run:
+To also compile the paper with Tectonic, inspect each PDF page and link with
+PyMuPDF, and write `verification_report.md`, run:
 
-    python3 -B verify_double_exp_density1.py --check-sources --build
+```sh
+python3 -B verify_double_exp_density1.py --build
+```
 
-The source check reads the local TeX files for arXiv:1309.2730,
-arXiv:2002.11068, and arXiv:1809.05226. The default run has no dependency on
-those files. The build uses ~/.local/bin/tectonic (or tectonic on PATH) by
-default. Set TECTONIC_BIN to select another executable. PyMuPDF is required
-for the requested page-boundary and link checks.
+Optional external arXiv TeX source checks (for arXiv:1309.2730, arXiv:2002.11068,
+and arXiv:1809.05226) can be enabled by passing `--check-sources --refs-dir PATH`.
+For a quick layout check that skips the full Gram elimination, run:
 
-For a quick layout iteration that skips the long exact Gram elimination, run:
-
-    python3 -B verify_double_exp_density1.py --check-tex-only
-
-This quick mode only checks displayed constants and the appendix row count.
-It is not the release verification run.
+```sh
+python3 -B verify_double_exp_density1.py --check-tex-only
+```
 
 ## Files
 
-- erdos287_double_exp_density1.tex is the complete English preprint,
-  including the exact coefficient table and bibliography.
-- erdos287_double_exp_density1.pdf is the Tectonic build.
-- verify_double_exp_density1.py contains the standalone integer and
-  fractions.Fraction verifier.
-- verification_report.md records the source, arithmetic, compiler, PDF,
-  geometry, link, and SHA-256 results from the release command.
+- `erdos287_double_exp_density1.tex`: complete English preprint, including the
+  exact 218-term coefficient table and bibliography.
+- `erdos287_double_exp_density1.pdf`: compiled 29-page Tectonic build (0 warnings / 0 errors).
+- `verify_double_exp_density1.py`: standalone integer and `fractions.Fraction` verifier.
+- `verification_report.md`: arithmetic, compiler, PDF geometry, link, and SHA-256 report.
 
 ## Verification scope
 
 The verifier checks exact finite arithmetic conditional on the analytic
 arguments in the preprint and the cited external theorems. It does not
-formalize the analytic proofs. McCurley's zero-free statement is cited
-through Bordignon's 2019 account. The argument uses no distribution exponent
-above 1/2, no Lichtman theorem, and no ineffective Siegel theorem.
+formalize the analytic proofs. McCurley's zero-free statement (constant
+$R_0 = 9.645908801$) is cited alongside Bordignon's 2019 account. The argument
+uses no distribution exponent above 1/2, no Lichtman theorem, and no
+ineffective Siegel theorem.

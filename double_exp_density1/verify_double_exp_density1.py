@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integer and rational certificates for the R14-A proof."""
+"""Exact integer and rational verifier for the double-exponential level-1/2 density paper."""
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
@@ -448,7 +448,8 @@ def input_constants():
                 (Q(1,3)+Q(3,2)/log2_l)**2 *
                 ((2+Q(89,100))/log2_l)**2 * Q(21,20))
     assert c0square < 50**2
-    assert 3*Q(96459,10000) < 100
+    assert 3*Q(9645908801,10**9) < 100
+    assert Q(9645908801,10**9) < Q(9646,1000)
     assert (24*50)**2*8 < 3400**2
     assert max(16,32,40)*50 < 3400 and 2**7 < 12**2
     assert 3400*12*2 < 10**6
@@ -613,7 +614,6 @@ def threshold_constants(k):
     assert (kbits,cbits,det_bits,t_bits,reduced_bits) == (
         97798585507623,1552358500121,417,794858416,411)
     assert c0 == 1995971710152462 and c0 < 10**16
-    assert 42460079474785382954242 > 20_000_000 * c0
     assert g == 9352984836830040
     assert c1 == 2946190223601462600 and c1prime == 5892380447202925201
     assert dyad == 5873674477529265121 and log_density == 5873674477529265123
@@ -695,8 +695,13 @@ def density_checks():
     assert Q(5,4)*(ehi+(2*ehi+1)/10**5)*ehi+(ehi+1)/10**5 < 169
 
 
-def verify_sources():
-    refs = ROOT.parent/"R12-全剩余路线总攻与有效化降塔"/"refs"
+def verify_sources(refs_dir=None):
+    refs = Path(refs_dir) if refs_dir is not None else ROOT / "refs"
+    if not refs.is_dir():
+        raise FileNotFoundError(
+            f"External arXiv reference directory not found: {refs} "
+            "(pass --refs-dir PATH to verify local arXiv TeX sources)."
+        )
     def active(name):
         source = (refs/name).read_text(encoding="utf-8")
         return " ".join(" ".join(line.split("%",1)[0] for line in source.splitlines()).split())
@@ -725,13 +730,15 @@ def render_coefficient_table(coefficients):
         rf"\CoeffRow{{{index}}}{{{slack}}}{{{m2}}}{{{m3}}}{{{m4}}}{{{value}}}"
         for index, slack, m2, m3, m4, value in coefficient_rows(coefficients)
     ]
+    # Even page breaks (48, 170) preserve two-column parity across pp. 27-29.
+    breaks = (48, 170)
     chunks = []
-    for start in range(0, len(rendered), 33):
-        if start:
-            chunks.append(
-                r"\newpage" + "\n" + r"\CoeffHeading"
-            )
-        chunks.extend(rendered[start:start + 33])
+    start = 0
+    for stop in (*breaks, len(rendered)):
+        if start and start < len(rendered):
+            chunks.append(r"\newpage" + "\n" + r"\CoeffHeading")
+        chunks.extend(rendered[start:stop])
+        start = stop
     return "\n".join(chunks)
 
 
@@ -749,8 +756,11 @@ def manuscript(constants, coefficients):
         "double-exponential scale": "2^{2^{C_0}}",
         "positive-density interval factor": "169Y",
         "natural-density barrier model": "t_j=2^{2^j}",
-        "DOI": "10.5281/zenodo.24973324",
-        "concept DOI": "10.5281/zenodo.24973323",
+        "paper DOI": "10.5281/zenodo.25078099",
+        "paper concept DOI": "10.5281/zenodo.25003490",
+        "companion v2.2.0 DOI": "10.5281/zenodo.25078083",
+        "companion v1.0.0 DOI": "10.5281/zenodo.24973324",
+        "companion concept DOI": "10.5281/zenodo.24973323",
         "source repository": "github.com/Usernames686/erdos-287-asymptotic-preprint",
     }
     for label, needle in required.items():
@@ -954,21 +964,26 @@ def write_report(path, constants, table_rows, source_checked, build_info):
     ]
     if build_info:
         lines.extend([
-            "| Tectonic compiler | " + build_info["compiler"],
-            "| PDF pages | " + str(build_info["pages"]),
+            "| Tectonic compiler | " + build_info["compiler"] + " |",
+            "| PDF pages | " + str(build_info["pages"]) + " |",
             "| Compiler warnings / errors | "
-            + str(build_info["warnings"]) + " / " + str(build_info["errors"]),
-            "| PDF text blocks checked | " + str(build_info["text_blocks"]),
-            "| Minimum text-to-page margin | " + build_info["minimum_margin"] + " pt",
+            + str(build_info["warnings"]) + " / " + str(build_info["errors"]) + " |",
+            "| PDF text blocks checked | " + str(build_info["text_blocks"]) + " |",
+            "| Minimum text-to-page margin | " + build_info["minimum_margin"] + " pt |",
             "| Internal / external PDF links | "
-            + str(build_info["internal_links"]) + " / " + str(build_info["external_links"]),
-            "| PDF SHA-256 | " + build_info["pdf_hash"],
+            + str(build_info["internal_links"]) + " / " + str(build_info["external_links"]) + " |",
+            "| PDF SHA-256 | " + build_info["pdf_hash"] + " |",
         ])
+    repro_cmd = (
+        "    python3 -B verify_double_exp_density1.py --check-sources --refs-dir PATH --build"
+        if source_checked
+        else "    python3 -B verify_double_exp_density1.py --build"
+    )
     lines.extend([
         "",
         "## Reproduction",
         "",
-        "    python3 -B verify_double_exp_density1.py --check-sources --build",
+        repro_cmd,
         "",
         "The default arithmetic run reads only this verifier and the adjacent TeX source. "
         "The optional source mode reads the three local arXiv TeX files. The build confines "
@@ -990,10 +1005,14 @@ def write_report(path, constants, table_rows, source_checked, build_info):
 def main():
     if not __debug__:
         raise SystemExit("Run without -O so every certificate is checked.")
-    parser = ArgumentParser(description="Exact integer and rational checks for the R14-A paper.")
+    parser = ArgumentParser(
+        description="Exact integer and rational checks for the double-exponential level-1/2 density paper."
+    )
     parser.add_argument("-o", "--output", type=Path, help="write a Markdown verification report here")
     parser.add_argument("--check-sources", action="store_true",
                         help="check the three local arXiv TeX source files")
+    parser.add_argument("--refs-dir", type=Path,
+                        help="directory containing local arXiv TeX sources for --check-sources")
     parser.add_argument("--build", action="store_true",
                         help="compile the paper with Tectonic and inspect its PDF")
     parser.add_argument("--check-tex-only", action="store_true",
@@ -1046,7 +1065,7 @@ def main():
     density_checks()
     matched_rows = manuscript(constants, coefficients)
     if args.check_sources:
-        verify_sources()
+        verify_sources(args.refs_dir)
     for key,value in constants.items():
         print(f"{key}={value}")
     print("PASS — exact integrals, CRT, sieve budgets, density constants, and TeX comparison")

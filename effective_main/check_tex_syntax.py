@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dependency-free static checks for the companion LaTeX preprint."""
+"""Dependency-free static checks for a LaTeX manuscript."""
 
 from pathlib import Path
 import re
@@ -111,11 +111,15 @@ def duplicates(items):
 
 
 def main():
+    if len(sys.argv) > 2:
+        print(f"Usage: {Path(sys.argv[0]).name} [TEX_FILE]", file=sys.stderr)
+        return 2
+    tex_path = Path(sys.argv[1]) if len(sys.argv) == 2 else TEX_PATH
     errors = []
     try:
-        raw = TEX_PATH.read_text(encoding="utf-8")
+        raw = tex_path.read_text(encoding="utf-8")
     except OSError as error:
-        print(f"ERROR: cannot read {TEX_PATH}: {error}", file=sys.stderr)
+        print(f"ERROR: cannot read {tex_path}: {error}", file=sys.stderr)
         return 1
 
     text = uncomment(raw)
