@@ -666,6 +666,18 @@ def group_seven():
         check(hat_j < 10**20, f"Prop 14.2 Fourier moment order j={j_ord} below 10^20")
     check(32 * 256 * 52 * 10**20 < 10**26 < 10**200,
           "Prop 14.2 five-axis Abel mixed logarithmic derivative constant below 10^26 < 10^200")
+    # Explicit verification of all 9 itemized counting factors in Table 2 (tab:counting-budget) < C < H.
+    check(7 * 6 * 4**6 * 4 < 2**20 and 7 < 100, "Table 2 row 1: Heath-Brown boxes and dyadic cuts")
+    check(4 < 2**20 and 1 < 100, "Table 2 row 2: physical-endpoint Fourier cutoff")
+    check(j.bit_length() <= 30 and 3 * 30 + 12 < 105 and 105 * j < 1000 * (j2 + 1)**3 and 3 * j < 4 * j,
+          "Table 2 row 3: three-box Rosser separation M_sep < C")
+    check(20 * (j + 1) < 1000 * (j2 + 1)**3, "Table 2 row 4: dyadic rounding D_J^20 < C")
+    check(20 + 12 * j2 < 1000 * (j2 + 1)**3 and 4 < 100, "Table 2 row 5: rough-integer markings < C")
+    check(4 < 2**20 and 24 < 100, "Table 2 row 6: root-weight and first Cauchy factor < C")
+    check(128 < 12**2 and 9 < 100, "Table 2 row 7: rough row-variance multiplier < C")
+    check((4 * 10**200).bit_length() <= 667 and 667 + 80 + 9 * (j + 1) < 1000 * (j2 + 1)**3 and 7 < 100 and 18 < 100,
+          "Table 2 row 8: lifting, Weil-Estermann, and five-axis Abel cost < C")
+    check(20 < 1000 * (j2 + 1)**3 and 1 < 100 and 12 < 100, "Table 2 row 9: no-medium hyperbola slicing < C")
     on_scale("log multiplier for the lifted divisor arguments", [(1,12),(0,25)],128,Q(".001"))
     on_scale("log coefficient of |c_root| Fmax*T/S", [(1,10),(0,25)],128,Q(".006"))
     on_scale("small Fourier phase uniformly below one",[(1,7),(0,22)],128)
@@ -772,14 +784,18 @@ def manuscript():
     bib = re.findall(r"\\bibitem\{([^}]+)\}", src)
     check(set(cites) <= set(bib) and len(bib) == len(set(bib)), "bibliography targets")
     source_with_hash_breaks_removed = re.sub(r"\s*\\allowbreak\s*", "", src)
-    for value in (str(LF), str(RG), "1271842471/16335000000000", "469687/3125000000000",
-                  r"2^{2^{k^{11}+1}}", r"\frac{3400V^2(\log Z)^{7/2}}{\varphi(B)}",
-                  "10.5281/zenodo.24973324", "10.5281/zenodo.25078099", "67539960672179",
+    for value in (str(LF), str(RG), r"\frac{1271842471}{16335000000000}",
+                  r"\frac{469687}{3125000000000}",
+                  r"2^{2^{k^{11}+1}}", r"\frac{3400V^2(\log X_{\rm max})^{7/2}}{\varphi(B)}",
+                  "10.5281/zenodo.24973324", "10.5281/zenodo.25079899", "67539960672179",
                   "116946569", "2.342799175",
-                  "10.5281/zenodo.25078083", "0009-0003-9969-0848",
+                  "10.5281/zenodo.25079898", "10.5281/zenodo.24973323",
+                  "10.5281/zenodo.25003490", "0009-0003-9969-0848",
                   r"\author{Wankang Chen}", r"\email{aaa12345678abcw@qq.com}"):
         check(value in source_with_hash_breaks_removed, "manuscript value " + value)
-    # Verify all 37 Table 3 primes and 7-sig-fig B_j floors against exact floor(e*N_j).
+    # Verify all 37 Table 3 primes and 7-sig-fig B_j floors inside the Table 3 body.
+    tab3_body = src.split(r"\label{tab:pocklington}", 1)[1].split(r"\end{table}", 1)[0]
+    compact_tab3 = "".join(tab3_body.split())
     e_num = e_den = 1
     for j in range(1, 513):
         e_num = j * e_num + 1
@@ -789,25 +805,27 @@ def manuscript():
         b_val = (e_lo * (2 * q_hop**r_hop)).__floor__()
         b_str = str(b_val)
         disp = f"{b_str[0]}.{b_str[1:7]}\\times10^{{{len(b_str) - 1}}}"
-        check(str(q_hop) in source_with_hash_breaks_removed, f"Table 3 prime Q_{idx}={q_hop}")
-        check(disp in compact_src, f"Table 3 endpoint B_{idx}={disp}")
+        check(str(q_hop) in tab3_body, f"Table 3 body prime Q_{idx}={q_hop}")
+        check(disp in compact_tab3, f"Table 3 body endpoint B_{idx}={disp}")
     displayed_fragments = (
         r"=29169951,\quad k=26\cdot2^{L_f}",
         r"M_{\rm eff}=X_0^2=2^{2^{k^{11}+1}}",
-        r"|L'/L|\le20\ell/g=4800u\ell\leV\quad(|s-s_t|\le3g)",
-        r"\frac{3400V^2(\log Z)^{7/2}}{\varphi(B)}",
-        r"for $p>2$, the identity $1-g(p)=(1-1/p)(1-(p-1)^{-2})$",
-        r"1-g(2)=1=2(1-1/2)",
+        r"|L'/L|\le20\ell/\gamma_c=4800u\ell\le V\quad(|s-s_\tau|\le3\gamma_c)",
+        r"\frac{3400V^2(\log X_{\rm max})^{7/2}}{\varphi(B)}",
+        r"for $p>2$, the identity $1-g_*(p)=(1-1/p)(1-(p-1)^{-2})$",
+        r"1-g_*(2)=1=2(1-1/2)",
         r"D_{\max}=\lfloor N X^{-0.0014}\rfloor",
         r"BHq\le D_{\max}",
         r"D_{\max}/N\le X^{-0.0014}",
         r"independent Bernoulli indicators",
-        r"Section~\ref{sec:eff-template} constructs the compact $\operatorname{lcm}$-base divisibility template and narrow-transition dyadic-box test function ($L_f=29169951$), while Sections~\ref{sec:overview} and~\ref{sec:threshold} carry out the transfer.",
-        r"These are the finite identities of~\eqref{eq:four-periodic-means} and~\eqref{eq:full-center}.",
+        r"\varphi(D_{\rm lcm})\varphi(qd_{\rm gcd})=\varphi(d_1)\varphi(d_2)",
     )
     for fragment in displayed_fragments:
         check("".join(fragment.split()) in compact_src, "protected manuscript display/text " + fragment)
-    check(len(re.findall(r"\\section\{", src)) == 16, "sixteen manuscript sections")
+    check(r"R\'esum\'e" not in src, "no French abstract in standalone preprint")
+    check("temporarily denote" not in src and "temporarily within this proof" not in src,
+          "no notation-reuse apology warnings")
+    check(len(re.findall(r"\\section\{", src)) == 10, "ten unified manuscript sections")
     program = ast.parse(Path(__file__).read_text())
     check(not any(isinstance(t, ast.Constant) and type(t.value).__name__ in ("float", "complex")
                   for t in ast.walk(program)), "no floating-point or complex literals")

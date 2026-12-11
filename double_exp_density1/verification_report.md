@@ -13,12 +13,12 @@ PASS. The complete integer/rational verifier and requested optional checks passe
 | TeX theorem and metadata consistency | PASS |
 | Optional arXiv source checks | not requested |
 | Tectonic compiler | Tectonic 0.17.0 |
-| PDF pages | 29 |
+| PDF pages | 33 |
 | Compiler warnings / errors | 0 / 0 |
-| PDF text blocks checked | 638 |
+| PDF text blocks checked | 746 |
 | Minimum text-to-page margin | 318021/4096 pt |
-| Internal / external PDF links | 216 / 17 |
-| PDF SHA-256 | 016c31723aa74ade0a6c3324e1cd15d1535a7911b6c826832185bc0f2a70208d |
+| Internal / external PDF links | 225 / 19 |
+| PDF SHA-256 | f4429262404259fa770f375fc15e919d5a429fa2af5dc7921ef2be555bbc750f |
 
 ## Reproduction
 
@@ -36,7 +36,7 @@ The verifier checks finite integer and rational consequences conditional on the 
 | B_pow | 40917667398878277 |
 | D_all | 459206226916542 |
 | D_geo | 233824620920751 |
-| B | 90997293124836 |
+| B_crt | 90997293124836 |
 | K_0 | 97798585507623 |
 | C_0 | 1995971710152462 |
 | G | 9352984836830040 |

@@ -1,6 +1,6 @@
 # Effective Erdős Problem 287 main paper verification
 
-**PASS.** 2610 exact checks. This run checked arithmetic, local manuscript, and build checks.
+**PASS.** 2188 exact checks. This run checked arithmetic, local manuscript, and build checks.
 
 | Check group | Passed |
 | --- | ---: |
@@ -15,10 +15,10 @@
 | 4. Weighted endpoints | 5 |
 | 5. Physical moduli and boxes | 12 |
 | 6. Finite centers and overlap | 5 |
-| 7. Signed row and Fourier costs | 31 |
+| 7. Signed row and Fourier costs | 40 |
 | Transfer and lower prime-power certificate | 132 |
-| Manuscript consistency | 105 |
-| Tectonic compilation | 1903 |
+| Manuscript consistency | 108 |
+| Tectonic compilation | 1469 |
 
 ## Results
 
@@ -30,10 +30,10 @@
 - AH c_AH lies in (48.8321453354, 48.8321453355). BK Table 15 prints 0.024856. The McCurley quotation gives 9.6459.
 - Occupancy gap at t_g=121 is 1271842471/16335000000000. Both finite Rosser tolerances fit below 5003/1350.
 - The deterministic 36-hop Pocklington prime-power chain unconditionally excludes every integer in [M_0, B_36], from M_0 = 3001 q_cert (~7.227e1009) through B_0 = 1.964550182...e1010 to the exact 1,026-digit endpoint B_36 = floor(2e * 116946569^127) >= 2.342799175e1025.
-- Tectonic 0.17.0 built the 64-page PDF. The final TeX log and compiler transcripts contain zero errors, undefined references or duplicate destinations. Two independent Tectonic passes produced identical PDF bytes.
-- PDF SHA-256 — a0a10fb1a361927cfb5608322aa724b3f4e65b069a0bf58fecc3afa862612a04
+- Tectonic 0.17.0 built the 48-page PDF. The final TeX log and compiler transcripts contain zero errors, undefined references or duplicate destinations. Two independent Tectonic passes produced identical PDF bytes.
+- PDF SHA-256 — 88ac17a88e19538e16d626b7d290ba4bf3ac5f1b6274a887be3fd63e7b5986f8
 - Compiler diagnostics: 0 errors and 0 warnings.
-- PyMuPDF: 64 pages at 612 × 792 pt; minimum text-to-page-edge clearance 318021/4096 pt; 477 internal and 25 external links; unrepaired PDF.
+- PyMuPDF: 48 pages at 612 × 792 pt; minimum text-to-page-edge clearance 318021/4096 pt; 366 internal and 23 external links; unrepaired PDF.
 
 The sufficient upper threshold is $M_{\mathrm{eff}}=2^{2^{k^{11}+1}}$, with $k=26\cdot2^{29169951}$, and the 36-hop Pocklington chain excludes $[M_0,B_{36}]$ with $B_{36}=\lfloor 2\mathrm{e}\,116946569^{127}\rfloor\ge 2.342799175\times10^{1025}$. Within this standalone verification, $[2,M_0)\cup(B_{36},M_{\mathrm{eff}})$ remains open.
 

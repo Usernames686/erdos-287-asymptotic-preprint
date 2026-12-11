@@ -632,7 +632,7 @@ def threshold_constants(k):
     assert c1prime > 2*c1
     return {
         "D_pow": simple, "B_pow": simple_intercept, "D_all": arbitrary,
-        "D_geo": geo, "B": intercept, "K_0": kbits, "C_0": c0,
+        "D_geo": geo, "B_crt": intercept, "K_0": kbits, "C_0": c0,
         "G": g, "C_1": c1, "C_1'": c1prime, "C_dyad": dyad, "C_log": log_density,
     }
 
@@ -730,8 +730,8 @@ def render_coefficient_table(coefficients):
         rf"\CoeffRow{{{index}}}{{{slack}}}{{{m2}}}{{{m3}}}{{{m4}}}{{{value}}}"
         for index, slack, m2, m3, m4, value in coefficient_rows(coefficients)
     ]
-    # Even page breaks (48, 170) preserve two-column parity across pp. 27-29.
-    breaks = (48, 170)
+    # Even page breaks (24, 136) preserve two-column parity across pp. 30-32.
+    breaks = (24, 136)
     chunks = []
     start = 0
     for stop in (*breaks, len(rendered)):
@@ -756,9 +756,9 @@ def manuscript(constants, coefficients):
         "double-exponential scale": "2^{2^{C_0}}",
         "positive-density interval factor": "169Y",
         "natural-density barrier model": "t_j=2^{2^j}",
-        "paper DOI": "10.5281/zenodo.25078099",
+        "paper DOI": "10.5281/zenodo.25079899",
         "paper concept DOI": "10.5281/zenodo.25003490",
-        "companion v2.2.0 DOI": "10.5281/zenodo.25078083",
+        "companion v2.3.0 DOI": "10.5281/zenodo.25079898",
         "companion v1.0.0 DOI": "10.5281/zenodo.24973324",
         "companion concept DOI": "10.5281/zenodo.24973323",
         "source repository": "github.com/Usernames686/erdos-287-asymptotic-preprint",

@@ -45,24 +45,24 @@ def graph_independence_number():
 
 def check_geometry_and_moments():
     independent_count, maximum_count = graph_independence_number()
-    trial_mean, epsilon, upper_c = 2000, F(1, 100000), F(371, 100)
-    delta = F(1, 10000)
+    trial_mean, epsilon, pair_c = 121, F(1, 100000), F(5003, 1350)
+    delta = F(1249, 5000000)
+    c_box = F(5000, 2401)
     total_mean = GROUPS * trial_mean
-    boxes = 64 * total_mean / delta
-    loss = 1 / (8 * GROUPS * boxes**2)
-    assert boxes == 33_280_000_000 and loss < F(1, 10**6)
-    assert 16 * total_mean / boxes == delta / 4
-    assert F(128) * total_mean**2 / (GROUPS * boxes**4) == delta**2 / (32 * GROUPS * boxes**2)
-    assert 16 * total_mean / (GROUPS * boxes**2) == delta / (4 * GROUPS * boxes)
-    pair_c = 2 * (1 + F(6, 10000)) / THETA
-    assert pair_c == F(5003, 1350)
-    assert pair_c / (1 - loss) < upper_c < F(GROUPS, G)
+    boxes = 29_169_951
+    loss = F(1, 2_000_000)
+    assert total_mean == 3146
+    assert F(1001, 1000) * c_box * total_mean / boxes <= F(9, 10) * delta
+    assert c_box * total_mean / (13 * boxes**2) <= delta / 20
+    assert (c_box**2 * total_mean**2 / (13 * boxes**4)) / (delta / 20)**2 < loss
+    assert pair_c == 2 * (1 + F(6, 10000)) / THETA
+    assert pair_c < F(371, 100) < F(GROUPS, G)
     assert 1 - loss > 1 - epsilon
     cauchy_gap = GROUPS * (1 - epsilon)**2 - G * (
-        upper_c + epsilon + (1 - epsilon) / trial_mean
+        pair_c + epsilon + (1 - epsilon) / trial_mean
     )
-    assert cauchy_gap == F(32387547, 1250000000) > 0
-    assert 2 * delta + 4 * delta**2 + 10000 * BETA == F("0.00021004") < SIGMA
+    assert cauchy_gap == F(1271842471, 16335000000000) > 0
+    assert 2 * delta + 4 * delta**2 + 10000 * BETA + BETA / 10 == SIGMA - F(469687, 3125000000000) < SIGMA
     assert 0 < BETA < THETA / 2 and THETA // BETA == 540_000_000
     lower = C_GRID - KAPPA * (L_GRID + XI)
     upper = G - XI - (1 + ETA) * C_GRID

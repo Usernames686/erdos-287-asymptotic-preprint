@@ -60,11 +60,11 @@
 \author{Wankang Chen}
 \address{Sias University, Xinzheng, Henan 451150, China}
 \email{aaa12345678abcw@qq.com}
-\thanks{ORCID: \href{https://orcid.org/0009-0003-9969-0848}{0009-0003-9969-0848}.}
+\thanks{Sias University, China. Email: \href{mailto:aaa12345678abcw@qq.com}{\texttt{aaa12345678abcw@qq.com}}. ORCID: \href{https://orcid.org/0009-0003-9969-0848}{0009-0003-9969-0848}.}
 \subjclass[2020]{Primary 11D68; Secondary 11N36, 11N13, 11A41}
 \keywords{Egyptian fractions, Erd\H{o}s problem 287, consecutive integer gaps,
 Maynard--Tao sieve, explicit Bombieri--Vinogradov theorem, logarithmic density}
-\date{December 2026}
+\date{December 2026 (Version~1.3)}
 
 \begin{document}
 \begin{abstract}
@@ -79,12 +79,16 @@ Bombieri--Vinogradov level $1/2$, and two deterministic quadratic Chinese
 Remainder Theorem divisibility templates. We obtain an explicit $O(S/\lg S)$
 bound on bad dyadic blocks, an explicit rate for logarithmic density one,
 upper natural density one beyond $2^{2^{5.893\times10^{18}}}$, and positive
-natural density exceeding $1/99$ (together with positive lower logarithmic
-density) beyond $2^{2^{1.996\times10^{15}}}$. No distribution exponent above
-$1/2$, no ineffective Siegel bound, and no hypothesis on exceptional zeros is
-invoked. All finite arithmetic assertions, including the $218$ rational
-coefficients of the polynomial certificate, are verified in exact integer and
-rational arithmetic by an accompanying standalone script.
+lower natural density exceeding $1/99$ (together with positive lower
+logarithmic density) beyond $2^{2^{1.996\times10^{15}}}$. These results do not
+establish lower natural density one (indeed, we construct abstract barrier
+models showing that our bad-block and multiplicative-interval bounds alone
+cannot force lower natural density one), nor do they exclude all sufficiently
+large integers~$M$. No distribution exponent above $1/2$, no ineffective Siegel
+bound, and no hypothesis on exceptional zeros is invoked. All finite arithmetic
+assertions, including the $218$ rational coefficients of the polynomial
+certificate, are verified in exact integer and rational arithmetic by an
+accompanying standalone script.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -212,17 +216,20 @@ is strictly less than $4/5$ (and even less than $1/2$ under \eqref{eq:window-bad
 alone).
 \end{remark}
 
-\subsection*{Comparison with full-tail approaches}
-In a companion paper~\cite{ChenAsymptotic}, we study full-tail exclusion
-($M\ge M_{\rm eff}$ for all sufficiently large~$M$) by combining a $26$-class
-distance-graph reduction with a level-$27/50$ two-stage Rosser sieve. The
-present article is self-contained and logically independent
-of~\cite{ChenAsymptotic}. Trading full-tail exclusion for density-one and
-positive-density conclusions keeps the prime-distribution input strictly at the
-classical Bombieri--Vinogradov level~$1/2$, replaces the infinite-dimensional
-sieve with a single explicit $63$-dimensional polynomial, and lowers the
-threshold by an entire exponential tower, from triple exponential to double
-exponential. Table~\ref{tab:comparison} summarizes the main differences.
+\subsection*{Relation to the companion full-tail paper and reading order}
+Together with the companion paper~\cite{ChenAsymptotic}, these two articles
+form a two-part study of Erd\H{o}s Problem~\#287. Readers approaching this work
+for the first time are encouraged to start with the present article: it is
+completely self-contained, stays strictly at the classical
+Bombieri--Vinogradov level~$1/2$, replaces the infinite-dimensional sieve with
+a single explicit $63$-dimensional polynomial, and lowers the threshold by an
+entire exponential tower, from triple exponential to double exponential. The
+companion paper~\cite{ChenAsymptotic} then develops the substantially heavier
+$26$-class distance-graph reduction, level-$27/50$ dispersion and two-stage
+Rosser sieve, and $36$-hop Pocklington prime chain required to establish
+full-tail exclusion ($M\ge M_{\rm eff}$) alongside an explicit lower exclusion
+frontier exceeding $2.34\times10^{1025}$. Table~\ref{tab:comparison} summarizes the main
+differences.
 
 \begin{table}[ht]
 \centering
@@ -251,6 +258,19 @@ Siegel zeros
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection*{Use of AI-assisted tools and verification}
+Large language model reasoning and coding assistants were used during the
+preparation of this manuscript to assist with algebraic bookkeeping, exposition
+and readability restructuring, internal consistency checks, and authoring the
+accompanying exact-arithmetic verification scripts. Every finite arithmetic
+assertion, explicit numerical inequality, and tabulated certificate in the
+manuscript is independently verified in exact integer and rational arithmetic
+(with no floating-point operations) by the accompanying standalone Python~3
+scripts, conditional on the analytic arguments proved in the text and the cited
+external theorems; the scripts do not claim to machine-formalize the analytic
+proofs. The author reviewed all mathematical arguments, computations, and
+references and assumes full responsibility for the entire manuscript.
 
 \section{Overview of the proof and guiding heuristics}
 \label{sec:overview}
@@ -327,12 +347,12 @@ $X\approx\frac78(T/K)2^S$ places $b$ near $\frac78 2^S/(q_j-q_i)$.
 Two choices of targets $q_i$ yield our two main theorems. For
 Theorem~\ref{thm:log-density}, suppose a window $[S-H,S]$ contains $5k$ bad
 dyadic exponents. Pigeonholing modulo~$5$ selects $k$ bad exponents
-$h_1<\cdots<h_k$ spaced by at least~$5$. Setting $q_j=2^{S-h_{k-j}}$ makes
+$t_1<\cdots<t_k$ spaced by at least~$5$. Setting $q_j=2^{S-t_{k-j}}$ makes
 $q_i\le q_j/32$ for every $i<j$, so $q_j-q_i\in[\frac{31}{32}q_j,q_j)$ depends
 essentially only on the larger index~$j$. Whichever pair $(i,j)$ the sieve
-produces, $b$ falls just below $2^{h_{k-j}}$, so the excluded interval
+produces, $b$ falls just below $2^{t_{k-j}}$, so the excluded interval
 $[b+1,\lceil\e(b+1)\rceil]$ covers the entire dyadic block
-$[2^{h_{k-j}},2^{h_{k-j}+1})$, contradicting $h_{k-j}\in\Bcal$.
+$[2^{t_{k-j}},2^{t_{k-j}+1})$, contradicting $t_{k-j}\in\Bcal$.
 
 For Theorem~\ref{thm:positive-density}, we instead take the fixed equispaced
 targets $q_i=i$ ($0\le i<k$). Then $1\le q_j-q_i\le k-1$ for every pair
@@ -340,14 +360,14 @@ $(i,j)$, and choosing $X\approx(k-1)TY/K$ guarantees that $b$ falls inside
 $(Y,(k-1)(1+o(1))Y)$, yielding an excluded interval of length exceeding
 $(\e-1)b$ inside $[Y,169Y)$.
 
-Constructing integers $c_i=G_\Delta+t+Tq_i+b_i$ satisfying
+Constructing integers $c_i=\Gamma_\Delta+t+Tq_i+b_i$ satisfying
 \eqref{eq:overview-div} with small bit-length $\lg K$ is carried out in
 Section~\ref{sec:crt}. The congruence system
 $t\equiv-(Tq_i+b_i)\pmod{\Delta_{ij}}$ is solvable provided no large prime
-divides two distinct edge differences $\Delta_h,\Delta_g$. Choosing offsets
-$b_i$ via a cubic perturbation ensures that all $\binom{k}{2}$ secant slopes
-$(b_j-b_i)/(q_j-q_i)$ are distinct, so every $2\times2$ edge determinant is
-nonzero. A first Chinese Remainder Theorem step chooses $T$ to avoid every
+divides two distinct edge differences $\Delta_{ij},\Delta_{i'j'}$. Choosing
+offsets $b_i$ via a cubic perturbation ensures that all $\binom{k}{2}$ secant
+slopes $(b_j-b_i)/(q_j-q_i)$ are distinct, so every $2\times2$ edge determinant
+is nonzero. A first Chinese Remainder Theorem step chooses $T$ to avoid every
 large prime divisor of these determinants, while $p$-adic congruence conditions
 on $b_i$ ensure that $t=0$ satisfies all small primes automatically.
 
@@ -392,7 +412,7 @@ The sieve window hypothesis \eqref{eq:window-hyp} requires the template modulus
 $K$ to be small compared to $V=\log X$, roughly $\lg K<\frac{1}{20}\lg V$, or
 equivalently $X\approx 2^{2^S}$ with $\lg S\gtrsim 20\lg K$. For the geometric
 template on a window of width $H$, Proposition~\ref{prop:compressed-crt} gives
-$\lg K<D_{\rm geo}H+B$. Balancing $20D_{\rm geo}H\le\frac12\lg S$ leads to
+$\lg K<D_{\rm geo}H+B_{\rm crt}$. Balancing $20D_{\rm geo}H\le\frac12\lg S$ leads to
 \[
  H(S)=\left\lfloor\frac{\lg S}{40D_{\rm geo}}\right\rfloor,
  \qquad
@@ -460,10 +480,10 @@ a finite list $\mathcal L$ of positive integers, define $U(n,\varnothing)=1$ and
 $U(0,\mathcal L)=0$ for nonempty $\mathcal L$; if $u$ is the first entry of
 $\mathcal L$ and $\mathcal R$ is the remaining labelled list, set
 \begin{equation}\label{eq:U-recurrence}
- U(n,\mathcal L)=n\sum_{D\subseteq\mathcal R}
- \Bigl(u+\sum_{d\in D}d\Bigr)!\,U(n-1,\mathcal R\setminus D),
+ U(n,\mathcal L)=n\sum_{\mathcal T\subseteq\mathcal R}
+ \Bigl(u+\sum_{d\in\mathcal T}d\Bigr)!\,U(n-1,\mathcal R\setminus\mathcal T),
 \end{equation}
-where subsets $D$ are summed with their labels.
+where subsets $\mathcal T$ are summed with their labels.
 
 \begin{lemma}[Exact simplex and marginal integrals]\label{lem:simplex-integrals}
 For every $n\ge1$, integer $a\ge0$, and finite list $\mathcal L$ of positive
@@ -485,9 +505,9 @@ basis is an exact rational number computable purely in integer arithmetic.
 
 \begin{proof}
 Expanding each power sum $P_d=\sum_{j=1}^n t_j^d$ into monomials and grouping
-by the subset $D\subseteq\mathcal R$ of power-sum factors assigned to the same
-coordinate as the first factor~$u$ decomposes the integral over $\Delta_n$ by
-the multivariate Beta identity
+by the subset $\mathcal T\subseteq\mathcal R$ of power-sum factors assigned to
+the same coordinate as the first factor~$u$ decomposes the integral over
+$\Delta_n$ by the multivariate Beta identity
 \[
  \int_{\Delta_n}s^a\prod_{j=1}^n t_j^{e_j}\,d\mathbf t
  =\frac{a!\prod_{j=1}^n e_j!}{(n+a+\sum_{j=1}^n e_j)!}.
@@ -502,11 +522,11 @@ cross-checked against \eqref{eq:U-recurrence}).
 For the marginal integral appearing in $J(F)$, set $v=1-\sum_{j\ne i}t_j$.
 Splitting each power sum as $P_d=t_i^d+\sum_{j\ne i}t_j^d$ and integrating
 $t_i$ over $[0,v]$ via the one-dimensional Beta integral assigns a subset
-$D\subseteq\mathcal L$ to $t_i$ and yields
+$\mathcal T\subseteq\mathcal L$ to $t_i$ and yields
 \[
- \frac{a!\,(\sum_{d\in D}d)!}{(a+\sum_{d\in D}d+1)!}\,
- v^{a+\sum_{d\in D}d+1}
- \prod_{d\in\mathcal L\setminus D}\left(\sum_{j\ne i}t_j^d\right).
+ \frac{a!\,(\sum_{d\in\mathcal T}d)!}{(a+\sum_{d\in\mathcal T}d+1)!}\,
+ v^{a+\sum_{d\in\mathcal T}d+1}
+ \prod_{d\in\mathcal L\setminus\mathcal T}\left(\sum_{j\ne i}t_j^d\right).
 \]
 Multiplying two such marginal expansions and applying
 \eqref{eq:simplex-integral} on $\Delta_{n-1}$ computes every entry $J_{uv}$
@@ -515,9 +535,9 @@ exactly.
 
 \subsection{Explicit polynomial certificate}
 Rather than approximating the top eigenvector of $I^{-1}J$ in floating point,
-we test positivity of the rational quadratic form $Q=(201/50)I-63J$ directly by
-fraction-free Schur elimination: the first negative pivot yields an exact
-rational witness vector with $Q<0$, i.e., $M(F)>201/50$.
+we test positivity of the rational quadratic form $\mathcal Q_F=(201/50)I-63J$
+directly by fraction-free Schur elimination: the first negative pivot yields an
+exact rational witness vector with $\mathcal Q_F<0$, i.e., $M(F)>201/50$.
 
 \begin{proposition}[Explicit $63$-dimensional polynomial certificate]\label{prop:poly-cert}
 For $n=63$, let $h_i$ ($1\le i\le218$) be the exact integers listed in
@@ -547,11 +567,11 @@ as well as the uniform pointwise and gradient bounds
 \end{proposition}
 
 \begin{proof}
-Consider the symmetric rational matrix $Q=(201/50)I-63J$ on the ordered
+Consider the symmetric rational matrix $\mathcal Q_F=(201/50)I-63J$ on the ordered
 $241$-element basis. Exact fraction-free Schur elimination produces $217$
 strictly positive pivots followed by a negative $218$th pivot. Setting
 $x_{218}=1$ and $x_j=0$ for $j>218$, and back-solving through the elimination
-multipliers, produces an exact rational vector $x$ with $x^{\top}Qx<0$ by
+multipliers, produces an exact rational vector $x$ with $x^{\top}\mathcal Q_Fx<0$ by
 completing the square. Rescaling coordinates by $s_i^{-1}$, normalizing by the
 largest coordinate, and rounding to precision $10^{20}$ yields the $218$
 nonzero integers $h_i$ of Appendix~\ref{app:coefficients}. Evaluating the exact
@@ -598,8 +618,8 @@ explicit Bombieri--Vinogradov large-sieve bound: for all $x\ge4$ and $Q>0$,
 \end{multline}
 where
 \begin{align*}
- A_0&=\frac{\log\lcm(1,\ldots,113)}{113}<\frac{21}{20},\\
- c_{\rm AH}&=\frac{2^{13/2}A_0^{1/2}}{9\pi\log2}
+ \alpha_{\rm AH}&=\frac{\log\lcm(1,\ldots,113)}{113}<\frac{21}{20},\\
+ c_{\rm AH}&=\frac{2^{13/2}\alpha_{\rm AH}^{1/2}}{9\pi\log2}
  \left(\frac13+\frac3{2\log2}\right)
  \frac{2+\log(\log2/\log(4/3))}{\log2}<50,
 \end{align*}
@@ -642,26 +662,51 @@ strictly positive contribution of perfect squares to the Dirichlet convolution
 $a_m=(1*\chi)(m)$. Checking prime powers shows that $a_m\ge0$ for all $m\ge1$
 and $a_{u^2}\ge1$ for all $u\ge1$. Set $x=(2^{16}f)^4$. By Mellin inversion
 with the fourth-order smoothing kernel
-$K_4(s)=4!/[s(s+1)(s+2)(s+3)(s+4)]$,
+$\mathcal K_4(s)=4!/[s(s+1)(s+2)(s+3)(s+4)]$,
 \[
  \sum_{m\le x}a_m\Bigl(1-\frac mx\Bigr)^4
  =\frac1{2\pi i}\int_{2-i\infty}^{2+i\infty}
- \zeta(s)L(s,\chi)\,x^s K_4(s)\,ds.
+ \zeta(s)L(s,\chi)\,x^s \mathcal K_4(s)\,ds.
 \]
 Shift the contour to $\Re s=1/4$, crossing only the simple pole at $s=1$ of
-residue $xL(1,\chi)/5$. On $\Re s=1/4$, partial summation of the bounded
-character sums $|\sum_{m\le u}\chi(m)|\le f$ gives $|L(s,\chi)|\le4f|s|$,
-while the Euler--Maclaurin formula
+residue $xL(1,\chi)/5$. For $\Re s=\sigma\in[1/4,2]$, partial summation of the
+character sums $S(u)=\sum_{m\le u}\chi(m)$ (which satisfy $|S(u)|\le f$ since
+$\chi$ is nonprincipal modulo~$f$) gives
+\[
+ |L(s,\chi)|
+ =\left|s\int_1^\infty S(u)\,u^{-s-1}\,du\right|
+ \le f|s|\int_1^\infty u^{-\sigma-1}\,du
+ =\frac{f|s|}{\sigma}
+ \le 4f|s|.
+\]
+Similarly, the Euler--Maclaurin formula
 \[
  \zeta(s)=\frac{s}{s-1}-s\int_1^\infty\{u\}u^{-s-1}\,du
 \]
-gives $|\zeta(s)|\le6|s|$. Horizontal segments vanish as $|\Im s|\to\infty$.
-Splitting the vertical integral at $|t|=1$, the integrand is bounded by
-$24f|s|^2 x^{1/4}|K_4(s)|$, which is at most $48fx^{1/4}$ on $|t|\le1$ and at
-most $1152fx^{1/4}/|t|^3$ on $|t|\ge1$. Integrating over $t\in\mathbb R$ yields
+yields $|\zeta(s)|\le(\tfrac43+4)|s|<6|s|$ on $\Re s=1/4$ (where
+$|s-1|\ge3/4$), and $|\zeta(s)|\le(1+4)|s|<6|s|$ on the horizontal segments
+$\Re s\in[1/4,2]$, $|\Im s|=T\ge2$ (where $|s-1|\ge T\ge1$). Since
+$|\mathcal K_4(s)|=24/\prod_{m=0}^4|s+m|\le24/T^5$ along those horizontal segments, the
+integrand is $O_{f,x}(|s|^2T^{-5})=O_{f,x}(T^{-3})$, so the horizontal
+contributions vanish as $T\to\infty$.
+
+Along the shifted line $s=1/4+it$, combining $|L(s,\chi)|\le4f|s|$ and
+$|\zeta(s)|\le6|s|$ bounds the integrand by
+\[
+ 24f|s|^2x^{1/4}|\mathcal K_4(s)|
+ =\frac{576fx^{1/4}|s|}{|(s+1)(s+2)(s+3)(s+4)|}.
+\]
+For $|t|\le1$, we have $|s|\le\frac14+1<2$ and $|s+m|\ge m$ for
+$m=1,2,3,4$, so this is at most $(576\cdot2/4!)fx^{1/4}=48fx^{1/4}$. For
+$|t|\ge1$, we have $|s|^2=t^2+1/16\le2t^2$ and $|s+m|\ge|t|$ for
+$0\le m\le4$, so the integrand is at most
+$24f(2t^2)x^{1/4}\cdot(24/|t|^5)=1152fx^{1/4}/|t|^3$. Integrating over
+$t\in\mathbb R$ and dividing by $2\pi$ yields
 \[
  \left|\sum_{m\le x}a_m\Bigl(1-\frac mx\Bigr)^4-\frac{xL(1,\chi)}5\right|
- \le2000fx^{1/4}.
+ \le\frac{fx^{1/4}}{2\pi}\left(2\cdot48+2\cdot\frac{1152}{2}\right)
+ =\frac{1248}{2\pi}fx^{1/4}
+ <2000fx^{1/4}.
 \]
 On the other hand, retaining only squares $m=u^2$ with $u\le\sqrt x/2$ shows
 that the sum is at least $(3/4)^4\lfloor\sqrt x/2\rfloor\ge\sqrt x/16$.
@@ -684,7 +729,7 @@ For a sieve window parameter $X$, write
 \[
  V=\log X,\quad \ell=\log V,\quad T_1=\e^{\sqrt V},
  \quad \delta=\frac{1}{1000\sqrt V},
- \quad B_*=10^7,\quad Q_0=V^{B_*},
+ \quad \beta_0=10^7,\quad Q_0=V^{\beta_0},
 \]
 along with the Bombieri--Vinogradov level cutoff $Q=X^{499/1000}$ and upper
 endpoint $Z_X=4KX$. Throughout this section we assume the single window
@@ -693,7 +738,7 @@ hypothesis
  \ell\ge10^{12},\qquad
  \max\{8K,KW,W^2,N_0\}<V^{1/10}.
 \end{equation}
-Under \eqref{eq:window-hyp}, immediate elementary comparisons give
+From \eqref{eq:window-hyp}, we immediately obtain the six working bounds
 \begin{align}\label{eq:elem-scales}
  V>2^{10000},\qquad \sqrt V\ge10^{10}\ell,\qquad
  V^{1/20}\ge10^{15}\ell^2,\\
@@ -701,6 +746,22 @@ Under \eqref{eq:window-hyp}, immediate elementary comparisons give
  \e^{-\sqrt V/1000}\le V^{-10^{12}},\qquad
  \log(2Z_X)\le2V.\nonumber
 \end{align}
+Indeed, since $\ell=\log V\ge10^{12}$ and $\e>2$, we have
+$V=\e^\ell>2^{10^{12}}>2^{10000}$. Using the Taylor lower bounds
+$\e^u>u^3/6$ and $\e^u>u^4/24$ ($u>0$) at $u=\ell/2$ and $u=\ell/20$,
+respectively, gives
+\begin{gather*}
+ \frac{\sqrt V}{\ell}=\frac{\e^{\ell/2}}{\ell}>\frac{\ell^2}{48}
+ \ge\frac{10^{24}}{48}>10^{15},\\
+ \frac{V^{1/20}}{\ell^2}=\frac{\e^{\ell/20}}{\ell^2}
+ >\frac{\ell^2}{24\cdot20^4}=\frac{\ell^2}{3840000}>10^{15}.
+\end{gather*}
+The first inequality yields both $\sqrt V\ge10^{10}\ell$ and
+$\sqrt V/1000\ge10^{12}\ell$; exponentiating the latter gives
+$\e^{-\sqrt V/1000}\le\e^{-10^{12}\ell}=V^{-10^{12}}$, and since $V>\sqrt V$
+it also gives $X^{-1/1000}=\e^{-V/1000}<\e^{-\sqrt V/1000}\le V^{-10^{12}}$.
+Finally, $2Z_X=8KX<V^{1/10}X$ by \eqref{eq:window-hyp}, so
+$\log(2Z_X)<\frac1{10}\ell+V<2V$.
 
 \begin{lemma}[Single-prime exceptional-conductor deletion]\label{lem:exceptional}
 Assume \eqref{eq:window-hyp}. Across all primitive characters $\chi$ of
@@ -726,10 +787,29 @@ $R_0\log(qT_1)\le 3R_0\sqrt V<100\sqrt V=(10\delta)^{-1}$. Applying
 conductor $f\le Q_0$ can vanish in $\mathcal R_0$, and any such zero is real,
 simple, and belongs to a real nonprincipal character.
 
-We next rule out all conductors $f\le N_0$. For any $\sigma\in[1-10\delta,1]$,
-truncating the Dirichlet series for $L'(\sigma,\chi)$ at $2f$ and summing the
-tail by parts via $|\sum_{m\le u}\chi(m)|\le f$ (using $\log(2f)\le\ell$,
-$(2f)^{10\delta}<2$, and $\sigma\ge3/4$) gives $|L'(\sigma,\chi)|\le32(1+\log(2f))^2$. By
+We next rule out all conductors $f\le N_0$ (note $f\ge3$ for every primitive
+real nonprincipal character). For any $\sigma\in[1-10\delta,1]\subseteq[3/4,1]$,
+we have $\log(2f)<\ell$ and $10\delta\log(2f)<\ell/(100\sqrt V)<\log2$, so
+$(2f)^{1-\sigma}\le(2f)^{10\delta}<2$. Splitting
+$-L'(\sigma,\chi)=\sum_{m\le2f}+\sum_{m>2f}$ yields a head bounded by
+\[
+ \sum_{m\le2f}\frac{\log m}{m^\sigma}
+ \le(2f)^{1-\sigma}\log(2f)\sum_{m\le2f}\frac1m
+ <2\log(2f)(1+\log(2f))
+ \le2(1+\log(2f))^2.
+\]
+For the tail, the function $u\mapsto(\log u)u^{-\sigma}$ is strictly decreasing
+for $u\ge\e^{1/\sigma}$ (hence for all $u\ge2f\ge6>\e^{4/3}$). Writing
+$S(u)=\sum_{m\le u}\chi(m)$ with $|S(u)|\le f$, summation by parts gives
+\begin{align*}
+ \left|\sum_{m>2f}\chi(m)\frac{\log m}{m^\sigma}\right|
+ &=\left|-S(2f)\frac{\log(2f)}{(2f)^\sigma}
+  -\int_{2f}^\infty S(u)\frac{d}{du}\!\left(\frac{\log u}{u^\sigma}\right)du\right|\\
+ &\le2f\frac{\log(2f)}{(2f)^\sigma}
+ <2\log(2f).
+\end{align*}
+Combining head and tail gives
+$|L'(\sigma,\chi)|<4(1+\log(2f))^2<32(1+\log(2f))^2$. By
 \eqref{eq:window-hyp} and \eqref{eq:elem-scales},
 \[
  10\delta\cdot 32(1+\log(2N_0))^2
@@ -749,12 +829,12 @@ has a prime divisor $P\nmid W$, which automatically satisfies $P>w$.
 
 With $P$ fixed by Lemma~\ref{lem:exceptional}, set
 \[
- W_d=WP,
+ W^*=WP,
  \qquad
- \sigma_0=\frac{\varphiD(W_d)}{W_d}=\frac{\varphiD(W)}{W}\left(1-\frac1P\right),
+ \sigma_0=\frac{\varphiD(W^*)}{W^*}=\frac{\varphiD(W)}{W}\left(1-\frac1P\right),
 \]
 interpreting $1-1/P$ as~$1$ when $P=1$. Throughout the sieve, the progression
-variable obeys $r\equiv0\pmod W$ and all sieve moduli are coprime to $WP$.
+variable obeys $r\equiv0\pmod W$ and all sieve moduli are coprime to $W^*=WP$.
 
 \subsection{Explicit endpoint Bombieri--Vinogradov bounds}\label{subsec:bv}
 We first translate the zero-free rectangle of Lemma~\ref{lem:exceptional} into
@@ -765,37 +845,57 @@ Assume \eqref{eq:window-hyp} and let $P$ be as in Lemma~\ref{lem:exceptional}.
 For every nonprincipal primitive character $\chi$ of conductor $1<f\le Q_0$
 with $(f,P)=1$ and every $y\in[X,Z_X]$,
 \begin{equation}\label{eq:small-psi}
- |\psi(y,\chi)|\le yV^{-9B_*}.
+ |\psi(y,\chi)|\le yV^{-9\beta_0}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 Let $s_0=1+2\delta+it$ with $|t|\le T_1/2$. The disk $|z-s_0|\le8\delta$ lies
 entirely inside the zero-free rectangle $\mathcal R_0$ of
-Lemma~\ref{lem:exceptional}. Partial summation bounds
-$|L(z,\chi)|\le\e^{3\sqrt V}$ on this disk, while the Euler product at $s_0$
-gives $|\log L(s_0,\chi)|\le\log(1+1/(2\delta))\le\sqrt V$. Applying the Borel--Carath\'eodory theorem to
-$g(z)=\log L(z,\chi)-\log L(s_0,\chi)$ (which satisfies $g(s_0)=0$ and
-$\Re g(z)\le4\sqrt V$ on $|z-s_0|\le8\delta$) yields $|g(z)|\le24\sqrt V$ on
-the intermediate disk $|z-s_0|\le6\delta$. Cauchy's derivative bound on circles
-of radius $2\delta$ then gives $|L'(z,\chi)/L(z,\chi)|\le12\sqrt V/\delta
-=12000V<V^2$ throughout $|z-s_0|\le4\delta$.
+Lemma~\ref{lem:exceptional} (with $\Re z\ge1-6\delta>1/2$). By the partial
+summation estimate from Lemma~\ref{lem:siegel-free},
+$|L(z,\chi)|\le f|z|/\Re z\le2Q_0(2+T_1)<\e^{3\sqrt V}$ on this disk (since
+$Q_0=\e^{\beta_0\ell}<\e^{\sqrt V}$ by \eqref{eq:elem-scales}). At $s_0$, the
+Euler product gives
+$|\log L(s_0,\chi)|\le\log\zeta(1+2\delta)\le\log(1+1/(2\delta))
+=\log(1+500\sqrt V)<\sqrt V$. Applying the Borel--Carath\'eodory theorem with
+radii $6\delta<8\delta$ to $g(z)=\log L(z,\chi)-\log L(s_0,\chi)$ (which
+satisfies $g(s_0)=0$ and $\Re g(z)\le4\sqrt V$ on $|z-s_0|\le8\delta$) yields
+$|g(z)|\le\frac{2\cdot6\delta}{8\delta-6\delta}\cdot4\sqrt V=24\sqrt V$ on
+$|z-s_0|\le6\delta$. Cauchy's derivative bound on circles of radius $2\delta$
+then gives $|L'(z,\chi)/L(z,\chi)|\le24\sqrt V/(2\delta)=12000V<V^2$
+throughout $|z-s_0|\le4\delta$.
 
 Consider the once-smoothed sum
 $\Psi_1(y,\chi)=\sum_{m\le y}(y-m)\Lambda(m)\chi(m)$, represented by Perron's
-formula with kernel $y^{s+1}/(s(s+1))$ along $\Re s=1+1/V$. Shifting the
-segment $|\Im s|\le T_1/2$ to $\Re s=1-\delta$ (where there are no poles), the
-remaining vertical tails contribute at most $144y^2V^2/T_1$, the horizontal
-segments at $\pm iT_1/2$ contribute at most $72y^2V^2/T_1^2$, and the shifted
-vertical line has kernel $L^1$-norm at most~$6$, giving
+formula with kernel $y^{s+1}/(s(s+1))$ along $\Re s=c:=1+1/V$. Note that
+$y^{c+1}=y^2\e^{(\log y)/V}\le y^2\e^2<9y^2$ (since $\log y\le2V$), while
+$|L'(c+it,\chi)/L(c+it,\chi)|\le\sum_{m\ge1}(\log m)m^{-c}\le1+\int_1^\infty(\log u)u^{-c}\,du
+=1+V^2<2V^2$. Shifting the segment $|\Im s|\le T_1/2$ to $\Re s=1-\delta$
+(where there are no poles):
+\begin{itemize}
+\item the remaining vertical tails $|\Im s|\ge T_1/2$ on $\Re s=c$ contribute
+ at most $\frac{1}{\pi}\int_{T_1/2}^\infty 9y^2\cdot2V^2\,t^{-2}\,dt
+ =(36/\pi)y^2V^2/T_1<144y^2V^2/T_1$;
+\item the two horizontal segments $\sigma\in[1-\delta,c]$,
+ $\Im s=\pm T_1/2$ (each of length $<1$, with $|L'/L|\le V^2$ and
+ $|s(s+1)|\ge T_1^2/4$) contribute at most
+ $\frac{2}{2\pi}\cdot9y^2V^2\cdot(4/T_1^2)<72y^2V^2/T_1^2$;
+\item along the shifted vertical line $\Re s=1-\delta$, $y^{2-\delta}\le y^2\e^{-\delta V}
+ =y^2\e^{-\sqrt V/1000}$ and
+ $\frac{1}{2\pi}\int_{-\infty}^\infty|(1-\delta+it)(2-\delta+it)|^{-1}\,dt
+ \le\frac{1}{2\pi}(\int_{|t|\le1}2\,dt+2\int_1^\infty t^{-2}\,dt)=6/(2\pi)<6$,
+ contributing at most $6y^2V^2\e^{-\sqrt V/1000}$.
+\end{itemize}
+Summing these three contributions and applying \eqref{eq:elem-scales} gives
 \[
  |\Psi_1(y,\chi)|
  \le 1000y^2V^2(T_1^{-1}+\e^{-\sqrt V/1000})
- \le y^2V^{-100B_*}.
+ \le y^2V^{-100\beta_0}.
 \]
 Taking the forward difference $[\Psi_1(y+h_y,\chi)-\Psi_1(y,\chi)]/h_y$ with
-step $h_y=yV^{-10B_*}\ge1$ and bounding the short interval $(y,y+h_y]$ trivially
-by $(h_y+1)\log(2y)\le2h_y\log(2y)$ yields \eqref{eq:small-psi}.
+step $h_y=yV^{-10\beta_0}\ge1$ and bounding the short interval $(y,y+h_y]$
+trivially by $(h_y+1)\log(2y)\le2h_y\log(2y)$ yields \eqref{eq:small-psi}.
 \end{proof}
 
 For $q\le Q$, define the endpoint-supremum prime distribution error
@@ -813,57 +913,76 @@ Then
 \begin{equation}\label{eq:BV-endpoint}
  \sum_{\substack{q\le Q\\(q,P)=1}}E(q)\le XV^{-5000000}.
 \end{equation}
-Moreover, for every $B_i=A_iW$ satisfying $B_iR^2\le Q$, summing over
-square-free $D$ with $(D,WP)=1$ and $B_iD\le Q$ yields
+Moreover, for every $W_i=A_iW$ satisfying $W_iR^2\le Q$, summing over
+square-free $D$ with $(D,WP)=1$ and $W_iD\le Q$ yields
 \begin{equation}\label{eq:weighted-BV}
- \sum_D(3k)^{\omega(D)}E(B_iD)
- \le\frac{X}{\varphiD(B_i)V^{1000000}}.
+ \sum_D(3k)^{\omega(D)}E(W_iD)
+ \le\frac{X}{\varphiD(W_i)V^{1000000}}.
 \end{equation}
 \end{proposition}
 
 \begin{proof}
+We first record the elementary harmonic bound
+\begin{equation}\label{eq:phi-harmonic}
+ \sum_{m\le Q}\frac1{\varphiD(m)}
+ =\sum_{d\le Q}\frac{\mu^2(d)}{d\varphiD(d)}\sum_{r\le Q/d}\frac1r
+ \le(1+\log Q)\sum_{d\ge1}\frac{\mu^2(d)}{d\varphiD(d)}
+ <4\cdot\frac12V=2V,
+\end{equation}
+where we used $m/\varphiD(m)=\sum_{d\mid m}\mu^2(d)/\varphiD(d)$,
+$\sum_{d\ge1}\mu^2(d)/(d\varphiD(d))\le2\sum_{d\ge1}d^{-2}=\pi^2/3<4$, and
+$1+\log Q=1+\frac{499}{1000}V<\frac12V$.
+
 Partition the large primitive conductors $Q_0<f\le Q$ into dyadic blocks
-$U<f\le2U$ with $U=2^jQ_0$, and apply \eqref{eq:AH} with $x=Z_X$ and $Q'=2U$.
-Using $c_{\rm AH}<50$ and the divisor weight $\sum_{q\le Q,\,f\mid q}1/\varphiD(q)$,
-each dyadic block contributes at most
+$Q_j<f\le2Q_j$ with $Q_j=2^jQ_0$. For each $q=fm\le Q$ in a block,
+$1/\varphiD(q)\le(f/\varphiD(f))/(Q_j\varphiD(m))$. Summing over $m\le Q/f$ via
+\eqref{eq:phi-harmonic} and multiplying by~$2$ for the two endpoints
+$u,v\in[X,Z_X]$ introduces a factor at most $4V/Q_j$ (bounded crudely by
+$4V^2/Q_j$). Applying \eqref{eq:AH} with $x=Z_X$, $Q'=2Q_j$, and
+$c_{\rm AH}<50$ multiplies the coefficients $(4,8,12\sqrt2,10)$ inside
+$4Z_X+2Z_X^{1/2}(2Q_j)^2+6Z_X^{2/3}(2Q_j)^{3/2}+5Z_X^{5/6}(2Q_j)$ by
+$4\cdot50=200$; since $200\cdot12\sqrt2<3400$, each dyadic block contributes at
+most
 \[
  3400V^2(\log Z_X)^{7/2}
- \left(\frac{Z_X}{U}+Z_X^{1/2}U+Z_X^{2/3}\sqrt U+Z_X^{5/6}\right).
+ \left(\frac{Z_X}{Q_j}+Z_X^{1/2}Q_j+Z_X^{2/3}\sqrt{Q_j}+Z_X^{5/6}\right).
 \]
-There are at most $2V$ dyadic blocks, $\sum U^{-1}\le2V^{-B_*}$, and since
+There are at most $2V$ dyadic blocks, $(\log Z_X)^{7/2}\le(2V)^{7/2}<12V^{7/2}$,
+$3400\cdot12\cdot2<10^6$, and $\sum Q_j^{-1}\le2V^{-\beta_0}$; moreover, since
 $Q=X^{499/1000}$ (with $2\alpha+1/1000=499/1000$), the last three terms inside
 the parentheses are bounded by $4KX^{999/1000}$. Combining these blocks with
-Lemma~\ref{lem:small-cond} for nonprincipal primitive conductors $1<f\le Q_0$,
-inducing each primitive character to
-multiples $q\le Q$, and subtracting prime-power contributions
-($\psi-\vartheta$) yields
+Lemma~\ref{lem:small-cond} for nonprincipal primitive conductors $1<f\le Q_0$
+(at most $Q_0^2$ characters, each scaled by $2\cdot2V\le4V^2$), accounting for
+imprimitive-to-primitive reduction ($|\psi(y,\chi_q)-\psi(y,\chi_f)|\le\omega(q)\log y\le4V^2$)
+and prime powers ($|\psi(y)-\vartheta(y)|\le2\sqrt{Z_X}\log Z_X\le4\sqrt{Z_X}V$)
+yields
 \begin{align*}
  \sum_{\substack{q\le Q\\(q,P)=1}}E(q)
- &\le 8V^{B_*+2}Z_XV^{-9B_*}
- +2\cdot10^6(4K)V^7(XV^{-B_*}+3X^{999/1000})\\
+ &\le 8V^{\beta_0+2}Z_XV^{-9\beta_0}
+ +2\cdot10^6(4K)V^7(XV^{-\beta_0}+3X^{999/1000})\\
  &\qquad +2Q(8+16\sqrt{Z_X})V^2
  \le XV^{-5000000},
 \end{align*}
 which proves \eqref{eq:BV-endpoint} (simultaneously over both endpoints $u,v$).
 
 To deduce the weighted bound \eqref{eq:weighted-BV}, note first that
-restricting \eqref{eq:BV-endpoint} to $q=B_iD$ gives the unweighted estimate
+restricting \eqref{eq:BV-endpoint} to $q=W_iD$ gives the unweighted estimate
 \[
- \sum_D E(B_iD)\le\frac{X}{\varphiD(B_i)V^{4000000}},
+ \sum_D E(W_iD)\le\frac{X}{\varphiD(W_i)V^{4000000}},
 \]
-since $\varphiD(B_i)\le KW<V^{1/10}$. For an $L^2$-weighted bound, trivial counting gives
-$E(q)\le4Z_X\log Z_X/\varphiD(q)$. Putting $a=2(3k)^2=71442$, using
+since $\varphiD(W_i)\le KW<V^{1/10}$. For an $L^2$-weighted bound, trivial counting gives
+$E(q)\le4Z_X\log Z_X/\varphiD(q)$. Putting $m_{\rm div}=2(3k)^2=71442$, using
 $D/\varphiD(D)\le2^{\omega(D)}$ and the elementary inequality
-$(3k)^{2\omega(D)}2^{\omega(D)}\le d_a(D)$ (distributing prime factors among
-$a$ labelled slots), we find
+$(3k)^{2\omega(D)}2^{\omega(D)}\le d_{m_{\rm div}}(D)$ (distributing prime factors among
+$m_{\rm div}$ labelled slots), we find
 \[
- \sum_D(3k)^{2\omega(D)}E(B_iD)
- \le\frac{4Z_X\log Z_X}{\varphiD(B_i)}(1+\log Q)^a
- \le\frac{XV^{a+2}}{\varphiD(B_i)},
+ \sum_D(3k)^{2\omega(D)}E(W_iD)
+ \le\frac{4Z_X\log Z_X}{\varphiD(W_i)}(1+\log Q)^{m_{\rm div}}
+ \le\frac{XV^{m_{\rm div}+2}}{\varphiD(W_i)},
 \]
 since $4Z_X\log Z_X\le 32KXV\le XV^2$ and $1+\log Q\le V$. Applying the
 Cauchy--Schwarz inequality to the unweighted and $L^2$-weighted sums yields
-\eqref{eq:weighted-BV}, as $(4000000-a-2)/2>1000000$.
+\eqref{eq:weighted-BV}, as $(4000000-m_{\rm div}-2)/2>1000000$.
 \end{proof}
 
 We also record the prime-count main term on the sieve interval
@@ -901,57 +1020,57 @@ $F$ vanishes outside $\Delta_k$.
 To make the local diagonalization completely explicit, let $\mathcal A_{2k}$
 denote the commutative Banach algebra of finite signed measures on
 $\mathbb R_{\ge0}^k\times\mathbb R_{\ge0}^k$ under convolution, equipped with
-the total-variation norm $\|\cdot\|_1$. For each prime $p\nmid WP$ and
+the total-variation norm $\|\cdot\|_1$. For each prime $p\nmid W^*$ and
 coordinate $0\le j<k$, let $T_{p,j}^{(1)},T_{p,j}^{(2)}\in\mathcal A_{2k}$
 denote the point masses at $(\log p)/L_R$ in the $j$th slot of the first and
 second $\mathbb R_{\ge0}^k$ factor, respectively (acting by coordinate shift on
-bilinear test functions), and put $q_p=1/(p-1)$.
+bilinear test functions), and put $\rho_p=1/(p-1)$.
 
 \begin{lemma}[Explicit harmonic sum with excluded primes]\label{lem:G0}
 Define
 \[
- G_0(x)=\sum_{\substack{j\le x\\(j,WP)=1}}\frac{\mu^2(j)}{\varphiD(j)}.
+ \Sigma_0(x)=\sum_{\substack{j\le x\\(j,W^*)=1}}\frac{\mu^2(j)}{\varphiD(j)}.
 \]
 Then for every $x\ge1$,
 \begin{equation}\label{eq:G0}
- |G_0(x)-\sigma_0\log x|\le D_1:=2^{20}W.
+ |\Sigma_0(x)-\sigma_0\log x|\le C_{\rm harm}:=2^{20}W.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Set $a(j)=\1_{(j,WP)=1}\mu^2(j)j/\varphiD(j)$, so that
-$G_0(x)=\sum_{j\le x}a(j)/j$. Factoring out $\zeta(s+1)$ gives
+Set $a(j)=\1_{(j,W^*)=1}\mu^2(j)j/\varphiD(j)$, so that
+$\Sigma_0(x)=\sum_{j\le x}a(j)/j$. Factoring out $\zeta(s+1)$ gives
 \[
  \sum_{j\ge1}\frac{a(j)}{j^{s+1}}
- =\prod_{p\nmid WP}\left(1+\frac{p^{-s}}{p-1}\right)
- =\zeta(s+1)H(s),
+ =\prod_{p\nmid W^*}\left(1+\frac{p^{-s}}{p-1}\right)
+ =\zeta(s+1)\Upsilon(s),
 \]
-where $H(s)=\sum_{n\ge1}h(n)n^{-s-1}$ is the Euler product with local factor
+where $\Upsilon(s)=\sum_{n\ge1}\upsilon(n)n^{-s-1}$ is the Euler product with local factor
 \[
  (1-p^{-s-1})\left(1+\frac{p^{-s}}{p-1}\right)
  =1+\frac{p^{-s-1}-p^{-2s-1}}{p-1}
 \]
-at good primes $p\nmid WP$ (so $h(p)=1/(p-1)$, $h(p^2)=-p/(p-1)$, and
-$h(p^r)=0$ for $r\ge3$) and $1-p^{-s-1}$ at bad primes $p\mid WP$ (so
-$h(p)=-1$ and $h(p^r)=0$ for $r\ge2$). In particular, every good-prime factor
-equals~$1$ at $s=0$, whence $H(0)=\prod_{p\mid WP}(1-1/p)=\sigma_0$.
+at good primes $p\nmid W^*$ (so $\upsilon(p)=1/(p-1)$, $\upsilon(p^2)=-p/(p-1)$, and
+$\upsilon(p^r)=0$ for $r\ge3$) and $1-p^{-s-1}$ at bad primes $p\mid W^*$ (so
+$\upsilon(p)=-1$ and $\upsilon(p^r)=0$ for $r\ge2$). In particular, every good-prime factor
+equals~$1$ at $s=0$, whence $\Upsilon(0)=\prod_{p\mid W^*}(1-1/p)=\sigma_0$.
 
-Writing $a=1*h$ and $\sum_{m\le y}1/m=\log y+\gamma+r(y)$ with $|r(y)|\le1/y$
+Writing $a=1*\upsilon$ and $\sum_{m\le y}1/m=\log y+\gamma+r(y)$ with $|r(y)|\le1/y$
 for $y\ge1$, we obtain
 \[
- G_0(x)-\sigma_0\log x
- =-\log x\sum_{n>x}\frac{h(n)}{n}
-  -\sum_{n\le x}\frac{h(n)\log n}{n}
-  +\gamma\sum_{n\le x}\frac{h(n)}{n}
-  +\sum_{n\le x}\frac{h(n)}{n}r\!\left(\frac{x}{n}\right).
+ \Sigma_0(x)-\sigma_0\log x
+ =-\log x\sum_{n>x}\frac{\upsilon(n)}{n}
+  -\sum_{n\le x}\frac{\upsilon(n)\log n}{n}
+  +\gamma\sum_{n\le x}\frac{\upsilon(n)}{n}
+  +\sum_{n\le x}\frac{\upsilon(n)}{n}r\!\left(\frac{x}{n}\right).
 \]
 Since $n^{-1}\log n\le(4/\e)n^{-3/4}$ for all $n\ge1$, $x^{-1}\le n^{-3/4}$ for
 $n\le x$, and $(\log x)/n\le(\log n)/n\le(4/\e)n^{-3/4}$ for $n>x$, each term
-is bounded by $4|h(n)|n^{-3/4}$ (as $4/\e+\gamma+1<4$). Hence
-$|G_0(x)-\sigma_0\log x|\le4\sum_{n\ge1}|h(n)|n^{-3/4}$. By multiplicativity,
+is bounded by $4|\upsilon(n)|n^{-3/4}$ (as $4/\e+\gamma+1<4$). Hence
+$|\Sigma_0(x)-\sigma_0\log x|\le4\sum_{n\ge1}|\upsilon(n)|n^{-3/4}$. By multiplicativity,
 the good-prime factors contribute at most
 \[
- \prod_{p\nmid WP}\left(1+\frac1{(p-1)p^{3/4}}+\frac1{(p-1)p^{1/2}}\right)
+ \prod_{p\nmid W^*}\left(1+\frac1{(p-1)p^{3/4}}+\frac1{(p-1)p^{1/2}}\right)
  \le\exp\!\left(\sum_{p\ge2}\frac4{p^{3/2}}\right)
  <\e^8<2^{16},
 \]
@@ -959,11 +1078,11 @@ since $\sum_{p\ge2}p^{-3/2}\le2^{-3/2}+3^{-3/2}+\int_3^\infty u^{-3/2}\,du<2$.
 Because $1+p^{-3/4}<p$ for every prime $p\ge2$ and $1+P^{-3/4}<2$ when $P>1$,
 the bad-prime factors contribute
 \[
- \prod_{p\mid WP}\left(1+p^{-3/4}\right)
+ \prod_{p\mid W^*}\left(1+p^{-3/4}\right)
  =(1+P^{-3/4})^{\1_{P>1}}\prod_{p\mid W}\left(1+p^{-3/4}\right)
  \le2W.
 \]
-Multiplying by~$4$ gives $|G_0(x)-\sigma_0\log x|\le2^{19}W<D_1$, proving
+Multiplying by~$4$ gives $|\Sigma_0(x)-\sigma_0\log x|\le2^{19}W<C_{\rm harm}$, proving
 \eqref{eq:G0}.
 \end{proof}
 
@@ -991,84 +1110,125 @@ and interchanging summations yields
   F(\mathbf t(\mathbf u))F(\mathbf t(\mathbf v)),
 \]
 where each weight $\mu_\bullet(\mathbf u,\mathbf v)$ factors multiplicatively
-across primes $p\nmid WP$. Equivalently, $\mathcal M_0$ and $\mathcal M_i$ are
+across primes $p\nmid W^*$. Equivalently, $\mathcal M_0$ and $\mathcal M_i$ are
 the evaluations of the bilinear test function
 $(\mathbf x,\mathbf y)\mapsto F(\mathbf x)F(\mathbf y)$ against global product
-measures $\prod_{p\nmid WP}K_p^{(0)}$ and $\prod_{p\nmid WP}K_p^{(i)}$ in
-$\mathcal A_{2k}$. At each prime $p\nmid WP$, because the starred sum requires
-$p$ to divide at most one coordinate of $\mathbf u$ and at most one coordinate
-of $\mathbf v$, the inner M\"obius sum over $(d_j\mid u_j,\,e_j\mid v_j)$
-evaluates directly to the exact local coefficients listed in
-Table~\ref{tab:local-measure}. (When $P>1$, no sieve label is divisible by~$P$,
-so its local factor is identically~$1$.)
+measures $\prod_{p\nmid W^*}\mathcal K_p^{(0)}$ and $\prod_{p\nmid W^*}\mathcal K_p^{(i)}$ in
+$\mathcal A_{2k}$. At each prime $p\nmid W^*$, because the starred sum requires $p$ to divide at
+most one coordinate of $\mathbf u$ and at most one coordinate of $\mathbf v$,
+the inner M\"obius sum over compatible pairs $(d_j\mid u_j,\,e_j\mid v_j)$
+replaces each active divisor $d_j$ or $e_j$ by $1$ or $-p$, scales by
+$\rho_p=1/(p-1)$ for each side divisible by~$p$, and divides by $p$ (in
+$\mathcal M_0$) or $p-1$ (in $\mathcal M_i$, where $d_i=e_i=1$) whenever at
+least one of $\mathbf d,\mathbf e$ is divisible by~$p$. For illustration:
+(i)~if $p$ divides only $u_i$, then $d_i\in\{1,p\}$ yields $\rho_p(1-p/p)=0$ in
+$\mathcal M_0$, whereas $d_i=1$ is forced in $\mathcal M_i$, leaving $\rho_p$;
+(ii)~if $p$ divides both $u_j$ and $v_j$ at the same $j\ne i$, all four pairs
+$(d_j,e_j)\in\{1,p\}^2$ are compatible, giving $\rho_p^2(1-1-1+p)=\rho_p$ in
+$\mathcal M_0$ and
+$\rho_p^2\bigl(1-\tfrac{2p}{p-1}+\tfrac{p^2}{p-1}\bigr)
+=\rho_p^2\bigl(1+((p-1)^2-1)\rho_p\bigr)=\rho_p+\rho_p^2-\rho_p^3$ in $\mathcal M_i$; and
+(iii)~if $p$ divides $u_j$ and $v_{j'}$ at distinct coordinates $j\ne j'$ with
+$j,j'\ne i$, the incompatible choice $(p,p)$ is omitted, leaving
+$\rho_p^2(1-1-1)=-\rho_p^2$ in $\mathcal M_0$ and
+$\rho_p^2\bigl(1-\tfrac{2p}{p-1}\bigr)=-\rho_p^2-2\rho_p^3$ in $\mathcal M_i$.
+Evaluating the remaining three patterns in the same way produces all six rows
+of Table~\ref{tab:local-measure}. (When $P>1$, no sieve label is divisible
+by~$P$, so its local factor is identically~$1$.)
+
+As a concrete numerical check at the small prime $p=5$ (where $\rho_5=1/4$,
+illustrating the algebra before passing to $p>w$): if $5$ divides both $u_j$
+and $v_j$ at the same index $j\ne i$, the four compatible pairs
+$(d_j,e_j)\in\{1,5\}^2$ contribute
+$\frac{1}{4^2}\bigl(1-\frac{5}{5}-\frac{5}{5}+\frac{25}{5}\bigr)=\frac{4}{16}=\frac{1}{4}=\rho_5$
+in $\mathcal M_0$ and
+$\frac{1}{4^2}\bigl(1-\frac{5}{4}-\frac{5}{4}+\frac{25}{4}\bigr)=\frac{19}{64}
+=\frac{1}{4}+\frac{1}{16}-\frac{1}{64}=\rho_5+\rho_5^2-\rho_5^3$ in $\mathcal M_i$;
+when $5$ divides $u_j$ and $v_{j'}$ at distinct indices $j,j'\ne i$, omitting
+$(5,5)$ leaves $\frac{1}{16}(1-1-1)=-\frac{1}{16}=-\rho_5^2$ in $\mathcal M_0$
+and $\frac{1}{16}(1-\frac{5}{4}-\frac{5}{4})=-\frac{6}{64}=-\rho_5^2-2\rho_5^3$
+in $\mathcal M_i$.
 
 \begin{table}[ht]
 \centering
-\caption{Local second-moment coefficients of $K_p^{(0)},K_p^{(i)}\in\mathcal A_{2k}$ at a prime {$p\nmid WP$}, where $q_p=1/(p-1)$.}
+\caption{Local second-moment coefficients of $\mathcal K_p^{(0)},\mathcal K_p^{(i)}\in\mathcal A_{2k}$ at a prime {$p\nmid W^*$}, where $\rho_p=1/(p-1)$.}
 \label{tab:local-measure}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Positions of $p$ in $(\mathbf u,\mathbf v)$ & Zeroth moment ($\mathcal M_0$) & $i$th prime moment ($\mathcal M_i$)\\
 \midrule
-one side at $i$ & $0$ & $q_p$\\
-one side at $j\ne i$ & $0$ & $-q_p^2$\\
-both sides at $i$ & $q_p$ & $q_p^2$\\
-both sides at the same $j\ne i$ & $q_p$ & $q_p+q_p^2-q_p^3$\\
-different coordinates, exactly one $i$ & $-q_p^2$ & $-q_p^3$\\
-different coordinates, neither $i$ & $-q_p^2$ & $-q_p^2-2q_p^3$\\
+one side at $i$ & $0$ & $\rho_p$\\
+one side at $j\ne i$ & $0$ & $-\rho_p^2$\\
+both sides at $i$ & $\rho_p$ & $\rho_p^2$\\
+both sides at the same $j\ne i$ & $\rho_p$ & $\rho_p+\rho_p^2-\rho_p^3$\\
+different coordinates, exactly one $i$ & $-\rho_p^2$ & $-\rho_p^3$\\
+different coordinates, neither $i$ & $-\rho_p^2$ & $-\rho_p^2-2\rho_p^3$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{lemma}[Diagonalization and Stieltjes passage to simplex integrals]\label{lem:diag-stieltjes}
-Assume \eqref{eq:window-hyp} and put $B_R=\sigma_0L_R$. Then the local main
+Assume \eqref{eq:window-hyp} and put $\widetilde L_R=\sigma_0L_R$. Then the local main
 terms $\mathcal M_0$ and $\mathcal M_i$ ($0\le i<k$) satisfy
 \begin{equation}\label{eq:local-main}
- \left|\frac{\mathcal M_0}{B_R^k}-I(F)\right|\le10^{-6}I(F),
+ \left|\frac{\mathcal M_0}{\widetilde L_R^k}-I(F)\right|\le10^{-6}I(F),
  \qquad
- \left|\frac{\mathcal M_i}{B_R^{k+1}}-J(F)\right|\le10^{-6}I(F).
+ \left|\frac{\mathcal M_i}{\widetilde L_R^{k+1}}-J(F)\right|\le10^{-6}I(F).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Inside $\mathcal A_{2k}$, we factor each local measure against its diagonal
-main factor
+\emph{Step 1: Local factorization and perturbation norm.}
+Inside $\mathcal A_{2k}$, we factor each local measure $\mathcal K_p$ against
+its diagonal main factor
 \begin{align*}
- D_p^{(0)}&=\prod_{j=0}^{k-1}\bigl(1+q_pT_{p,j}^{(1)}T_{p,j}^{(2)}\bigr),\\
- D_p^{(i)}&=\bigl(1+q_pT_{p,i}^{(1)}\bigr)\bigl(1+q_pT_{p,i}^{(2)}\bigr)
- \prod_{j\ne i}\bigl(1+q_pT_{p,j}^{(1)}T_{p,j}^{(2)}\bigr),
+ \mathcal D_p^{(0)}&=\prod_{j=0}^{k-1}\bigl(1+\rho_pT_{p,j}^{(1)}T_{p,j}^{(2)}\bigr),\\
+ \mathcal D_p^{(i)}&=\bigl(1+\rho_pT_{p,i}^{(1)}\bigr)\bigl(1+\rho_pT_{p,i}^{(2)}\bigr)
+ \prod_{j\ne i}\bigl(1+\rho_pT_{p,j}^{(1)}T_{p,j}^{(2)}\bigr),
 \end{align*}
-setting $U_p=K_pD_p^{-1}$ in each case. Thus the global measure factors as the
-convolution $\mathcal D*\mathcal U$, where $\mathcal D=\prod_{p\nmid WP}D_p$
-and $\mathcal U=\prod_{p\nmid WP}U_p$. Notice that $\mathcal D$ is supported on
-the $d$-dimensional subspace ($d=k$ for $\mathcal M_0$, where
+setting $\mathcal U_p=\mathcal K_p(\mathcal D_p)^{-1}$ in each case. Thus the
+global measure factors as the convolution $\mathcal D*\mathcal U$, where
+$\mathcal D=\prod_{p\nmid W^*}\mathcal D_p$ and
+$\mathcal U=\prod_{p\nmid W^*}\mathcal U_p$. Notice that $\mathcal D$ is
+supported on the $d$-dimensional subspace ($d=k$ for $\mathcal M_0$, where
 $\mathbf x=\mathbf y$; $d=k+1$ for $\mathcal M_i$, where
 $\mathbf x_{\ne i}=\mathbf y_{\ne i}$ and $x_i,y_i$ vary independently), and
 along each of these $d$ axes its one-dimensional distribution function is
-precisely $\mu_R([0,t])=G_0(\e^{L_Rt})$.
+precisely $\mu_R([0,t])=\Sigma_0(\e^{L_Rt})$.
 
-We first bound the perturbation measure $\mathcal U-1\in\mathcal A_{2k}$. By
-Table~\ref{tab:local-measure}, $K_p$ and $D_p$ agree identically on~$1$ and on
-every linear term in $q_p$. Summing the remaining quadratic and cubic terms in
-Table~\ref{tab:local-measure} together with
-$(1+q_p)^d-1-dq_p\le d^2q_p^2$ yields
+By Table~\ref{tab:local-measure}, $\mathcal K_p$ and $\mathcal D_p$ agree
+identically on~$1$ and on every linear term in $\rho_p$ (and in the $i$th prime
+moment also on the quadratic term $\rho_p^2T_{p,i}^{(1)}T_{p,i}^{(2)}$). For
+$\mathcal K_p^{(i)}$, the remaining quadratic and cubic terms of
+Table~\ref{tab:local-measure} have total variation
 \[
- \|K_p-D_p\|_1\le 3(k+1)^2q_p^2,
- \qquad
- \|D_p^{-1}\|_1\le(1-q_p)^{-(k+1)}<2,
+ \bigl(2(k-1)+(k-1)+(k-1)(k-2)\bigr)\rho_p^2
+ +\bigl((k-1)+2(k-1)+2(k-1)(k-2)\bigr)\rho_p^3
+ \le 2k^2\rho_p^2
 \]
-whence $\|U_p-1\|_1=\|(K_p-D_p)D_p^{-1}\|_1\le 6(k+1)^2q_p^2$ for every
-$p\nmid WP$ (which satisfies $p>w$). Since $\sum_{p>w}(p-1)^{-2}\le2/(w-1)$, we
+(since $p>w=10^{12}$), while in $\mathcal K_p^{(0)}$ they total
+$k(k-1)\rho_p^2<2k^2\rho_p^2$. On the diagonal side,
+$(1+\rho_p)^d-1-d\rho_p\le d^2\rho_p^2$ (as $d\rho_p\le 64/10^{12}<1/2$), so
+\[
+ \|\mathcal K_p-\mathcal D_p\|_1\le 3(k+1)^2\rho_p^2,
+ \qquad
+ \|(\mathcal D_p)^{-1}\|_1\le(1-\rho_p)^{-(k+1)}<2,
+\]
+whence $\|\mathcal U_p-1\|_1=\|(\mathcal K_p-\mathcal D_p)(\mathcal D_p)^{-1}\|_1
+\le 6(k+1)^2\rho_p^2$ for every $p\nmid W^*$ (which satisfies $p>w$). Since
+$\sum_{p>w}(p-1)^{-2}\le2/(w-1)$ and $\e^u-1\le2u$ for $0\le u\le1/2$, we
 obtain
 \[
  \|\mathcal U-1\|_1
- =\Bigl\|\prod_{p\nmid WP}U_p-1\Bigr\|_1
+ =\Bigl\|\prod_{p\nmid W^*}\mathcal U_p-1\Bigr\|_1
  \le\exp\!\left(\frac{12(k+1)^2}{w-1}\right)-1
- \le\frac{80(k+1)^2}{w-1},
+ \le\frac{24(k+1)^2}{w-1}
+ <\frac{80(k+1)^2}{w-1},
 \]
 and in particular $\|\mathcal U\|_1\le 1+\|\mathcal U-1\|_1<2$.
 
-Next, for any fixed translation shift $(\boldsymbol\tau,\boldsymbol\sigma)
+\smallskip\noindent\emph{Step 2: Shifted continuous integrals.}
+For any fixed translation shift $(\boldsymbol\tau,\boldsymbol\sigma)
 \in\mathbb R_{\ge0}^k\times\mathbb R_{\ge0}^k$, let $\Phi_{\boldsymbol\tau,\boldsymbol\sigma}(\mathbf z)$
 denote the bilinear integrand $F(\mathbf x+\boldsymbol\tau)F(\mathbf y+\boldsymbol\sigma)$
 restricted to the $d$-dimensional diagonal subspace $\mathbf z\in[0,1]^d$
@@ -1077,7 +1237,7 @@ $\mathbf z=(\mathbf x_{\ne i},x_i,y_i)$ when $d=k+1$). Let
 \[
  \mathcal I_{\rm disc}(\boldsymbol\tau,\boldsymbol\sigma)
  =\int_{[0,1]^d}\Phi_{\boldsymbol\tau,\boldsymbol\sigma}(\mathbf z)\,
-  \left(\frac{d\mu_R}{B_R}\right)^{\otimes d}(\mathbf z),
+  \left(\frac{d\mu_R}{\widetilde L_R}\right)^{\otimes d}(\mathbf z),
  \qquad
  \mathcal I_{\rm cont}(\boldsymbol\tau,\boldsymbol\sigma)
  =\int_{[0,1]^d}\Phi_{\boldsymbol\tau,\boldsymbol\sigma}(\mathbf z)\,d\mathbf z.
@@ -1097,38 +1257,52 @@ and integrating over $\mathbf x_{\ne i}\in\mathbb R_{\ge0}^{k-1}$ followed by
 Cauchy--Schwarz again bounds $|\mathcal I_{\rm cont}(\boldsymbol\tau,\boldsymbol\sigma)|$
 by~$I(F)$.
 
-To control the discretization error
-$|\mathcal I_{\rm disc}(\boldsymbol\tau,\boldsymbol\sigma)
+\smallskip\noindent\emph{Step 3: Lebesgue--Stieltjes discretization.}
+To control $|\mathcal I_{\rm disc}(\boldsymbol\tau,\boldsymbol\sigma)
 -\mathcal I_{\rm cont}(\boldsymbol\tau,\boldsymbol\sigma)|$, note that
-$\sigma_0\ge1/(2W)$ and \eqref{eq:window-hyp} imply $D_1/B_R<V^{-1/2}$ and
-$G_0(R)/B_R\le2$. By Lemma~\ref{lem:G0}, the discrepancy
-$E_0(t)=G_0(\e^{L_Rt})/B_R-t$ satisfies $|E_0(t)|\le D_1/B_R$ on $[0,1]$. Fixing
-any $d-1$ coordinates of $\mathbf z$, the one-variable slice of
-$\Phi_{\boldsymbol\tau,\boldsymbol\sigma}$ is supported on an interval
-$[0,u_0]\subseteq[0,1]$, satisfies $|\Phi|\le1$, and by the product rule together
-with \eqref{eq:F-lipschitz} ($|F|\le1$, $|\partial_j F|\le14$) is
-$28$-Lipschitz on $[0,u_0)$. Riemann--Stieltjes integration by parts (including a
-possible endpoint jump of $E_0$ at $u_0$ of size at most $2D_1/B_R$) therefore
-bounds each one-coordinate replacement error by $(4+28)D_1/B_R<34D_1/B_R$.
-Telescoping over all $d$ coordinates, where each remaining discrete coordinate
-has total mass $G_0(R)/B_R\le2$, gives
+$\sigma_0\ge1/(2W)$ and \eqref{eq:window-hyp} imply $C_{\rm harm}/\widetilde L_R<V^{-1/2}$ and
+$\Sigma_0(R)/\widetilde L_R\le2$. Write $\nu(t)=\mu_R([0,t])/\widetilde L_R
+=\Sigma_0(\e^{L_Rt})/\widetilde L_R$ for $t\ge0$ (with $\nu(0^-)=0$, since
+$\mu_R$ is supported on $[0,\infty)$), so that by Lemma~\ref{lem:G0} the
+right-continuous discrepancy $E_0(t)=\nu(t)-t$ satisfies
+$|E_0(t)|\le C_{\rm harm}/\widetilde L_R$ on $[0,1]$ and $E_0(0^-)=0$. Fixing
+any $d-1$ coordinates of $\mathbf z$, the one-variable slice $\phi(t)$ of
+$\Phi_{\boldsymbol\tau,\boldsymbol\sigma}$ either vanishes identically or is
+supported on a closed interval $[0,u_0]\subseteq[0,1]$ on which it is $C^1$
+with $|\phi(t)|\le1$ and, by the product rule together with
+\eqref{eq:F-lipschitz} ($|F|\le1$, $|\partial_j F|\le14$), satisfies
+$|\phi'(t)|\le28$. Substituting
+$\phi(t)=\phi(u_0)-\int_t^{u_0}\phi'(s)\,ds$ and applying Fubini's theorem to
+the Lebesgue--Stieltjes integral over $[0,u_0]$ (including any point masses at
+$0$ or $u_0$) gives the exact integration-by-parts identity
+\[
+ \int_{[0,u_0]}\phi(t)\,d\nu(t)-\int_0^{u_0}\phi(t)\,dt
+ =\phi(u_0)E_0(u_0)-\int_0^{u_0}\phi'(s)E_0(s)\,ds.
+\]
+Bounding $|\phi(u_0)E_0(u_0)|\le C_{\rm harm}/\widetilde L_R$ and
+$|\int_0^{u_0}\phi'(s)E_0(s)\,ds|\le28u_0 C_{\rm harm}/\widetilde L_R
+\le28C_{\rm harm}/\widetilde L_R$ shows that each one-coordinate replacement
+introduces an error of at most $29C_{\rm harm}/\widetilde L_R$. Telescoping
+over all $d$ coordinates, where each remaining discrete coordinate has total
+mass $\Sigma_0(R)/\widetilde L_R\le2$, gives
 \[
  \bigl|\mathcal I_{\rm disc}(\boldsymbol\tau,\boldsymbol\sigma)
  -\mathcal I_{\rm cont}(\boldsymbol\tau,\boldsymbol\sigma)\bigr|
- \le d\,2^{d-1}\cdot\frac{34D_1}{B_R}.
+ \le d\,2^{d-1}\cdot\frac{29C_{\rm harm}}{\widetilde L_R}.
 \]
 
-Finally, integrating over $(\boldsymbol\tau,\boldsymbol\sigma)$ against the
-measure $\mathcal U$ and writing
-$\mathcal M_\bullet/B_R^d-\mathcal I_{\rm cont}(\mathbf0,\mathbf0)
+\smallskip\noindent\emph{Step 4: Assembly.}
+Integrating over $(\boldsymbol\tau,\boldsymbol\sigma)$ against the measure
+$\mathcal U$ and writing
+$\mathcal M_\bullet/\widetilde L_R^d-\mathcal I_{\rm cont}(\mathbf0,\mathbf0)
 =\int(\mathcal I_{\rm disc}-\mathcal I_{\rm cont})\,d\mathcal U
 +\int\mathcal I_{\rm cont}\,d(\mathcal U-1)$ yields
 \[
- \left|\frac{\mathcal M_\bullet}{B_R^d}-\mathcal I_{\rm cont}(\mathbf0,\mathbf0)\right|
- \le \|\mathcal U\|_1\cdot d\,2^{d-1}\cdot\frac{34D_1}{B_R}
+ \left|\frac{\mathcal M_\bullet}{\widetilde L_R^d}-\mathcal I_{\rm cont}(\mathbf0,\mathbf0)\right|
+ \le \|\mathcal U\|_1\cdot d\,2^{d-1}\cdot\frac{29C_{\rm harm}}{\widetilde L_R}
   +\|\mathcal U-1\|_1\,I(F).
 \]
-Using $\|\mathcal U\|_1<2$, $D_1/B_R<V^{-1/2}<2^{-5000}$, and
+Using $\|\mathcal U\|_1<2$, $C_{\rm harm}/\widetilde L_R<V^{-1/2}<2^{-5000}$, and
 $I(F)>2^{-2100}$ from \eqref{eq:certificate-bounds}, the first term is strictly
 less than $10^{-10}I(F)$, while the second is at most
 $(80(k+1)^2/(w-1))I(F)<4\times10^{-7}I(F)$. Summing the two bounds proves
@@ -1147,6 +1321,7 @@ $L_0(r),\ldots,L_{k-1}(r)$ are simultaneously prime.
 \end{proposition}
 
 \begin{proof}
+\emph{Step 1: Expansion and local compatibility.}
 Define the weighted zeroth and prime moments
 \[
  S_0=\sum_{\substack{X<r\le(1+\eta)X\\W\mid r}}w_r,
@@ -1158,7 +1333,7 @@ Expand the square in \eqref{eq:selberg-weight} and write
 $D=\lcm(d_0,\dots,d_{k-1},e_0,\dots,e_{k-1})\le R^2$. For any $0\le j<j'<k$,
 the divisibility $c_{j'}-c_j\mid c_j$ implies $\gcd(c_j,c_{j'})=c_{j'}-c_j$,
 so $A_j-A_{j'}=K(c_{j'}-c_j)/(c_jc_{j'})=K/\lcm(c_j,c_{j'})$ divides~$K$.
-Hence every prime $p\nmid WP$ divides neither $A_j$ nor $A_j-A_{j'}$, assigning
+Hence every prime $p\nmid W^*$ divides neither $A_j$ nor $A_j-A_{j'}$, assigning
 pairwise distinct roots $-A_j^{-1}\pmod p$ to the forms $L_0,\dots,L_{k-1}$;
 in particular, $1-A_iA_j^{-1}\not\equiv0\pmod p$ whenever $j\ne i$. Whenever a
 prime $p$ assigns two distinct roots among the forms $L_j$, the divisibility
@@ -1169,37 +1344,50 @@ $(\eta X/W)\mathcal M_0$ with rounding error at most~$1$ per pair
 $(\mathbf d,\mathbf e)$. In $S_i$, any term with $d_ie_i>1$ vanishes on primes
 because $L_i(r)>X>R\ge d_i,e_i$; when $d_i=e_i=1$, the conditions $W\mid r$ and
 $d_j,e_j\mid L_j(r)$ place $L_i(r)=A_ir+1\in I_i'$ in a single reduced residue
-class modulo $B_iD$ ($B_i=A_iW$), contributing main term
-$(\vartheta(I_i')/\varphiD(B_i))\mathcal M_i$ with error bounded by $E(B_iD)$.
-Since $|\lambda_{\mathbf d}|\le V^{k+3}$ and the number of nonzero tuples
-$\mathbf d$ is at most $R(1+\log R)^{k-1}$, the total rounding error in $S_0$
-is at most $R^2V^{4k+6}\le XV^{-100}$. For each fixed square-free $D$, at most
-$(3k)^{\omega(D)}$ prime-compatible pairs $(\mathbf d,\mathbf e)$ share the
-least common multiple~$D$, so \eqref{eq:weighted-BV} and
-\eqref{eq:theta-interval} give
+class modulo $W_iD$ ($W_i=A_iW$), contributing main term
+$(\vartheta(I_i')/\varphiD(W_i))\mathcal M_i$ with error bounded by $E(W_iD)$.
+
+\smallskip\noindent\emph{Step 2: Error terms.}
+Writing $u_j=d_jv_j$ in \eqref{eq:lambda-weight}, using $|F|\le1$, and noting
+that $\prod_{j=0}^{k-1}d_j/\varphiD(d_j)\le\sum_{m\le R}1/\varphiD(m)\le2V$
+(by \eqref{eq:phi-harmonic}) and $\Sigma_0(R)\le\sigma_0\log R+C_{\rm harm}<2V$
+(by Lemma~\ref{lem:G0} and \eqref{eq:window-hyp}), we obtain
+$|\lambda_{\mathbf d}|\le2V\cdot(2V)^k=2^{k+1}V^{k+1}<V^{k+3}$ (as
+$2^{64}<V^2$). Since the number of nonzero tuples $\mathbf d$ with
+$\prod_{j=0}^{k-1}d_j\le R$ is at most $\sum_{m\le R}d_k(m)\le R(1+\log R)^{k-1}\le RV^{k-1}$,
+the total rounding error in $S_0$ is at most
+$(RV^{k-1}\cdot V^{k+3})^2<R^2V^{4k+6}\le XV^{-100}$ (using
+$R^2=X^{498/1000}$ and \eqref{eq:elem-scales}). For each fixed square-free $D$,
+each prime $p\mid D$ can be assigned to one of the $k$ coordinates in one of
+three patterns ($p\mid d_j$ only, $p\mid e_j$ only, or $p\mid\gcd(d_j,e_j)$),
+so at most $(3k)^{\omega(D)}$ prime-compatible pairs $(\mathbf d,\mathbf e)$
+share least common multiple~$D$. Multiplying \eqref{eq:weighted-BV} by
+$|\lambda_{\mathbf d}\lambda_{\mathbf e}|\le V^{2k+6}$ therefore yields
 \[
  \left|S_0-\frac{\eta X}{W}\mathcal M_0\right|\le XV^{-100},
  \qquad
- \left|S_i-\frac{\vartheta(I_i')}{\varphiD(B_i)}\mathcal M_i\right|
- \le\frac{XV^{-100}}{\varphiD(B_i)}.
+ \left|S_i-\frac{\vartheta(I_i')}{\varphiD(W_i)}\mathcal M_i\right|
+ \le\frac{XV^{-100}}{\varphiD(W_i)}.
 \]
 
-Now normalize by $U=\eta XB_R^k/W$. Both error terms above become at most
-$10^{-8}I(F)$ after dividing by $U$ (and by $VU$ for $S_i$). Because
-$\varphiD(B_i)=A_i\varphiD(W)$, we have the exact identity
+\smallskip\noindent\emph{Step 3: Main-term comparison.}
+Normalize by $\mathcal N_0=\eta X\widetilde L_R^k/W$. Both error terms above
+become at most $10^{-8}I(F)$ after dividing by $\mathcal N_0$ (and by
+$V\mathcal N_0$ for $S_i$). Because $\varphiD(W_i)=A_i\varphiD(W)$, we have the
+exact identity
 \[
- \frac{A_iWB_R}{V\varphiD(B_i)}=\alpha\left(1-\frac1P\right)
+ \frac{A_iW\widetilde L_R}{V\varphiD(W_i)}=\alpha\left(1-\frac1P\right)
  \ge\alpha\left(1-\frac1w\right),
 \]
 with factor~$1$ if $P=1$. Applying Lemma~\ref{lem:diag-stieltjes},
 \eqref{eq:theta-interval}, and $M(F)>201/50$ from
 Proposition~\ref{prop:poly-cert}, we obtain
 \[
- \frac{S_0}{UI(F)}\le 1+10^{-6}+10^{-8},
+ \frac{S_0}{\mathcal N_0I(F)}\le 1+10^{-6}+10^{-8},
 \]
 whereas
 \begin{align*}
- \frac{\sum_{i=0}^{k-1}S_i}{VUI(F)}
+ \frac{\sum_{i=0}^{k-1}S_i}{V\mathcal N_0I(F)}
  &\ge\alpha\left(1-\frac1w\right)(1-10^{-7})
  \left(\frac{201}{50}-k\cdot10^{-6}\right)-10^{-8}\\
  &>(1+10^{-7})(1+10^{-6}+10^{-8}).
@@ -1218,71 +1406,72 @@ divisibility law $c_j-c_i\mid c_i$ ($0\le i<j<k$) needed in
 \eqref{eq:overview-b}--\eqref{eq:overview-div}, with explicit bit-length bounds
 on $K=\lcm(c_0,\dots,c_{k-1})$.
 
-Fix $k=63$, and put $E_k=\binom{k}{2}$, $D_E=\binom{E_k}{2}$, and
-$A=\lcm(1,\ldots,E_k)$. Suppose we are given strictly increasing integer
-targets $q_0<q_1<\cdots<q_{k-1}$ in $[1,2^H]$ (or $q_i=i$ for $0\le i<k$). For
-each edge $h=(i,j)$ with $i<j$, write $l_h=q_j-q_i$. Given strictly increasing
-nonnegative offsets $b_i$ and a large scaling parameter $T>10^6\max_i b_i$, set
+Fix $k=63$, and suppose we are given strictly increasing integer targets
+$q_0<q_1<\cdots<q_{k-1}$ in $[1,2^H]$ (or $q_i=i$ for $0\le i<k$), with gaps
+$l_{ij}=q_j-q_i$ for each edge $e=(i,j)$ ($0\le i<j<k$). Given strictly
+increasing nonnegative integer offsets $b_i$ and a scaling integer
+$T>10^6\max_i b_i$, set
 \[
- v_h=b_j-b_i,\qquad z_i=Tq_i+b_i,\qquad \Delta_h=Tl_h+v_h,
- \qquad G_\Delta=\lcm_h\Delta_h.
+ z_i=Tq_i+b_i,\qquad \Delta_{ij}=z_j-z_i=Tl_{ij}+(b_j-b_i),
+ \qquad \Gamma_\Delta=\lcm_{0\le i<j<k}\Delta_{ij}.
 \]
 If the \emph{second CRT system}
 \begin{equation}\label{eq:second-crt}
  t\equiv -z_i\pmod{\Delta_{ij}} \qquad (0\le i<j<k)
 \end{equation}
-admits a solution $t\in[0,G_\Delta)$, then setting
+admits a solution $t\in[0,\Gamma_\Delta)$, then setting
 \begin{equation}\label{eq:template-c}
- c_i=G_\Delta+t+z_i \qquad (0\le i<k)
+ c_i=\Gamma_\Delta+t+z_i \qquad (0\le i<k)
 \end{equation}
 immediately gives $c_j-c_i=\Delta_{ij}\mid c_i$ (and hence $\Delta_{ij}\mid c_j$)
 for all $i<j$, together with the size bounds
 \begin{equation}\label{eq:template-size}
- 0<\frac{\Delta_h}{T}-l_h<10^{-6},\qquad
- C^*:=\max_i c_i<2G_\Delta+\max_i z_i,\qquad K\le(C^*)^k.
+ 0<\frac{\Delta_{ij}}{T}-l_{ij}<10^{-6},\qquad
+ C^*:=\max_i c_i<2\Gamma_\Delta+\max_i z_i,\qquad K\le(C^*)^k.
 \end{equation}
 
 The construction therefore reduces to choosing the offsets $b_i$ and the
 scaling parameter $T$ (via a first CRT) so that \eqref{eq:second-crt} is
-compatible at every prime~$p$ while keeping $\lg K$ small. Two edge differences
-$\Delta_h=Tl_h+v_h$ and $\Delta_g=Tl_g+v_g$ can both vanish modulo~$p$ only if
-$p$ divides their $2\times2$ slope determinant $l_hv_g-l_gv_h$. If the offsets
-$b_i$ are chosen so that all $\binom{k}{2}$ secant slopes $v_h/l_h$ are
-distinct, then every determinant $l_hv_g-l_gv_h$ is nonzero. For every prime
-$p>E_k$ dividing one of these determinants, the first CRT selects $T\pmod p$
-outside the at most $E_k<p$ forbidden roots $Tl_h+v_h\equiv0\pmod p$. For the
-remaining small and gap-dividing primes, $p$-adic congruence conditions built
-into $b_i$ guarantee that $t=0$ satisfies \eqref{eq:second-crt} locally.
+compatible at every prime~$p$ while keeping $\lg K$ small. Writing
+$v_e=b_j-b_i$ and $l_e=l_{ij}$ for an edge $e=(i,j)$, two edge differences
+$\Delta_e=Tl_e+v_e$ and $\Delta_{e'}=Tl_{e'}+v_{e'}$ can both vanish modulo~$p$
+only if $p$ divides their $2\times2$ slope determinant
+$l_ev_{e'}-l_{e'}v_e$. If the offsets $b_i$ are chosen so that all
+$E_k:=\binom{k}{2}=1953$ secant slopes $v_e/l_e$ are distinct, then every
+determinant $l_ev_{e'}-l_{e'}v_e$ is nonzero. For every prime $p>E_k$ dividing
+one of these determinants, the first CRT selects $T\pmod p$ outside the at most
+$E_k<p$ forbidden roots $Tl_e+v_e\equiv0\pmod p$. For the remaining small and
+gap-dividing primes, $p$-adic congruence conditions built into $b_i$ guarantee
+that $t=0$ satisfies \eqref{eq:second-crt} locally.
 
 \begin{proposition}[Compressed quadratic-CRT divisibility templates]\label{prop:compressed-crt}
-Let $k=63$ and let $1\le q_0<\cdots<q_{k-1}\le2^H$ (or $q_i=i$ for $0\le i<k$).
-Define the pairwise coprime moduli
-\[
- L=\prod_{p\le k}p^{1+\lfloor(k-1)/(p-1)\rfloor},\quad
- M_0=\prod_{\substack{k<p\le E_k\\p\nmid\prod_h l_h}}p,\quad
- M_1=\prod_{\substack{p>k\\p\mid\prod_h l_h}}p,\quad D=LM_1.
-\]
-Then there exist strictly increasing nonnegative integer offsets
-$b_0<\cdots<b_{k-1}$, a scaling integer $T>10^6\max_i b_i$, and positive
-integers $c_0<\cdots<c_{k-1}$ given by \eqref{eq:template-c} satisfying
-$c_j-c_i\mid c_i$ for all $i<j$ and \eqref{eq:template-size}, such that
-whenever $M_1\le2^{aH}$,
+Let $k=63$, $E_k=\binom{k}{2}=1953$, and $N_{\rm pair}=\binom{E_k}{2}$, and let
+$1\le q_0<\cdots<q_{k-1}\le2^H$ (or $q_i=i$ for $0\le i<k$). Write
+$N_{\rm gap}=\prod_{p>k,\,p\mid\prod_e l_e}p$ for the square-free product of
+all primes $p>k$ dividing some target gap $l_e$. Then there exist strictly
+increasing nonnegative integer offsets $b_0<\cdots<b_{k-1}$, a scaling integer
+$T>10^6\max_i b_i$, and positive integers $c_0<\cdots<c_{k-1}$ given by
+\eqref{eq:template-c} satisfying $c_j-c_i\mid c_i$ for all $i<j$ and
+\eqref{eq:template-size}, such that whenever $N_{\rm gap}\le2^{\gamma_{\rm gap}H}$,
 \begin{equation}\label{eq:compressed-bound}
- \lg K<kE_k\{a+1+D_E(a+5)\}H
- +k\{E_k[u_A+u_L+D_E(u_L+5)+31]+2\},
+ \begin{aligned}
+ \lg K&<kE_k\{\gamma_{\rm gap}+1+N_{\rm pair}(\gamma_{\rm gap}+5)\}H\\
+ &\qquad+k\{E_k[u_{\rm edge}+u_{\rm sm}+N_{\rm pair}(u_{\rm sm}+5)+31]+2\},
+ \end{aligned}
 \end{equation}
-where $u_A=\operatorname{bitlength}(A)=2812$ and
-$u_L=\operatorname{bitlength}(L)=383$. In particular, with the explicit
-constants $D_{\rm all},D_{\rm geo},B,K_0$ tabulated in
+where $u_{\rm edge}=2812$ is the bit-length of $\lcm(1,\ldots,E_k)$ and
+$u_{\rm sm}=383$ is the bit-length of
+$\prod_{p\le k}p^{1+\lfloor(k-1)/(p-1)\rfloor}$. In particular, with the
+explicit constants $D_{\rm all},D_{\rm geo},B_{\rm crt},K_0$ tabulated in
 Appendix~\ref{app:constants}:
 \begin{enumerate}
-\item For arbitrary integer targets in $[1,2^H]$, $\lg K<D_{\rm all}H+B$.
-\item For geometric targets $q_i=2^{e_i}$ with $0\le e_0<\cdots<e_{k-1}\le H$,
+\item For arbitrary integer targets in $[1,2^H]$, $\lg K<D_{\rm all}H+B_{\rm crt}$.
+\item For geometric targets $q_i=2^{\xi_i}$ with $0\le \xi_0<\cdots<\xi_{k-1}\le H$,
 \begin{equation}\label{eq:geometric-bound}
- \lg K<D_{\rm geo}H+B.
+ \lg K<D_{\rm geo}H+B_{\rm crt}.
 \end{equation}
 \item For the equispaced targets $q_i=i$ ($0\le i<k$), we have
-$u_{\det}=417$, $u_T=794858416$, $u_c=1552358500121$, and
+$\lg C^*<u_c:=1552358500121$ and
 \begin{equation}\label{eq:equispaced-bound}
  \lg K<ku_c=K_0.
 \end{equation}
@@ -1290,102 +1479,128 @@ $u_{\det}=417$, $u_T=794858416$, $u_c=1552358500121$, and
 \end{proposition}
 
 \begin{proof}
-We first assign $p$-adic congruence tags to the offsets $b_i$ for primes
-dividing $D=LM_1$ and add a cubic perturbation to separate all $\binom{k}{2}$
-secant slopes. For each prime $p\le k$, write $i=u_i(p)(p-1)+v_i(p)$ with
-$0\le v_i(p)<p-1$, and assign to vertex~$i$ the tag $p^{u_i(p)}(v_i(p)+1)$
-modulo $p^{1+\lfloor(k-1)/(p-1)\rfloor}$. For each prime $p\mid M_1$, assign
-vertex~$i$ the tag $i+1\pmod p$. Since $(M_0,D)=1$, the Chinese Remainder
-Theorem yields a unique $r_i\in[0,D)$ such that $q_i+M_0r_i$ matches the
-prescribed tag modulo each prime-power factor of~$D$. Let $Q_b$ bound all
+\emph{Step 1: Congruence tags and slope separation.}
+Set $A_{\rm edge}=\lcm(1,\ldots,E_k)$ and decompose the primes up to $E_k$
+together with the gap primes into three pairwise coprime moduli:
+\[
+ L_{\rm sm}=\prod_{p\le k}p^{1+\lfloor(k-1)/(p-1)\rfloor},\qquad
+ N_{\rm mid}=\prod_{\substack{k<p\le E_k\\p\nmid\prod_e l_e}}p,\qquad
+ N_{\rm gap}=\prod_{\substack{p>k\\p\mid\prod_e l_e}}p,
+\]
+and put $N_{\rm tag}=L_{\rm sm}N_{\rm gap}$. For each prime $p\le k$, write
+$i=u_i(p)(p-1)+v_i(p)$ with $0\le v_i(p)<p-1$, and assign to vertex~$i$ the tag
+$p^{u_i(p)}(v_i(p)+1)$ modulo $p^{1+\lfloor(k-1)/(p-1)\rfloor}$. For each prime
+$p\mid N_{\rm gap}$, assign vertex~$i$ the tag $i+1\pmod p$. Since
+$(N_{\rm mid},N_{\rm tag})=1$, the Chinese Remainder Theorem yields a unique
+$r_i\in[0,N_{\rm tag})$ such that $q_i+N_{\rm mid}r_i$ matches the prescribed
+tag modulo each prime-power factor of~$N_{\rm tag}$. Let $q_{\max}$ bound all
 targets $q_i$, and set
 \[
- f(q)=4(4Q_b^2q^2+q^3),\qquad
- \widetilde b_i=r_i+Df(q_i),\qquad
- b_i=q_i+M_0\widetilde b_i.
+ \Phi_{\rm cub}(q)=4(4q_{\max}^2q^2+q^3),\qquad
+ \widetilde b_i=r_i+N_{\rm tag}\Phi_{\rm cub}(q_i),\qquad
+ b_i=q_i+N_{\rm mid}\widetilde b_i.
 \]
 
-For any edge $x<y$, the secant slope of $f$ is
+For any edge $x<y$, the secant slope of $\Phi_{\rm cub}$ is
 \[
- \frac{f(y)-f(x)}{y-x}=4\bigl(4Q_b^2(x+y)+x^2+xy+y^2\bigr).
+ \frac{\Phi_{\rm cub}(y)-\Phi_{\rm cub}(x)}{y-x}
+ =4\bigl(4q_{\max}^2(x+y)+x^2+xy+y^2\bigr).
 \]
 If two distinct edges have different endpoint sums $x+y$, the leading term
-$4Q_b^2(x+y)$ separates them by at least $4Q_b^2$, whereas $x^2+xy+y^2$ varies
-by at most $3Q_b^2$. If their endpoint sums agree, their endpoint products $xy$
-must differ, and $x^2+xy+y^2=(x+y)^2-xy$ separates them by at least~$1$. Thus
-the secant slopes of $f$ are strictly distinct and separated by at least~$4$.
-Dividing $b_j-b_i$ by $M_0D(q_j-q_i)$ shifts each slope by
-$1/(M_0D)+(r_j-r_i)/(D(q_j-q_i))$, whose difference between any two edges has
-magnitude strictly less than~$2$. Hence the offsets $b_i$ are strictly
-increasing and all edge slopes $v_h/l_h$ are distinct.
+$4q_{\max}^2(x+y)$ separates them by at least $4q_{\max}^2$, whereas
+$x^2+xy+y^2$ varies by at most $3q_{\max}^2$. If their endpoint sums agree,
+their endpoint products $xy$ must differ, and $x^2+xy+y^2=(x+y)^2-xy$ separates
+them by at least~$1$. Thus the secant slopes of $\Phi_{\rm cub}$ are strictly
+distinct and separated by at least~$4$. Dividing $b_j-b_i$ by
+$N_{\rm mid}N_{\rm tag}(q_j-q_i)$ shifts each slope by
+$1/(N_{\rm mid}N_{\rm tag})+(r_j-r_i)/(N_{\rm tag}(q_j-q_i))$, whose difference
+between any two edges has magnitude strictly less than~$2$. Hence the offsets
+$b_i$ are strictly increasing and all edge slopes $v_e/l_e$ are distinct.
 
-We next construct $T$ via a first CRT and verify the local compatibility of
-\eqref{eq:second-crt}. Write $\widetilde v_h=\widetilde b_j-\widetilde b_i$ for
-each edge $h=(i,j)$, so that $v_h=l_h+M_0\widetilde v_h$. For any two edges
-$h,g$, the $2\times2$ slope determinant factors as
+\smallskip\noindent\emph{Step 2: First CRT for $T$ and local compatibility.}
+Write $\widetilde v_e=\widetilde b_j-\widetilde b_i$ for each edge $e=(i,j)$,
+so that $v_e=l_e+N_{\rm mid}\widetilde v_e$. For any two edges $e,e'$, the
+$2\times2$ slope determinant factors as
 \[
- l_hv_g-l_gv_h=M_0\bigl(l_h\widetilde v_g-l_g\widetilde v_h\bigr),
+ l_ev_{e'}-l_{e'}v_e=N_{\rm mid}\bigl(l_e\widetilde v_{e'}-l_{e'}\widetilde v_e\bigr),
 \]
-and we call $l_h\widetilde v_g-l_g\widetilde v_h$ the \emph{reduced edge
-determinant} (which is nonzero since the edge slopes $v_h/l_h$ are distinct).
-Require $M_0D\mid T$. Every prime $p\nmid M_0D$ dividing a slope determinant
-$l_hv_g-l_gv_h$ divides the corresponding reduced edge determinant; moreover,
-$p>E_k$ (since all primes $\le E_k$ divide $LM_0M_1=M_0D$) and $p\nmid l_h$ for
-all edges $h$. We may therefore choose $T\pmod p$ outside the at most $E_k<p$
-roots of $Tl_h+v_h\equiv0\pmod p$, and take $T$ to be the smallest such
+and we call $l_e\widetilde v_{e'}-l_{e'}\widetilde v_e$ the \emph{reduced edge
+determinant} (which is nonzero since the edge slopes $v_e/l_e$ are distinct).
+Require $N_{\rm mid}N_{\rm tag}\mid T$. Every prime $p\nmid N_{\rm mid}N_{\rm tag}$
+dividing a slope determinant $l_ev_{e'}-l_{e'}v_e$ divides the corresponding
+reduced edge determinant; moreover, $p>E_k$ (since all primes $\le E_k$ divide
+$L_{\rm sm}N_{\rm mid}N_{\rm gap}=N_{\rm mid}N_{\rm tag}$) and $p\nmid l_e$ for
+all edges $e$. We may therefore choose $T\pmod p$ outside the at most $E_k<p$
+roots of $Tl_e+v_e\equiv0\pmod p$, and take $T$ to be the smallest such
 solution exceeding $10^6\max_i b_i$.
 
 To verify that \eqref{eq:second-crt} is locally compatible at every prime~$p$,
-we consider four cases. If $p\mid M_0$, then $p\mid T$ and $b_i\equiv q_i\pmod p$,
-so $\Delta_{ij}\equiv l_{ij}\not\equiv0\pmod p$ and $p\nmid G_\Delta$. If
-$p\mid M_1$, then $p\mid T$ while $b_i\equiv i+1\pmod p$, so
-$\Delta_{ij}=Tl_{ij}+(b_j-b_i)\equiv j-i\not\equiv0\pmod p$ (since $p>k$) and
-again $p\nmid G_\Delta$.
-
-If $p\le k$, then $p^{1+\lfloor(k-1)/(p-1)\rfloor}\mid T$ implies
-$v_p(z_i)=v_p(b_i)=u_i(p)$; for any edge $i<j$, either $u_i(p)=u_j(p)$ with
-$v_i(p)<v_j(p)<p-1$ or $u_i(p)<u_j(p)$, and in both cases
-$v_p(b_j-b_i)=u_i(p)$, giving $v_p(z_i)=v_p(\Delta_{ij})=u_i(p)$ so that $t=0$
-solves every prime-power congruence at~$p$. Finally, if $p\nmid M_0D$, then $p$
-cannot divide two distinct edge differences $\Delta_h,\Delta_g$ (else it would
+we consider four cases. If $p\mid N_{\rm mid}$, then $p\mid T$ and
+$b_i\equiv q_i\pmod p$, so $\Delta_{ij}\equiv l_{ij}\not\equiv0\pmod p$ and
+$p\nmid\Gamma_\Delta$. If $p\mid N_{\rm gap}$, then $p\mid T$ while
+$b_i\equiv i+1\pmod p$, so $\Delta_{ij}=Tl_{ij}+(b_j-b_i)\equiv j-i\not\equiv0\pmod p$
+(since $p>k$) and again $p\nmid\Gamma_\Delta$. If $p\le k$, then
+$p^{1+\lfloor(k-1)/(p-1)\rfloor}\mid T$ implies $v_p(z_i)=v_p(b_i)=u_i(p)$; for
+any edge $i<j$, either $u_i(p)=u_j(p)$ with $v_i(p)<v_j(p)<p-1$ or
+$u_i(p)<u_j(p)$, and in both cases $v_p(b_j-b_i)=u_i(p)$, giving
+$v_p(z_i)=v_p(\Delta_{ij})=u_i(p)$ so that $t=0$ solves every prime-power
+congruence at~$p$. Finally, if $p\nmid N_{\rm mid}N_{\rm tag}$, then $p$ cannot
+divide two distinct edge differences $\Delta_e,\Delta_{e'}$ (else it would
 divide their nonzero determinant, contradicting the choice of $T$), so $p$
-divides at most one $\Delta_h$, whose congruence is trivially solvable. Hence
-\eqref{eq:second-crt} admits a unique solution $t\in[0,G_\Delta)$.
+divides at most one $\Delta_e$, whose congruence is trivially solvable. Hence
+\eqref{eq:second-crt} admits a unique solution $t\in[0,\Gamma_\Delta)$.
 
-It remains to bound the bit-lengths. Whenever $M_1\le2^{aH}$, routine
-bit-length bookkeeping gives
+\smallskip\noindent\emph{Step 3: Bit-length bounds.}
+Suppose $N_{\rm gap}\le2^{\gamma_{\rm gap}H}$ and take $q_{\max}=2^H$. Since
+$\Phi_{\rm cub}(q_i)\le20q_{\max}^4$ and
+$r_i<N_{\rm tag}=L_{\rm sm}N_{\rm gap}<2^{u_{\rm sm}+\gamma_{\rm gap}H}$, we have
+$\widetilde b_i<N_{\rm tag}(1+20q_{\max}^4)
+<2^{u_{\rm sm}+\gamma_{\rm gap}H}\cdot2^{4H+5}=2^{u_{\widetilde b}}$.
+Because all $l_e<2^H$ and $\widetilde v_e<2^{u_{\widetilde b}}$ are positive,
+each reduced edge determinant satisfies
+$|l_e\widetilde v_{e'}-l_{e'}\widetilde v_e|<2^{H+u_{\widetilde b}}=2^{u_{\det}}$.
+Noting that $N_{\rm mid}\mid A_{\rm edge}<2^{u_{\rm edge}}$ and that the
+product of all $N_{\rm pair}$ reduced edge determinants is strictly below
+$2^{N_{\rm pair}u_{\det}}$, the first-CRT modulus is below
+$2^{u_{\rm edge}+\gamma_{\rm gap}H+u_{\rm sm}+N_{\rm pair}u_{\det}}$, and
+shifting above $10^6\max_i b_i$ adds fewer than $30$ bits. Finally,
+$z_i=Tq_i+b_i<T(2^H+1)<2^{u_T+H+1}$. Thus the four bit-length bounds
 \begin{align*}
- u_{\widetilde b}&=(a+4)H+u_L+5,&
+ u_{\widetilde b}&=(\gamma_{\rm gap}+4)H+u_{\rm sm}+5,&
  u_{\det}&=H+u_{\widetilde b},\\
- u_T&=u_A+aH+u_L+D_Eu_{\det}+30,&
- u_z&=u_T+H+1,
+ u_T&=u_{\rm edge}+\gamma_{\rm gap}H+u_{\rm sm}+N_{\rm pair}u_{\det}+30,&
+ u_z&=u_T+H+1
 \end{align*}
-and since $G_\Delta\le\prod_h\Delta_h$, \eqref{eq:template-size} implies
-\eqref{eq:compressed-bound}.
+hold, and since $\Gamma_\Delta\le\prod_e\Delta_e$, \eqref{eq:template-size}
+implies \eqref{eq:compressed-bound}.
 \begin{enumerate}
 \item For arbitrary targets in $[1,2^H]$, each of the $E_k$ gaps satisfies
-$l_h<2^H$, so $M_1\le\prod_h l_h\le2^{E_kH}$, giving $a=E_k$ and bound~(1).
-\item For geometric targets $q_i=2^{e_i}$, the odd prime factors of
-$l_{ij}=2^{e_j}-2^{e_i}$ divide $2^{e_j-e_i}-1$. Writing
-$e_j-e_i=\sum_{m=i+1}^j(e_m-e_{m-1})$, each consecutive gap $e_m-e_{m-1}$
-appears in exactly $m(k-m)\le\lfloor k^2/4\rfloor$ edges $(i,j)$, whence
+$l_e<2^H$, so $N_{\rm gap}\le\prod_e l_e\le2^{E_kH}$, giving
+$\gamma_{\rm gap}=E_k$ and bound~(1).
+\item For geometric targets $q_i=2^{\xi_i}$, the odd prime factors of
+$l_{ij}=2^{\xi_j}-2^{\xi_i}$ divide $2^{\xi_j-\xi_i}-1$. Writing
+$\xi_j-\xi_i=\sum_{m=i+1}^j(\xi_m-\xi_{m-1})$, each consecutive gap
+$\xi_m-\xi_{m-1}$ appears in exactly $m(k-m)\le\lfloor k^2/4\rfloor$ edges
+$(i,j)$, whence
 \[
- M_1\le 2^{\sum_{m=1}^{k-1}m(k-m)(e_m-e_{m-1})}
+ N_{\rm gap}\le 2^{\sum_{m=1}^{k-1}m(k-m)(\xi_m-\xi_{m-1})}
  \le 2^{\lfloor k^2/4\rfloor H}.
 \]
-Setting $a=\lfloor k^2/4\rfloor=992$ gives \eqref{eq:geometric-bound}.
-\item For $q_i=i$, every gap is at most $k-1$, so $M_1=1$,
-$M_0=\prod_{k<p\le E_k}p$, and (taking $Q_b=k$) $\widetilde b_i<L(f(k-1)+1)$, yielding the exact
-bit-length bounds in \eqref{eq:equispaced-bound}. \qedhere
+Setting $\gamma_{\rm gap}=\lfloor k^2/4\rfloor=992$ gives \eqref{eq:geometric-bound}.
+\item For $q_i=i$, every gap is at most $k-1$, so $N_{\rm gap}=1$,
+$N_{\rm mid}=\prod_{k<p\le E_k}p$, and (taking $q_{\max}=k$)
+$\widetilde b_i<L_{\rm sm}(\Phi_{\rm cub}(k-1)+1)$, giving
+$u_{\det}=417$, $u_T=794858416$, $u_c=1552358500121$, and
+\eqref{eq:equispaced-bound}. \qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}[Comparison with exponential offsets]\label{rem:exp-offsets}
-A conceptually even simpler choice of offsets is $b_i=B_H^i$ with a large
-exponential base $B_H=2^{H+2}A\lcm_h l_h$, for which slope separation is
-immediate by base-$B_H$ dominance. We record this simpler construction in
-Appendix~\ref{app:constants} (Proposition~\ref{prop:large-base-crt}) for
-comparison; the quadratic-CRT compression in
+A conceptually even simpler choice of offsets is $b_i=\beta_H^i$ with a large
+exponential base $\beta_H=2^{H+2}A_{\rm edge}\lcm_e l_e$, for which slope
+separation is immediate by base-$\beta_H$ dominance. We record this simpler
+construction in Appendix~\ref{app:constants} (Proposition~\ref{prop:large-base-crt})
+for comparison; the quadratic-CRT compression in
 Proposition~\ref{prop:compressed-crt} reduces the geometric bit-length slope
 from $D_{\rm pow}\approx2.84\times10^{16}$ to
 $D_{\rm geo}\approx2.34\times10^{14}$, cutting the double-exponential exponent
@@ -1454,55 +1669,55 @@ $\#(\Bcal\cap[S-H(S),S])\le314$.
 
 \begin{proof}
 Write $u=\lg S$ and $H=H(S)=\lfloor u/G\rfloor$, where $G=40D_{\rm geo}$ and
-$C_1=5kG$. Set $U=D_{\rm geo}H+B$. Direct exact integer checks (verified in the
-accompanying script) give
+$C_1=5kG$. Set $u_K=D_{\rm geo}H+B_{\rm crt}$. Since $u\ge C_1=5kG>2.9\times10^{18}$
+and $20(B_{\rm crt}+2w)<2\times10^{15}<C_1/2-2\le u/2-2$, we have
 \begin{equation}\label{eq:window-constants}
- H\ge5k,\qquad U\le \frac{u}{40}+B,\qquad
- 20(U+2w)\le u-2,\qquad u\ge32.
+ H\ge5k,\qquad u_K\le \frac{u}{40}+B_{\rm crt},\qquad
+ 20(u_K+2w)\le u-2,\qquad u\ge32.
 \end{equation}
 
 Suppose for contradiction that $[S-H,S]$ contains at least $5k=315$ bad
 exponents from $\Bcal$. By the pigeonhole principle, some residue class
-modulo~$5$ contains at least $k$ of them, say $h_1<h_2<\cdots<h_k$, so that
-$h_{m+1}-h_m\ge5$ for each~$m$. Reversing their order and defining the
-geometric targets $q_j=2^{S-h_{k-j}}$ ($0\le j<k$) ensures $q_i\le q_j/32$
+modulo~$5$ contains at least $k$ of them, say $t_1<t_2<\cdots<t_k$, so that
+$t_{m+1}-t_m\ge5$ for each~$m$. Reversing their order and defining the
+geometric targets $q_j=2^{S-t_{k-j}}$ ($0\le j<k$) ensures $q_i\le q_j/32$
 whenever $i<j$, and Proposition~\ref{prop:compressed-crt}\,(2) produces a
-divisibility template $c_0<\cdots<c_{k-1}$ with $\lg K<U$.
+divisibility template $c_0<\cdots<c_{k-1}$ with $\lg K<u_K$.
 
 Now aim the sieve window at scale $2^S$ by setting
 \[
  X=\frac78\frac{T}{K}2^S, \qquad V=\log X.
 \]
-Using $T\ge1$ and \eqref{eq:window-constants}, we have $\lg X>S-1-U\ge S/2$,
+Using $T\ge1$ and \eqref{eq:window-constants}, we have $\lg X>S-1-u_K\ge S/2$,
 whence $V>S/4$, $\lg V>u-2$, and $\log V>10^{12}$. By \eqref{eq:W-N0} and the
 primorial bound $\lg\prod_{p\le w}p<2w$,
 \[
- \lg\max\{8K,KW,W^2,N_0\}<2(U+2w)\le\frac{u-2}{10}<\frac1{10}\lg V.
+ \lg\max\{8K,KW,W^2,N_0\}<2(u_K+2w)\le\frac{u-2}{10}<\frac1{10}\lg V.
 \]
 Thus \eqref{eq:window-hyp} holds, and Proposition~\ref{prop:sieve-window}
 yields an integer $r\in(X,(1+\eta)X]$ with $W\mid r$ and a prime pair
 $p_i=L_i(r)$, $p_j=L_j(r)$ on some edge $i<j$. Moreover, $C^*\le K$ and
 \[
  \lg(J_0J_0!)\le(J_0+1)\lg J_0
- <2^{U+3}(U+2)<2^{u-1}<\lg X,
+ <2^{u_K+3}(u_K+2)<2^{u-1}<\lg X,
 \]
-so $p_i,p_j>X>J_0J_0!$. We also note $C^*/(T2^S)<2^{U-S}\le2^{-14}<\eta$ and
-$h_1\ge S-H\ge14$.
+so $p_i,p_j>X>J_0J_0!$. We also note $C^*/(T2^S)<2^{u_K-S}\le2^{-14}<\eta$ and
+$t_1\ge S-H\ge14$.
 
-Put $h^*=h_{k-j}$, so $2^S/q_j=2^{h^*}$. Because the modulo-$5$ separation
+Put $t^*=t_{k-j}$, so $2^S/q_j=2^{t^*}$. Because the modulo-$5$ separation
 forces $(31/32)q_j\le l_{ij}<q_j$ and \eqref{eq:template-size} places
 $\Delta_{ij}/T\in(l_{ij},l_{ij}+10^{-6})$, the formula \eqref{eq:b-values}
 gives
 \begin{equation}\label{eq:b-scale}
  \frac{175}{212}<\frac{7/8}{1+10^{-6}}
- <\frac{b}{2^{h^*}}
+ <\frac{b}{2^{t^*}}
  <\frac{(7/8)(1+\eta)+\eta}{31/32}<\frac{46}{47}.
 \end{equation}
-Since $h^*\ge14$, this implies $b>10^4$, $b+1\le 2^{h^*}$, and
-$2^{h^*+1}\le\e b<\lceil\e(b+1)\rceil$. By
+Since $t^*\ge14$, this implies $b>10^4$, $b+1\le 2^{t^*}$, and
+$2^{t^*+1}\le\e b<\lceil\e(b+1)\rceil$. By
 Lemma~\ref{lem:continuous-exclusion}, the entire dyadic block
-$[2^{h^*},2^{h^*+1})\cap\mathbb Z$ lies in $\Ecal$, contradicting
-$h^*\in\Bcal$. Hence $\#(\Bcal\cap[S-H(S),S])\le5k-1=314$.
+$[2^{t^*},2^{t^*+1})\cap\mathbb Z$ lies in $\Ecal$, contradicting
+$t^*\in\Bcal$. Hence $\#(\Bcal\cap[S-H(S),S])\le5k-1=314$.
 \end{proof}
 
 \subsection{Proofs of Theorems~\ref{thm:log-density} and~\ref{thm:positive-density}}
@@ -1540,17 +1755,17 @@ an excluded interval $[b+1,\lceil\e(b+1)\rceil]\subseteq\Ecal\cap[1,Z]$
 containing more than $(\e-1)b>(\e-1)Z/169$ integers, so the natural proportion
 of $\Ecal$ in $[1,Z]$ exceeds $(\e-1)/169>1/99$.
 
-For the harmonic weight, let $j=\lfloor\log(Z/Y_0)/\log169\rfloor$ and apply
-\eqref{eq:long-interval} to each of the $j$ disjoint windows
-$[169^hY_0,169^{h+1}Y_0)$ ($0\le h<j$). Each excluded interval contributes harmonic weight at least
+For the harmonic weight, let $N_Z=\lfloor\log(Z/Y_0)/\log169\rfloor$ and apply
+\eqref{eq:long-interval} to each of the $N_Z$ disjoint windows
+$[169^mY_0,169^{m+1}Y_0)$ ($0\le m<N_Z$). Each excluded interval contributes harmonic weight at least
 \[
- \sum_{m=b+1}^{\lceil\e(b+1)\rceil}\frac1m
+ \sum_{d=b+1}^{\lceil\e(b+1)\rceil}\frac1d
  >\log\frac{\lceil\e(b+1)\rceil+1}{b+1}>1,
 \]
-whence summing over $0\le h<j$ yields
+whence summing over $0\le m<N_Z$ yields
 \[
  \frac1{\log Z}\sum_{\substack{1\le M\le Z\\M\in\Ecal}}\frac1M
- \ge\frac{j}{\log Z}
+ \ge\frac{N_Z}{\log Z}
  >\frac1{\log169}\left(1-\frac{\log Y_0}{\log Z}-\frac{\log169}{\log Z}\right).
 \]
 Sending $Z\to\infty$ shows that the lower logarithmic density of $\Ecal$ is at
@@ -1561,13 +1776,13 @@ completing the proof.
 
 \begin{proof}[Proof of Theorem~\ref{thm:log-density}]
 The window bound \eqref{eq:window-bad} is Proposition~\ref{prop:bad-window}.
-Now let $S\ge S_1$ be real, set $L_S=\lfloor\lg S/(2G)\rfloor$, and partition
+Now let $S\ge S_1$ be real, set $H_S=\lfloor\lg S/(2G)\rfloor$, and partition
 the integers in $[\lceil\max(S_1,\sqrt S)\rceil,\lfloor S\rfloor]$ from right
-to left into consecutive blocks $\{s-L_S,\dots,s\}$ of $L_S+1$ integers
+to left into consecutive blocks $\{S'-H_S,\dots,S'\}$ of $H_S+1$ integers
 (truncating the leftmost block if needed). There are at most
-$\lfloor S\rfloor/(L_S+1)+1\le 2GS/\lg S+1$ blocks. Each block has integer
-right endpoint $s\ge\max(S_1,\sqrt S)$, so $\lg s\ge\frac12\lg S$ and hence
-$L_S\le H(s)$; therefore the block lies inside $[s-H(s),s]$ and contains at
+$\lfloor S\rfloor/(H_S+1)+1\le 2GS/\lg S+1$ blocks. Each block has integer
+right endpoint $S'\ge\max(S_1,\sqrt S)$, so $\lg S'\ge\frac12\lg S$ and hence
+$H_S\le H(S')$; therefore the block lies inside $[S'-H(S'),S']$ and contains at
 most $314$ bad exponents by Proposition~\ref{prop:bad-window}. The initial
 range $[S_1,\lceil\max(S_1,\sqrt S)\rceil)$ contains at most $\sqrt S+1$
 integers. Since $\sqrt S+315\le S/\lg S$ for $\lg S\ge C_1$, summing over all
@@ -1675,7 +1890,7 @@ $\log K\ll\log H$ or a sieve mechanism allowing moduli $K$ polynomial in~$X$.
 \end{enumerate}
 \end{remark}
 
-\section{Computational verification and disclosures}
+\section{Computational verification and data availability}
 \label{sec:scope}
 
 All finite arithmetic computations in this paper are independently checked in
@@ -1688,29 +1903,20 @@ Appendix~\ref{app:coefficients}, the bit-length formulas of
 Propositions~\ref{prop:compressed-crt} and~\ref{prop:large-base-crt}, the local
 diagonalization coefficients in Table~\ref{tab:local-measure}, and every
 explicit numerical inequality in Sections~\ref{sec:poly}--\ref{sec:transfer}
-and Appendix~\ref{app:constants}. This computational check certifies all finite
-arithmetic assertions conditional on the analytic arguments proved in
-Sections~\ref{sec:poly}--\ref{sec:transfer} and the cited external
-theorems~\cite{AkbaryHambrook,Broadbent,McCurley,Bordignon}; it does not claim
-to machine-formalize the analytic proofs.
+and Appendix~\ref{app:constants}. As stated in Section~\ref{sec:intro}, this
+computational check certifies all finite arithmetic assertions conditional on
+the analytic arguments proved in Sections~\ref{sec:poly}--\ref{sec:transfer}
+and the cited external theorems~\cite{AkbaryHambrook,Broadbent,McCurley,Bordignon},
+without claiming to machine-formalize the analytic proofs.
 
-\subsection*{Disclosure of AI-assisted tools and data availability}
-Generative AI and AI-assisted tools (large language model reasoning and coding
-assistants) were used during the preparation of this manuscript to assist with
-algebraic bookkeeping, exposition drafting and readability restructuring,
-internal consistency checking, and authoring the standalone verification script
-\texttt{verify\_double\_exp\_density1.py}. All finite arithmetic identities,
-CRT constructions, explicit inequalities, and all $218$ rational coefficients
-in Appendix~\ref{app:coefficients} are independently verified by that
-deterministic zero-floating-point Python program, and the author reviewed all
-arguments, computations, and references and assumes full responsibility for the
-entire manuscript. The archived preprint and verification suite are publicly
-available on Zenodo
-(\href{https://doi.org/10.5281/zenodo.25078099}{doi:10.5281/zenodo.25078099},
-Concept DOI
-\href{https://doi.org/10.5281/zenodo.25003490}{10.5281/zenodo.25003490}) and on
-GitHub
-(\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}{github.com/Usernames686/erdos-287-\allowbreak asymptotic-\allowbreak preprint}).
+\subsection*{Data and code availability}
+The preprint series and its standalone verification script are publicly
+archived on Zenodo under persistent Concept DOI
+\href{https://doi.org/10.5281/zenodo.25003490}{doi:10.5281/\allowbreak zenodo.25003490}
+(which always resolves to the latest version; Version~1.3 is archived at
+\href{https://doi.org/10.5281/zenodo.25079899}{doi:10.5281/\allowbreak zenodo.25079899})
+and on GitHub
+(\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}{github.com/\allowbreak Usernames686/\allowbreak erdos-287-\allowbreak asymptotic-\allowbreak preprint}).
 
 \appendix
 
@@ -1738,7 +1944,7 @@ explicit template and threshold constants verified by
 Symbol & Role & Exact integer value\\
 \midrule
 $K_0$ & Equispaced template bit-length bound ($\lg K<K_0$) & $97798585507623$\\
-$B$ & Quadratic-CRT intercept term & $90997293124836$\\
+$B_{\rm crt}$ & Quadratic-CRT intercept term & $90997293124836$\\
 $D_{\rm geo}$ & Geometric quadratic-CRT slope & $233824620920751$\\
 $D_{\rm all}$ & Arbitrary-target quadratic-CRT slope & $459206226916542$\\
 $C_0$ & Positive-density threshold ($Y_0=2^{2^{C_0}}$) & $1995971710152462$\\
@@ -1769,30 +1975,31 @@ with $D_{\rm pow}$ and $B_{\rm pow}$ as in Table~\ref{tab:constants}.
 \end{proposition}
 
 \begin{proof}
-Set $B_H=2^{H+2}A\lcm_h l_h$ and $b_i=B_H^i$. For any edge $h=(i,j)$ ending
-at~$j$ and any edge $g$ with right endpoint $<j$,
+Set $\beta_H=2^{H+2}A_{\rm edge}\lcm_e l_e$ and $b_i=\beta_H^i$. For any edge
+$e=(i,j)$ ending at~$j$ and any edge $e'$ with right endpoint $<j$,
 \[
- \frac{v_h}{l_h}\ge\frac{B_H^{j-1}(B_H-1)}{2^H}>B_H^{j-1}>\frac{v_g}{l_g}.
+ \frac{v_e}{l_e}\ge\frac{\beta_H^{j-1}(\beta_H-1)}{2^H}>\beta_H^{j-1}>\frac{v_{e'}}{l_{e'}}.
 \]
 For two edges $(i_1,j)$ and $(i_2,j)$ sharing the same right endpoint with
-$i_1<i_2<j$, writing $l_a=q_j-q_{i_a}$ and $v_a=B_H^j-B_H^{i_a}$ yields
+$i_1<i_2<j$, writing $l_a=q_j-q_{i_a}$ and $v_a=\beta_H^j-\beta_H^{i_a}$ yields
 \[
- v_2l_1-v_1l_2=v_2(l_1-l_2)-(v_1-v_2)l_2>B_H^{j-1}(B_H-1-2^H)>0.
+ v_2l_1-v_1l_2=v_2(l_1-l_2)-(v_1-v_2)l_2>\beta_H^{j-1}(\beta_H-1-2^H)>0.
 \]
-Hence all $\binom{k}{2}$ edge slopes $v_h/l_h$ are distinct.
+Hence all $\binom{k}{2}$ edge slopes $v_e/l_e$ are distinct.
 
-Require $B_H^k\mid T$ in the first CRT, and for every prime $p\nmid B_H$
-dividing a nonzero determinant $l_hv_g-l_gv_h$ (which forces $p>E_k$ and
-$p\nmid l_h$), pick $T\pmod p$ outside all edge roots $Tl_h+v_h\equiv0\pmod p$.
-If $p\mid B_H$ has $e_p=v_p(B_H)>0$, then for every edge $h=(i,j)$,
+Require $\beta_H^k\mid T$ in the first CRT, and for every prime $p\nmid\beta_H$
+dividing a nonzero determinant $l_ev_{e'}-l_{e'}v_e$ (which forces $p>E_k$ and
+$p\nmid l_e$), pick $T\pmod p$ outside all edge roots $Tl_e+v_e\equiv0\pmod p$.
+If $p\mid\beta_H$ has $m_p=v_p(\beta_H)>0$, then for every edge $e=(i,j)$,
 \[
- v_p(Tq_i)\ge ke_p>ie_p,\qquad v_p(Tl_h)\ge ke_p>ie_p,\qquad v_p(v_h)=ie_p,
+ v_p(Tq_i)\ge km_p>im_p,\qquad v_p(Tl_e)\ge km_p>im_p,\qquad v_p(v_e)=im_p,
 \]
-so $v_p(z_i)=v_p(\Delta_h)=ie_p$ and $t=0$ satisfies all prime-power congruences
-at~$p$. Every $p\nmid B_H$ divides at most one edge difference, making
-\eqref{eq:second-crt} compatible. With $\operatorname{bitlength}(A)=2812$,
-taking $u=(E_k+1)H+2814$, $u_T=ku+D_E(H+(k-1)u)+21$, and $u_z=u_T+H+2$ gives
-$T<2^{u_T}$, $z_i<2^{u_z}$, and \eqref{eq:power-template-bound}.
+so $v_p(z_i)=v_p(\Delta_e)=im_p$ and $t=0$ satisfies all prime-power congruences
+at~$p$. Every $p\nmid\beta_H$ divides at most one edge difference, making
+\eqref{eq:second-crt} compatible. With
+$\operatorname{bitlength}(A_{\rm edge})=2812$, taking $u=(E_k+1)H+2814$,
+$u_T=ku+N_{\rm pair}(H+(k-1)u)+21$, and $u_z=u_T+H+2$ gives $T<2^{u_T}$,
+$z_i<2^{u_z}$, and \eqref{eq:power-template-bound}.
 \end{proof}
 
 \section{The exact 218-term rational polynomial}
@@ -1804,6 +2011,13 @@ $s_i=63^{a+m_2+2m_3+3m_4}$ and $N_F=\sum_{i=1}^{218}|h_i|s_i$, the exact
 rational coefficient of that monomial in the polynomial $F$ of
 Proposition~\ref{prop:poly-cert} is $h_i s_i/N_F$. The basis ordering is that
 used in the Schur elimination.
+
+The integers $h_i$ are obtained from the exact Schur back-substitution vector
+$x$ of Proposition~\ref{prop:poly-cert} by dividing each rescaled coordinate
+$x_i/s_i$ by $\max_{1\le j\le218}|x_j/s_j|$, multiplying by $10^{20}$, and
+rounding to the nearest integer. Because the maximum magnitude is attained at
+index~$15$ (the monomial $sP_2^2$, with negative sign), this normalization
+convention fixes $h_{15}=-10^{20}$ exactly.
 
 \medskip
 {\scriptsize\linespread{0.92}\selectfont\CoeffLefttrue
@@ -1833,6 +2047,8 @@ used in the Schur elimination.
 \CoeffRow{22}{0}{3}{0}{0}{-33876821152943427975}
 \CoeffRow{23}{1}{1}{1}{0}{2447679490659161360}
 \CoeffRow{24}{0}{1}{0}{1}{-30336774188179712}
+\newpage
+\CoeffHeading
 \CoeffRow{25}{3}{0}{1}{0}{2056914007009276832}
 \CoeffRow{26}{0}{0}{2}{0}{719856099255177680}
 \CoeffRow{27}{2}{0}{0}{1}{623164582620985009}
@@ -1857,8 +2073,6 @@ used in the Schur elimination.
 \CoeffRow{46}{3}{1}{1}{0}{-1821837465035573396}
 \CoeffRow{47}{0}{1}{2}{0}{-1105315486000195557}
 \CoeffRow{48}{2}{1}{0}{1}{-750686579955811290}
-\newpage
-\CoeffHeading
 \CoeffRow{49}{5}{0}{1}{0}{59206316182970956}
 \CoeffRow{50}{2}{0}{2}{0}{-403508218656685264}
 \CoeffRow{51}{1}{0}{1}{1}{-4472760271562830}
@@ -1947,6 +2161,8 @@ used in the Schur elimination.
 \CoeffRow{134}{5}{2}{1}{0}{-13581684879691929}
 \CoeffRow{135}{2}{2}{2}{0}{-77032052291679974}
 \CoeffRow{136}{1}{2}{1}{1}{-1117574045915899}
+\newpage
+\CoeffHeading
 \CoeffRow{137}{4}{2}{0}{1}{-8939307844730280}
 \CoeffRow{138}{0}{2}{0}{2}{788251495069225}
 \CoeffRow{139}{7}{1}{1}{0}{-41733267837727}
@@ -1981,8 +2197,6 @@ used in the Schur elimination.
 \CoeffRow{168}{0}{3}{1}{1}{-13075870718994508}
 \CoeffRow{169}{3}{3}{0}{1}{-1839630688806061}
 \CoeffRow{170}{6}{2}{1}{0}{1296405857696940}
-\newpage
-\CoeffHeading
 \CoeffRow{171}{3}{2}{2}{0}{6742679158182249}
 \CoeffRow{172}{0}{2}{3}{0}{-159637261453306}
 \CoeffRow{173}{2}{2}{1}{1}{-11900389274383311}
@@ -2035,6 +2249,7 @@ used in the Schur elimination.
 \par\vspace{2pt}\noindent\rule{\textwidth}{0.4pt}\par
 }\normalsize
 
+\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{AkbaryHambrook}
@@ -2060,8 +2275,8 @@ Math. Comp. \textbf{90} (2021), 2281--2315, Theorem~1 and Table~15,
 \bibitem{ChenAsymptotic}
 W. Chen, \emph{An Effective Theorem for Erd\H{o}s Problem 287:
 Triple-Exponential Upper Threshold and 36-Hop Pocklington Lower Frontier},
-Zenodo preprint v2.2.0 (2026),
-\href{https://doi.org/10.5281/zenodo.25078083}{doi:10.5281/zenodo.25078083}
+Zenodo preprint v2.3.0 (2026),
+\href{https://doi.org/10.5281/zenodo.25079898}{doi:10.5281/zenodo.25079898}
 (upgrading v1.0.0, \emph{An Asymptotic Theorem for Erd\H{o}s Problem 287},
 \href{https://doi.org/10.5281/zenodo.24973324}{doi:10.5281/zenodo.24973324};
 Concept DOI \href{https://doi.org/10.5281/zenodo.24973323}{10.5281/zenodo.24973323}).
