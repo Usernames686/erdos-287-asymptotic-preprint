@@ -1,0 +1,41 @@
+Lean (version 4.27.0, arm64-apple-darwin24.6.0, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+generated-public (308 files) SHA-256 02f300f1fa2de8e21677a45cbdb46dcdb9056a71cb6ec45788561e549796d350
+generated-early (15 files) SHA-256 97ce782b081eaa878129675685072ea9e80adea46f376438d6a9840855214a6c
+No files to download
+Decompressing 2435 file(s)
+Unpacked in 2468 ms
+Completed successfully!
+FullFiniteCoverage passed
+FivePowerSuccessor passed
+FivePowerWindow2107 passed
+IntegralWindow2108 passed
+IntegralWindow2109 passed
+IntegralWindow2110 passed
+RatioWindow2110 passed
+Successor22 passed
+PrimePowerOmissionS2332 passed
+MarkedCofactor953 passed
+Successor328 passed
+MinusNeighbor1762 passed
+CofactorSmallRoot3000 passed
+SuccessorAdjacentIntervals passed
+PowerNeighbor44029 passed
+ArchivedPrime1232 passed
+SecondAnchor3000 passed
+Anchor2008 passed
+PrefixEndpoint passed
+'Erdos287.Anchor2008.next_eq' depends on axioms: [propext]
+'_private.Anchor2008.0.Erdos287.Anchor2008.trace_full' depends on axioms: [propext]
+'_private.Anchor2008.0.Erdos287.Anchor2008.trace_short' depends on axioms: [propext]
+'Erdos287.Anchor2008.V_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos287.Anchor2008.window_bounds' depends on axioms: [propext]
+'Erdos287.Anchor2008.all_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos287.Anchor2008.through_3001q' depends on axioms: [propext, Classical.choice, Quot.sound]
+6d04df654591c317b61fafacc6075d047fe17571978a9e9e765932734f559963 Anchor2008.lean
+41c56a68f75f3c65f4df052fddb7964a1fa3a3e875b820cb0d36b73750e18c5e Anchor2008.olean
+46688e6730168711f72c48428b7a06d6d623941187e939d6f2b4142a2c54ade0 Anchor2008.log
+'Erdos287.PrefixEndpoint.right_boundary' depends on axioms: [propext]
+'Erdos287.PrefixEndpoint.before_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+65f9747cc2541bf363e0e12766f295af9691ee28549abca58a46bb01b0befeed PrefixEndpoint.lean
+c004dc983c565b61045782cab172af2ab1ec63916c27b289487b84fc09032fe3 PrefixEndpoint.olean
+dcb571cf441d9015c2877ca45fa14d59f6d6e0fcc2d1e2257c96807b67b69ecc PrefixEndpoint.log

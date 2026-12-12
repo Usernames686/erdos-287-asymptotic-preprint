@@ -1,0 +1,38 @@
+{
+  "lean": "Lean (version 4.27.0, arm64-apple-darwin24.6.0, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)",
+  "matched_upstream_git_blobs": 52,
+  "compiled_non_mathlib_modules_in_closure": 407,
+  "public_chunks": 307,
+  "early_chunks": 14,
+  "ecpp_batches": 20,
+  "expected_boundary": "3001 * (7 * 2681322425 * 2^3309 + 1)",
+  "warnings_in_module_logs": 13860,
+  "warnings_by_module": {
+    "ExceptionalEndpoint": 3,
+    "P287.Cert0": 1492,
+    "P287.Cert1": 2090,
+    "P287.Cert2": 2682,
+    "P287.Cert3": 3266,
+    "P287.Cert4": 4284,
+    "P287.LemAParam": 5,
+    "P287.Lower": 10,
+    "P287.RuleB": 5,
+    "P287.RuleBGen": 3,
+    "P287.StepG3B": 8,
+    "P287.StepG3C": 12
+  },
+  "theorems": {
+    "Anchor2008": {
+      "source_sha256": "6d04df654591c317b61fafacc6075d047fe17571978a9e9e765932734f559963",
+      "olean_sha256_local": "41c56a68f75f3c65f4df052fddb7964a1fa3a3e875b820cb0d36b73750e18c5e",
+      "log_sha256_local": "46688e6730168711f72c48428b7a06d6d623941187e939d6f2b4142a2c54ade0",
+      "target_output": "'Erdos287.Anchor2008.through_3001q' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "PrefixEndpoint": {
+      "source_sha256": "65f9747cc2541bf363e0e12766f295af9691ee28549abca58a46bb01b0befeed",
+      "olean_sha256_local": "c004dc983c565b61045782cab172af2ab1ec63916c27b289487b84fc09032fe3",
+      "log_sha256_local": "dcb571cf441d9015c2877ca45fa14d59f6d6e0fcc2d1e2257c96807b67b69ecc",
+      "target_output": "'Erdos287.PrefixEndpoint.before_first' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  }
+}

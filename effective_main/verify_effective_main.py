@@ -793,9 +793,9 @@ def manuscript():
                   "10.5281/zenodo.25003490", "0009-0003-9969-0848",
                   r"\author{Wankang Chen}", r"\email{aaa12345678abcw@qq.com}"):
         check(value in source_with_hash_breaks_removed, "manuscript value " + value)
-    # Verify all 37 Table 3 primes and 7-sig-fig B_j floors inside the Table 3 body.
-    tab3_body = src.split(r"\label{tab:pocklington}", 1)[1].split(r"\end{table}", 1)[0]
-    compact_tab3 = "".join(tab3_body.split())
+    # Verify all 37 Table 4 primes and 7-sig-fig B_j floors inside the Table 4 body.
+    tab4_body = src.split(r"\label{tab:pocklington}", 1)[1].split(r"\end{table}", 1)[0]
+    compact_tab4 = "".join(tab4_body.split())
     e_num = e_den = 1
     for j in range(1, 513):
         e_num = j * e_num + 1
@@ -805,8 +805,8 @@ def manuscript():
         b_val = (e_lo * (2 * q_hop**r_hop)).__floor__()
         b_str = str(b_val)
         disp = f"{b_str[0]}.{b_str[1:7]}\\times10^{{{len(b_str) - 1}}}"
-        check(str(q_hop) in tab3_body, f"Table 3 body prime Q_{idx}={q_hop}")
-        check(disp in compact_tab3, f"Table 3 body endpoint B_{idx}={disp}")
+        check(str(q_hop) in tab4_body, f"Table 4 body prime Q_{idx}={q_hop}")
+        check(disp in compact_tab4, f"Table 4 body endpoint B_{idx}={disp}")
     displayed_fragments = (
         r"=29169951,\quad k=26\cdot2^{L_f}",
         r"M_{\rm eff}=X_0^2=2^{2^{k^{11}+1}}",
@@ -826,6 +826,11 @@ def manuscript():
     check("temporarily denote" not in src and "temporarily within this proof" not in src,
           "no notation-reuse apology warnings")
     check(len(re.findall(r"\\section\{", src)) == 10, "ten unified manuscript sections")
+    check(active_src.count(r"\mathcal A(Bn)") == 4 and r"q_1\nmid Bn" not in active_src,
+          "exceptional-conductor predicate in all three sums and explanation")
+    for part in (r"q_1=1",r"q_1\nmid D",r"\mathcal A(BH)",r"Hqp^2",r"1/(Hqw_1w_2)",
+                 r"st_1=n_1w_2",r"(k_1,cst_1)=1",r"BYY'N^2", "9.6459", "working revision of v2.3.0"):
+        check(part in active_src, "revised derivation marker " + part)
     program = ast.parse(Path(__file__).read_text())
     check(not any(isinstance(t, ast.Constant) and type(t.value).__name__ in ("float", "complex")
                   for t in ast.walk(program)), "no floating-point or complex literals")
@@ -857,9 +862,9 @@ def build():
         else:
             cache.mkdir()
         env = dict(os.environ,TECTONIC_CACHE_DIR=str(cache),TMPDIR=str(scratch),XDG_CACHE_HOME=str(scratch))
-        # Release epoch is 2026-12-09 00:00 UTC. Tectonic also accepts a
+        # Release epoch is 2026-12-12 00:00 UTC. Tectonic also accepts a
         # caller-supplied SOURCE_DATE_EPOCH when archiving a later revision.
-        env.setdefault("SOURCE_DATE_EPOCH", "1796774400")
+        env.setdefault("SOURCE_DATE_EPOCH", "1797033600")
         def run(args):
             result = subprocess.run([binary,*args],cwd=HERE,env=env,stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT,text=True)
@@ -890,7 +895,7 @@ def build():
         DETAILS.append(f"Compiler diagnostics: {len(error_lines)} errors and {len(warning_lines)} warnings.")
 
         try:
-            import fitz
+            import pymupdf as fitz
         except ImportError:
             DETAILS.append("PyMuPDF is unavailable, so the optional PDF geometry and link inspection was not run.")
         else:
@@ -981,7 +986,7 @@ def main():
         if args.build:
             mode_parts.append("build")
         mode = ", ".join(mode_parts[:-1]) + ", and " + mode_parts[-1] + " checks" if len(mode_parts) > 2 else " and ".join(mode_parts) + " checks"
-        rows = ["# Effective Erdős Problem 287 main paper verification", "", f"**PASS.** {total} exact checks. This run checked {mode}.",
+        rows = ["# Effective Erdős Problem 287 main paper verification", "", f"**PASS.** {total} checks. This run checked {mode}.",
                 "", "| Check group | Passed |", "| --- | ---: |", *rows, "",
                 "## Results", "", *items, "",
                 "The sufficient upper threshold is $M_{\\mathrm{eff}}=2^{2^{k^{11}+1}}$, with $k=26\\cdot2^{29169951}$, and the 36-hop Pocklington chain excludes $[M_0,B_{36}]$ with $B_{36}=\\lfloor 2\\mathrm{e}\\,116946569^{127}\\rfloor\\ge 2.342799175\\times10^{1025}$. "

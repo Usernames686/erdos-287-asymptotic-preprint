@@ -529,6 +529,52 @@ def diagonal_budgets(k, degree):
     assert main-Q(1,10**8) > (1+Q(1,10**7))*(1+local_eps+Q(1,10**8))
 
 
+    # Also charge the looser per-coordinate error used in Proposition 4.7.
+    charged = main-Q(k,10**8)-(1+Q(1,10**7))*(1+local_eps+Q(1,10**8))
+    assert k == 63 and charged > Q(96,100000)
+
+
+def revision_checks(text):
+    diag = text[text.index("For fixed $R$, set"):text.index(r"\section{Quadratic-CRT")]
+    assert diag.count(r"\prod_{p\in\mathcal P_R}") == 5
+    assert r"\prod_{p\nmid W^*}" not in diag
+    for token in (r"\mu_R([0,t])=\Sigma_0(\e^{L_Rt})", "for $0\\le t\\le1$",
+                  r"S_{\rm tot}", r"\mathcal M_{\rm tot}", r"-k\cdot10^{-8}",
+                  "0.00096", r"W_i R^2\le KW", r"\mathcal K_p^{(\rm tot)}"):
+        assert token in diag, token
+    assert all(x not in diag for x in ("S_0", r"\mathcal M_0", r"\mu_0", r"\mathcal K_p^{(0)}"))
+    for ratio in ("1/2", "4/5"):
+        assert "lower natural density exactly $" + ratio + "$" in text
+    # An independent count of the integer endpoints, including the missing 1.
+    for short, limit in ((False, Q(1,2)), (True, Q(4,5))):
+        lost = 1
+        previous = None
+        for t in (4,16,256,65536):
+            a = 2**t
+            z = 5*a//4 if short else 2*a-1
+            kept = a-1-lost
+            lost += z-a+1
+            assert kept == z-lost
+            ratio = Q(kept,z)
+            assert ratio < limit and (previous is None or previous < ratio)
+            previous = ratio
+    # Integer products encode sums of log-shifts without rounding.
+    for R in (3,5,7,10):
+        primes = (2,3,5,7,11)
+        def pairs(ps):
+            out = Counter()
+            for states in product(range(4), repeat=len(ps)):
+                a = prod(p for p,x in zip(ps,states) if x & 1)
+                b = prod(p for p,x in zip(ps,states) if x & 2)
+                if a<=R and b<=R:
+                    out[(a,b)] += 1
+            return out
+        actual = pairs(primes)
+        assert actual == pairs(tuple(p for p in primes if p<=R))
+        if R in primes:
+            assert actual[(R,R)] == 1
+
+
 def verify_kernel():
     for p,n in ((11,4),(17,5)):
         h = Q(1,p-1)
@@ -730,8 +776,8 @@ def render_coefficient_table(coefficients):
         rf"\CoeffRow{{{index}}}{{{slack}}}{{{m2}}}{{{m3}}}{{{m4}}}{{{value}}}"
         for index, slack, m2, m3, m4, value in coefficient_rows(coefficients)
     ]
-    # Even page breaks (24, 136) preserve two-column parity across pp. 30-32.
-    breaks = (24, 136)
+    # Two balanced pages of paired rows, with a heading on each page.
+    breaks = (110,)
     chunks = []
     start = 0
     for stop in (*breaks, len(rendered)):
@@ -744,6 +790,7 @@ def render_coefficient_table(coefficients):
 
 def manuscript(constants, coefficients):
     text = PAPER.read_text(encoding="utf-8")
+    revision_checks(text)
     required = {
         "theorem title": "Logarithmic density one and upper natural density one",
         "positive-density theorem title": "Positive natural and logarithmic density",
@@ -781,11 +828,13 @@ def manuscript(constants, coefficients):
     expected = coefficient_rows(coefficients)
     assert len(expected) == 218
     assert rows == expected
+    assert text[start+len("% APPENDIX TABLE BEGIN"):end].strip() == render_coefficient_table(coefficients)
     assert len(rows) == 218
     return len(rows)
 
 
 def check_tex_only():
+    revision_checks(PAPER.read_text(encoding="utf-8"))
     text = PAPER.read_text(encoding="utf-8")
     constants = threshold_constants(K)
     for key, value in constants.items():
@@ -832,7 +881,7 @@ def build():
             TMPDIR=str(scratch),
             XDG_CACHE_HOME=str(scratch),
         )
-        env.setdefault("SOURCE_DATE_EPOCH", "1796774400")
+        env.setdefault("SOURCE_DATE_EPOCH", "1797033600")
 
         def run(arguments):
             result = subprocess.run(
@@ -883,7 +932,7 @@ def build():
         audited_pdf = audit_dir / PDF.name
         assert audited_pdf.is_file() and audited_pdf.read_bytes() == data
 
-        import fitz
+        import pymupdf as fitz
 
         document = fitz.open(stream=data, filetype="pdf")
         assert document.is_pdf and not document.is_repaired and not document.is_encrypted
@@ -913,6 +962,17 @@ def build():
                     assert link.get("uri", "").startswith(("https://", "http://", "mailto:"))
                     external_links += 1
         assert len(page_sizes) == 1 and len(document) > 0
+        # Match the actual PDF row numbers and coefficients, including signs.
+        matches = []
+        for page in document:
+            tokens = " ".join(page.get_text().replace("−", "-").split())
+            rows = re.findall(r"(\d+)\s*\((\d+);\s*(\d+),\s*(\d+),\s*(\d+)\)\s*(-?\d+)", tokens)
+            if rows:
+                assert tokens.count("No.") == 2, "missing column headers"
+                matches.append([tuple(map(int,row)) for row in rows])
+        assert list(map(len,matches)) == [110,108], "unexpected split in typeset coefficients"
+        expected = re.findall(r"\\CoeffRow\{(\d+)\}\{(\d+)\}\{(\d+)\}\{(\d+)\}\{(\d+)\}\{(-?\d+)\}", PAPER.read_text())
+        assert sorted(sum(matches, [])) == [tuple(map(int,row)) for row in expected]
         assert minimum_margin is not None and minimum_margin >= 24
         assert internal_links > 0 and external_links > 0
         page_width, page_height = next(iter(page_sizes))
@@ -959,6 +1019,7 @@ def write_report(path, constants, table_rows, source_checked, build_info):
         "| Independent coefficient recurrence | matched for all Gram labels |",
         "| Siegel-free, distribution, sieve, and density budgets | PASS |",
         "| TeX theorem and metadata consistency | PASS |",
+        "| Finite local products, model endpoints and 63 error terms | PASS |",
         "| Optional arXiv source checks | "
         + ("3 / 3" if source_checked else "not requested") + " |",
     ]
@@ -966,6 +1027,7 @@ def write_report(path, constants, table_rows, source_checked, build_info):
         lines.extend([
             "| Tectonic compiler | " + build_info["compiler"] + " |",
             "| PDF pages | " + str(build_info["pages"]) + " |",
+            "| Typeset coefficients matched, both page headings present | 110 + 108 |",
             "| Compiler warnings / errors | "
             + str(build_info["warnings"]) + " / " + str(build_info["errors"]) + " |",
             "| PDF text blocks checked | " + str(build_info["text_blocks"]) + " |",

@@ -1,0 +1,4 @@
+erdos287_effective_main.pdf 49 pages, SHA-256 3b1cc8826374bd897dfbb5354eb6f71045c5027c572c020507210734e973a372
+erdos287_double_exp_density1.pdf 33 pages, SHA-256 b10af0c147952382eb9ecf8ff0ec6f415b3643b495ae42d13c5f260af724264d
+lift_review.pdf 1 pages, SHA-256 48eada22d6203ed10d61f14b770daf3ca3629dfccc2ffa9c2236387ee2994ab7
+PASS. Printed Table 4 (37 rows), Appendix B (218 rows), guide, internal targets and report hashes.

@@ -46,7 +46,7 @@
 \keywords{Egyptian fractions, Erd\H{o}s problem 287, consecutive integer gaps,
 Maynard--Tao sieve, linear sieve, explicit Bombieri--Vinogradov theorem,
 Pocklington primality certificate}
-\date{December 2026 (Version~2.3)}
+\date{12 December 2026 (working revision of v2.3.0)}
 
 \begin{document}
 
@@ -157,12 +157,10 @@ excluding every integer $M$ in the closed interval
 Theorem~\ref{thm:lower} is proved completely self-containedly in
 Section~\ref{sec:scope} and excludes every integer $M\in[M_0,B_{36}]$; together
 with Theorem~\ref{thm:effective}, this paper unconditionally excludes all
-$M\in[M_0,B_{36}]\cup[M_{\mathrm{eff}},\infty)$. No external Lean certificate
-for $2\le M<M_0$ is archived with this manuscript, so within the present
-self-contained verification the finite set
-$[2,M_0)\cup(B_{36},M_{\mathrm{eff}})$ remains open (apart from any smaller
-initial prefix certified by independent published sources), and this paper does
-not claim a full resolution of Erd\H{o}s Problem~\#287 for all $M\ge2$.
+$M\in[M_0,B_{36}]\cup[M_{\mathrm{eff}},\infty)$. The proof here uses no external Lean certificate for
+$2\le M<M_0$. The two ranges $[2,M_0)$ and $(B_{36},M_{\mathrm{eff}})$
+are outside these theorems, even though subintervals can be covered
+independently. The full problem remains open.
 \end{remark}
 
 \subsection{Strategy of the proof and guiding heuristics}\label{subsec:strategy}
@@ -218,9 +216,8 @@ $C<26/7\approx 3.7143$. Here lies the crucial analytic threshold: bounding
 prime pairs $(L_i(r),L_j(r))$ inside a cluster by a linear upper sieve of level
 $\theta$ gives a leading constant $2/\theta$. At the classical
 Bombieri--Vinogradov level $\theta=1/2$, this constant is $4>26/7$, falling
-short of full-tail exclusion (which explains why our companion level-$1/2$
-paper~\cite{ChenDensity1} establishes density~$1$ rather than full-tail
-exclusion). Pushing the distribution level of the upper Rosser sieve slightly
+short of the target for this argument. The companion level-$1/2$
+paper~\cite{ChenDensity1} proves logarithmic and upper natural density one. Pushing the distribution level of the upper Rosser sieve slightly
 past $1/2$ to $\theta=27/50=0.54$ lowers the pair constant to
 $2F_{\mathrm{lin}}(10000)/\theta<5003/1350\approx 3.7059<26/7$, creating a
 strict positive occupancy margin.
@@ -271,31 +268,33 @@ bridging continuously from $M_0\approx 7.23\times10^{1009}$ past
 $2.34\times10^{1025}$.
 
 \subsection*{Relation to the companion level-$1/2$ density paper and reading order}
-Together with the companion paper~\cite{ChenDensity1}, these two articles form
-a two-part study of Erd\H{o}s Problem~\#287. Readers approaching this work for
-the first time are encouraged to start with the shorter companion
-paper~\cite{ChenDensity1}: it is completely self-contained, stays strictly at
-the classical Bombieri--Vinogradov level~$1/2$ with a $63$-dimensional
-polynomial certificate, and proves explicit double-exponential logarithmic
-density~$1$, upper natural density~$1$, and positive lower density without
-dispersion or beyond-$1/2$ sieve machinery. The present article is likewise
-self-contained and develops the heavier level-$27/50$ dispersion, two-stage
-Rosser sieve, and $36$-hop Pocklington framework needed to reach full-tail
-exclusion $M\ge M_{\rm eff}$ and the explicit lower exclusion interval
-$[M_0,B_{36}]$.
+The companion paper~\cite{ChenDensity1} uses a $63$-dimensional
+polynomial and classical level-$1/2$ prime distribution to bound the number
+of bad blocks per window at a lower threshold. The two approaches share
+the adjacent-omission argument, CRT templates, sieve weights and deletion of
+an exceptional prime. Eventual exclusion implies density one, but the
+quantitative window theorem in the companion paper has a separate proof.
+The present article uses level-$27/50$ dispersion for the upper threshold
+and an independent finite chain for $[M_0,B_{36}]$.
+
+For context, Ramji's project~\cite{Ramji} describes an adjacent-pair
+criterion and reports a finite prefix up to about $3.209392\times10^{958}$.
+Huang~\cite{Huang} reports the separate interval
+$[2^{4423}-1,\lfloor1957\cdot2^{4423}/720\rfloor]$.
+The latter interval is isolated. Neither computation is used below.
 
 \subsection*{Use of AI-assisted tools and verification}
-Large language model reasoning and coding assistants were used during the
-preparation of this manuscript to assist with algebraic bookkeeping, exposition
-and readability restructuring, internal consistency checks, and authoring the
-accompanying exact-arithmetic verification scripts. Every finite arithmetic
-assertion, explicit numerical inequality, and tabulated certificate in the
-manuscript is independently verified in exact integer and rational arithmetic
-(with no floating-point operations) by the accompanying standalone Python~3
-scripts, conditional on the analytic arguments proved in the text and the cited
-external theorems; the scripts do not claim to machine-formalize the analytic
-proofs. The author reviewed all mathematical arguments, computations, and
-references and assumes full responsibility for the entire manuscript.
+AI tools assisted with mathematical development, drafting and checks
+throughout Sections~1--10. This included the graph and template construction
+in Section~2, the conductor and sieve estimates in Sections~3--4, the
+factorization and dispersion arguments in Sections~5--8, and the occupancy
+and finite-chain calculations in Sections~9--10. They also assisted with
+citation searches, source comparisons, and the design and implementation
+of the verification scripts. In this revision AI tools helped rederive
+the collision counts and the transfer from Proposition~\ref{prop:medium-axis-eff}
+to Lemma~\ref{lem:uniform-lift-bound}. The computations described in
+Section~\ref{sec:scope} cover finite checks. The analytic derivations and
+use of external results require independent mathematical review.
 
 \subsection{Organization, global parameters, and elementary divisor bounds}\label{subsec:notation}
 
@@ -974,7 +973,7 @@ $\psi(t,\chi)=\sum_{n\le t}\Lambda(n)\chi(n)$.
 
 \subsection{One exceptional conductor for all coordinates}\label{subsec:one-conductor}
 
-Define the zero-free rectangle
+Consider the rectangle
 \[
  \mathcal R=\{\,\Re s\ge1-1/(30u),\ |\Im s|\le T_{\rm exc}\,\}.
 \]
@@ -987,25 +986,33 @@ character of primitive conductor $q_1$ with $q_1\nmid Q_{\rm class}$. In
 particular, setting $p_{\rm exc}$ to be the least prime divisor of $q_1$
 satisfying $p_{\rm exc}>P_{\rm small}$ and $p_{\rm exc}\nmid K$ (or
 $p_{\rm exc}=1$ when no such zero exists), every primitive nonprincipal
-character of conductor $f\le Q_{\rm exc}$ with $q_1\nmid f$ is zero-free in
-$\mathcal R$.
+character of conductor $1<f\le Q_{\rm exc}$ is zero-free in
+$\mathcal R$ provided $\mathcal A(f)$ holds. Here we put $q_1=1$
+in the absence of an exceptional zero and define, for positive integers $D$,
+\[
+ \mathcal A(D)\quad\Longleftrightarrow\quad
+ (q_1=1)\ \text{or}\ (q_1>1\ \text{and}\ q_1\nmid D).
+\]
 \end{lemma}
 
 \begin{proof}
 By Lemma~\ref{lem:seven-bounds}\,(2)--(3), we have $Q_{\rm exc}\le T_{\rm exc}$,
 $H_c+1<T_{\rm exc}$, and $Q_{\rm exc}<z_0=\exp(V^{1/3})$. McCurley's product
-theorem~\cite[Theorem~1]{McCurley} (see also~\cite[Theorem~1.1]{Bordignon})
-states that for any modulus $q\ge1$, $\prod_{\chi\bmod q}L(s,\chi)$ has at most
+theorem~\cite[Theorem~1]{McCurley}, as quoted in
+\cite[Theorem~1.1]{Bordignon}, implies that for any modulus $q\ge1$, $\prod_{\chi\bmod q}L(s,\chi)$ has at most
 one zero in $\Re s\ge1-1/(R_{\rm Mc}\log\max(q,q|\Im s|,10))$ with
 $R_{\rm Mc}=9.645908801$, and if present it is real, simple, and belongs to a
-nonprincipal real character. Two distinct primitive characters of conductors
+nonprincipal real character. The cited secondary source prints $9.6459$.
+Taking the slightly larger $R_{\rm Mc}$ only shrinks that region.
+Two distinct primitive characters of conductors
 $\le Q_{\rm exc}$ induce distinct characters modulo their least common
 multiple, which is at most $T_{\rm exc}^2$, so the maximum inside the logarithm
 is at most $T_{\rm exc}^3$ for $|\Im s|\le T_{\rm exc}$. Since
 $3R_{\rm Mc}\log2<30$, across all primitive nonprincipal characters of
 conductor $\le Q_{\rm exc}$ there is at most one zero in $\mathcal R$ (with
 $s=1$ excluded by nonvanishing of nonprincipal $L(1,\chi)$). If no such zero
-exists, set $q_1=1$ and $p_{\rm exc}=1$.
+exists, put $q_1=p_{\rm exc}=1$. Then $\mathcal A(D)$ holds for every
+$D$ and the conclusion follows. Suppose henceforth that the zero exists.
 
 A primitive real nonprincipal conductor is the absolute value of a fundamental
 discriminant, with square-free odd part and $2$-part dividing~$8$. If every odd
@@ -1102,11 +1109,11 @@ $\Delta(J';D_{\rm mod},a)=\pi(J';D_{\rm mod},a)-\pi(J')/\varphi(D_{\rm mod})$.
 Then
 \begin{equation}\label{eq:BV}
  \sum_{\substack{n\le X^{0.001}/B,\ (n,B)=1\\
-                  q_1\nmid Bn}} \tau(n)^{j_b}E_{Bn}
+                  \mathcal A(Bn)}} \tau(n)^{j_b}E_{Bn}
  \le \frac{X}{\varphi(B)}V^{-h_b},
 \end{equation}
-where the exclusion $q_1\nmid Bn$ is vacuous if no exceptional zero exists in
-$\mathcal R$, and the same choice of $q_1$ (from Lemma~\ref{lem:common-conductor})
+where $\mathcal A(Bn)$ allows all moduli when $q_1=1$.
+The same choice of $q_1$ (from Lemma~\ref{lem:common-conductor})
 applies simultaneously to every base $B\le\GG$ and both endpoints of $J'$.
 \end{theorem}
 
@@ -1135,7 +1142,9 @@ integer endpoints. Summing over the at most $X^{0.001}/B$ moduli
 $D_{\rm mod}=Bn$ costs at most $4V^2X^{0.001}/\varphi(B)$ (since
 $1/B\le1/\varphi(B)$).
 
-Next, every primitive conductor $f\mid Bn$ factors uniquely as $f=f_1f_2$ with
+For every modulus counted in \eqref{eq:BV}, each divisor $f\mid Bn$
+satisfies $\mathcal A(f)$ by divisibility. Each nonprincipal primitive
+conductor $f>1$ arising here factors uniquely as $f=f_1f_2$ with
 $f_1\mid B$, $f_2\mid n$, and $(f_1,f_2)=1$. For a fixed $f_2$, writing
 $n=f_2m$ and using $\varphi(ab)\ge\varphi(a)\varphi(b)$ and
 $\sum_{m\le X}1/\varphi(m)\le(1+\log X)^2\le4V^2$ gives
@@ -1144,11 +1153,13 @@ $\sum_{m\le X}1/\varphi(m)\le(1+\log X)^2\le4V^2$ gives
  \frac1{\varphi(Bf_2m)}
  \le\frac{4V^2}{\varphi(B)\varphi(f_2)}.
 \]
-We now split the sum over primitive conductors $f\ne q_1$ at
+We have enlarged the $m$-sum only after taking absolute values.
+Retaining $f>1$ and $\mathcal A(f)$, split the conductor sum at
 $f_2=V^{\mathcal B_{\rm bv}}$.
 
 \emph{Small conductors ($f_2\le V^{\mathcal B_{\rm bv}}$).}
-Here $f=f_1f_2\le BV^{\mathcal B_{\rm bv}}\le Q_{\rm exc}$ and $f\ne q_1$, so
+Here $f=f_1f_2\le BV^{\mathcal B_{\rm bv}}\le Q_{\rm exc}$.
+By $\mathcal A(f)$ and Lemma~\ref{lem:common-conductor},
 Lemma~\ref{lem:psi-small} bounds $|\psi(t,\chi^*)|\le 2C_xX\GG^{-2}V^{-D_c}$.
 For each $f_1\mid B$ and $f_2\le V^{\mathcal B_{\rm bv}}$ there are at most
 $\varphi(f_1)\varphi(f_2)$ primitive characters, and
@@ -1223,7 +1234,7 @@ Adding our five prefix bounds (induction, small conductors, two large-conductor
 pieces, and higher prime powers) and multiplying by $2/V$ yields the unweighted
 estimate
 \[
- \sum_{\substack{n\le X^{0.001}/B,\ (n,B)=1\\q_1\nmid Bn}}E_{Bn}
+ \sum_{\substack{n\le X^{0.001}/B,\ (n,B)=1\\\mathcal A(Bn)}}E_{Bn}
  \le\frac{10^8C_x X}{\varphi(B)}\bigl(V^{7-\mathcal B_{\rm bv}}+V^7X^{-1/10}\bigr)
  \le\frac{X}{\varphi(B)}V^{-b_{\rm bv}},
 \]
@@ -1237,7 +1248,7 @@ gives $\sum_n\tau(n)^{2j_b}E_{Bn}\le 3X_{\rm max}(2V)^{m_b}/\varphi(B)$.
 Applying Cauchy--Schwarz between this $L^2$-weighted bound and our unweighted
 bound yields
 \[
- \left(\sum_{\substack{n\le X^{0.001}/B,\ (n,B)=1\\q_1\nmid Bn}}\tau(n)^{j_b}E_{Bn}\right)^2
+ \left(\sum_{\substack{n\le X^{0.001}/B,\ (n,B)=1\\\mathcal A(Bn)}}\tau(n)^{j_b}E_{Bn}\right)^2
  \le\frac{X^2}{\varphi(B)^2}\,3C_x2^{m_b}V^{m_b-b_{\rm bv}}
  \le\frac{X^2}{\varphi(B)^2}V^{-2h_b},
 \]
@@ -1284,7 +1295,7 @@ and when $p_{\rm exc}>1$, $a_{\rm exc}^{-k}<1+1/20000$.
 square weight \eqref{eq:nu-weight}, auxiliary pre-sieve, and two-stage Rosser
 weights (all restricted to divisors coprime to $W_d$) satisfies
 $(B,R_\iota)=(B,H)=(d,BH)=1$, is coprime to $p_{\rm exc}$ when $p_{\rm exc}>1$,
-and therefore avoids the exceptional conductor $q_1$.
+and therefore satisfies $\mathcal A$ for the entire modulus.
 \item For any coordinate base $B=A_iW_r$, dividing \eqref{eq:BV} by $U_*$ gives
 \begin{equation}\label{eq:normalized-bv}
  \frac1{U_*}\cdot\frac{X}{\varphi(B)}V^{-h_b}
@@ -1314,7 +1325,8 @@ $a_{\rm exc}^{-k}\le(1-k/p_{\rm exc})^{-1}<1+1/20000$ since
 $p_{\rm exc}>P_{\rm small}=20001k$.
 
 Because every prime dividing $A_i$ or $A_i-A_j$ divides~$K$
-(Proposition~\ref{prop:eff-crt}\,(1)) while $p_{\rm exc}\nmid K$, we have
+(Proposition~\ref{prop:eff-crt}\,(1)) and the deleted prime, when present,
+does not divide $K$, we have
 $\rad(A_i)\mid W_r$, $\varphi(B)=A_i\varphi(W_r)$, and $(B,p_{\rm exc})=1$
 whenever $p_{\rm exc}>1$. Every sieve divisor $R_\iota$, $H=R_\iota e$, or $d$
 is coprime to $W_d=\lcm(W_0,p_{\rm exc})$, hence coprime to both $B$ and
@@ -1543,7 +1555,9 @@ monotonically lowers the normalized Rosser ratio $S(\mathcal P)/V(\mathcal P)$.
 $\{p<D_*^{1/s_{\rm l}}\}$ to $\{p\le z=D_*^{1/2}\}$ introduces zero new
 admissible divisors (because every added prime $p_1\ge D_*^{1/s_{\rm l}}>D_*^{1/3}$
 already fails the very first odd-prefix test $p_1^3\le D_*$), leaving the
-numerator unchanged while scaling the denominator by $(s_{\rm l}/2)(1+o(1))$.
+numerator unchanged. Mertens' product theorem scales the denominator by
+$(2/s_{\rm l})(1+o(1))$, hence the normalized ratio by
+$(s_{\rm l}/2)(1+o(1))$.
 \end{itemize}
 
 Formally, for any finite prime set $\mathcal P$ and level $D\ge1$, define the
@@ -1633,8 +1647,10 @@ $\eps_\mu=2h_0^{-5}$, $r_\mu=3h_0^{-5}$, and $m_0=L+\eps_\mu$, one has
  F_*+\eps_\mu(m_0+1)\e^{m_0+L}\right],
 \end{equation}
 where $F_*=F_{\mathrm{lin}}(s_s)$ on $(z_0,y]$ and
-$F_*=(s_l/2)F_{\mathrm{lin}}(s_l)$ on $(y,z]$. Hence, for the combined
-two-stage pair coefficient,
+$F_*=(s_l/2)F_{\mathrm{lin}}(s_l)$ on $(y,z]$.
+For the combined two-stage pair coefficient assume also $X\ge X_0$.
+Every prime divisor of $W_d$ is then below $z_0$, so that
+\eqref{eq:product-id} applies and
 \begin{equation}\label{eq:rosser-R1}
  \Theta_dV_d\,S_{\rm s}S_{\rm l} \le C_{\mathrm{win}}^+,
  \qquad
@@ -2300,10 +2316,12 @@ Furthermore, let $W_{2,s}$ be any sharp sum over a subset of outer tuples
 $(f_1,r_1,r_2,j_1,j_2,k_2)$ with distinct $r_1,r_2\in[N_s,2N_s]$,
 $j_1,j_2\in[R,2R]$, $k_2\in[S,2S]$, $u=(r_1-r_2)/f_1\in[U_q,2U_q]$,
 $q=u/H\in\mathbb Z$, $b_1=r_2j_1$, and $t_1=r_1j_2k_2$, where the outer weight
-has modulus at most $2/(U_qR^2S^2)$ and the inner sum over $(h,k_1)$ uses the
-single actual lift~$Z$ of \eqref{eq:lift-congruences} (shared across $(h,k_1)$)
-with weights $|\Gamma_{h,k_1}|\le1$ independent of $(b_1,t_1,f_1)$. Then,
-explicitly,
+has modulus at most $2/(U_qR^2S^2)$. Require $(b_1,t_1)=1$ and
+choose one lift $Z\bmod st_1$ of $b_1 Z\equiv cf_1\pmod{t_1}$ per outer
+tuple, fixed before summing over $(h,k_1)$. The inner sum is exactly the
+one inside the modulus defining $W_s$, with one array $\Gamma$ for the
+entire outer sum at fixed $s$. In the application the root is selected
+by \eqref{eq:lift-congruences}. For $F_{\max},T_{\rm pois}\ge1$ we have
 \begin{equation}\label{eq:sharp-lift-sum}
  \sum_{1\le s\le N}|W_{2,s}|
  \le16\frac{N^2}{U_q}\sqrt{1+\log(2F_{\max})}\,
@@ -2341,14 +2359,15 @@ $128sF_sT_{\rm pois}^2/\sqrt{L_s}=128\sqrt s\,F_{\max}T_{\rm pois}^2/\sqrt{L_1}$
 times the remaining factors, proving
 $W_s/\mathcal K_s\le\mathfrak A_0+\sqrt s\,\mathfrak A_1$.
 
-To deduce \eqref{eq:sharp-lift-sum}, note that for each $0<|f_1|\le F_s$ there
+To deduce \eqref{eq:sharp-lift-sum}, discard the empty cases $F_s<1$.
+For each $0<|f_1|\le F_s$ there
 are at most $4N_s^2/|f_1|$ pairs $(r_1,r_2)$ with $f_1\mid(r_1-r_2)\ne0$, so
 the outer sum in $W_{2,s}$ has at most $64N_s^2R^2S(1+\log(2F_s))$ tuples.
 Moreover, each triple $(b_1,t_1,f_1)$ arises from at most
 $\tau(b_1)\tau(t_1)^2\le D_{\mathrm{div}}^3$ factorizations $b_1=r_2j_1$ and
 $t_1=r_1j_2k_2$ (which uniquely determine $q=(r_1-r_2)/(Hf_1)$). Applying
 Cauchy--Schwarz over the outer tuples and upper-bounding the squared modulus at
-the single actual lift~$Z$ by the sum over all $s$ lifts gives
+the selected lift~$Z$ by the sum over all $s$ lifts gives
 \begin{align*}
  |W_{2,s}|
  &\le \frac{2}{U_qR^2S^2}\cdot 8N_sR\sqrt{S(1+\log(2F_s))}
@@ -2512,8 +2531,10 @@ $\sum_q 1/q\le2$ gives at most $2^{12+4J}N^2(RS+1)/H\le\mathcal H N^2(RS+1)/H$.
 \smallskip\noindent\textbf{Short diagonal ($n_1=n_2$).}\enspace
 Fixing $n_1=n_2=n$ leaves at most $8Y'N/H$ pairs $(m,n)$ with $mn\equiv\eta_H\pmod H$
 on $\supp(\psi)$; each of the five axes $q,j_1,k_1,j_2,k_2$ divides $mn-c$,
-giving at most $2^{5J_2}$ markings. In the diagonal part of
-\eqref{eq:full-center}, summing over $q$ and using
+giving at most $2^{5J_2}$ markings. For the diagonal period terms (the subtracted $RR$ mean and
+\eqref{eq:full-center}), each density is bounded by
+$d_{\rm gcd}/(Hqw_1w_2)$. Counting at most $2^J$ factorizations of each
+$w_i$, summing over $q$ and using
 $\sum_{u_1,u_2\le Z_0}(u_1,u_2)/(u_1u_2)\le(1+\log Z_0)^3$ bounds the period
 mean by $16\cdot2^{2J}Y'N(1+V)^3/H$, so both pieces sum to at most
 $\mathcal H Y'N/H$.
@@ -2526,14 +2547,53 @@ $p\mid d_{\rm gcd}$ ($p>y$). Since $Hqp\mid(n_1-n_2)\ne0$, there are at most
 $4N^2/(Hqp)$ short pairs and at most $4Y'/(Hqp)$ long variables~$m$ in one
 class modulo $Hqp$ (with at most $2^{5J_2}$ remaining markings); summing
 $\sum_q q^{-2}\le4/Q$ and $\sum_{p>y}p^{-2}\le2/y$ gives at most
-$128\cdot2^{5J_2}Y'N^2/(H^2Qy)$, and the corresponding periodic mean
-\eqref{eq:full-center} satisfies the same bound up to $(1+2V)^2$.
-\item On the centered off-diagonal $RR$ sum with $d_{\rm gcd}=1$, we retain
-$(q,w_2)=(q,j_1)=1$ and axiswise square-freeness, but relax $(k_1,qj_1)=1$ (so
-$k_1$ separates cleanly in Section~\ref{subsec:five-axis}). Every added term
-has a prime $p>y$ dividing either $(k_1,j_1)$ (step divisible by $Hqp^2$) or
-$(k_1,q)$ (step divisible by $Hqp$ with $p\mid q$), so both the actual count
-and its periodic mean again fit within $2^{20+12J_2}(1+2V)^4 Y'N^2/(H^2Qy)$.
+$128\cdot2^{5J_2}Y'N^2/(H^2Qy)$.
+
+For the means put $g=d_{\rm gcd}$. The off-diagonal $RR$ congruence
+requires $Hqg\mid n_1-n_2$ and gives at most $4N^2/(Hqg)$ pairs,
+canceling the factor $g$ in the density. For the other term in
+\eqref{eq:full-center} there are at most $4N^2/H$ pairs and
+$1/\varphi(qg)\le2^{2J}/(qg)$. Thus both the removed $RR$ mean and
+the true mean are bounded using the same reciprocal weight
+$1/(q^2 w_1 w_2)$ after extracting $2^{5+2J}Y'N^2/H^2$.
+For fixed $p$ the sum of $1/w_i$ over marked products with $p\mid w_i$
+is at most $2^J(1+2V)/p$, by summing over multiples and allowing all
+factorizations. The two factors give $p^{-2}$, hence the same saving $1/y$.
+
+\item Now take $g=1$, $n_1\ne n_2$. Relax only $(k_1,qj_1)=1$ in the
+\emph{centered} $RR$ sum. Retain $(w_1,w_2)=(q,w_2)=(q,j_1)=1$,
+square-freeness on each axis, the unit conditions and all other restrictions.
+For an added tuple, the modulus on side one is still $qw_1$, with repeated
+prime factors counted with multiplicity. The common modulus is still $q$,
+and an admissible pair requires $Hq\mid n_1-n_2$. There are at most
+$4N^2/(Hq)$ such pairs.
+
+If $p\mid(k_1,j_1)$, then $p\nmid q$ and $m$ lies in one class modulo
+$Hqp^2$. If $p\mid(k_1,q)$, the step is a multiple of $Hqp$.
+In either case the indicated divisor of $Hqw_1$ is at most $Y'$.
+Thus there are at most $4Y'/(Hqp^2)$ or $4Y'/(Hqp)$ choices of $m$,
+respectively. Once $q,p,m,n_1,n_2$ are fixed, the axes are marked
+divisors of the corresponding positive integers $mn_i-c\le X^2$.
+There are at most $2^{5J_2}$ markings, since their parts supported
+on primes above $y$ have at most $J_2$ prime factors each.
+The actual count is consequently at most
+\[
+ \frac{16\cdot2^{5J_2}Y'N^2}{H^2}
+ \sum_q\frac1{q^2}\left(\sum_{p>y}\frac1{p^2}+
+                              \sum_{p\mid q}\frac1p\right).
+\]
+The parentheses are at most $(2+J)/y$ by roughness of $q$.
+
+For the subtracted $RR$ mean the compatible density is exactly
+$1/(Hqw_1w_2)$ by CRT, also when $q$ and $w_1$ overlap.
+On a dyadic axis $[D,2D]$ the reciprocal sum is at most $2$, or at most
+$2/p$ with $p$ forced, by counting multiples of $p$. For the first case
+force $p$ on both $j_1$ and $k_1$. In the second case $q$ is fixed and we
+force $p\mid k_1$ only. The four axis sums thus contribute at most
+$16/p^2$ and $16/p$, respectively. Multiplying by $4N^2/(Hq)$ and
+$Y'|\widehat\psi(0)|/(Hq)$ gives the same saving after summation.
+In both estimates $\sum_q q^{-2}\le4/Q$. This change never applies to
+the signed mean \eqref{eq:full-center}.
 \item In the $d_{\rm gcd}=1$ part of the true mean \eqref{eq:full-center}, we
 keep the $BH$-unit rows and $(n_i,q)=1$, but drop $(n_i,w_i)=1$. Any prime
 $p\mid(n_i,w_i)$ obeys $p>y$, leaving at most $2^J N/y$ bad~$n_i$ per fixed
@@ -2541,7 +2601,8 @@ $w_i$, and at most $4N/(Hq)$ (or $4N/H$ weighted by $1/\varphi(q)\le2^J/q$)
 choices for the companion variable. Summing over $q,w_1,w_2$ again fits within
 $2^{20+12J_2}(1+2V)^4 Y'N^2/(H^2Qy)$.
 \end{enumerate}
-Combining all three cases gives at most $\mathcal H Y'N^2/(H^2Qy)$.
+The three bounds together fit inside Row~5 of
+Table~\ref{tab:counting-budget}, giving at most $\mathcal H Y'N^2/(H^2Qy)$.
 
 \subsection{The rough first-box row variance}\label{subsec:row-variance}
 
@@ -2588,8 +2649,9 @@ together with $G_{BH}\times G_q\cong G_{BHq}$ yields
        \left|\sum_n\alpha_n(\chi_1\chi_q)(n)\right|^2.
 \end{equation}
 Since $(BH,q)=1$, the conductor of $\chi_1\chi_q$ is the product of the
-conductors of $\chi_1$ and $\chi_q$; because $\chi_q\ne\chi_{q,0}$ divides the
-$y$-rough integer~$q$, every character in \eqref{eq:character-parseval} has
+conductors of $\chi_1$ and $\chi_q$. The conductor of the nonprincipal
+$\chi_q$ is a divisor greater than one of the $y$-rough integer $q$.
+Thus every character in \eqref{eq:character-parseval} has
 conductor $r>y$ (for $q=1$, the sum is empty). Setting $D'=BHq$ and
 \[
  V_{D',>y}=\frac1{\varphi(D')}
@@ -2747,32 +2809,94 @@ $j_1k_1\le D_1$ via $P_k=\lceil2S\rceil+1$ as in \eqref{eq:sharp-product-cutoff}
 (at cost $2+\log P_k\le4(1+2V)$) reduces the head to sharp-prefix sums at total
 Abel cost at most $4\cdot10^{200}(1+2V)^6$ (Row~8 of Table~\ref{tab:counting-budget}).
 
-Fixing a $B$-short row, a color $\omega\bmod H$ from \eqref{eq:root-phase}, and
-the five axis cutoffs, grouping pairs by $s=(n_1,n_2)\in[1,N]$ casts each
-sharp-prefix sum directly into Lemma~\ref{lem:uniform-lift-bound} with inner
-weight
+\smallskip\noindent\emph{Identification of the sharp sum.}
+Fix $H,\xi$, a unit row modulo $B$, a sign of $h$, and the five cutoffs.
+Write the $w_1$ cutoff as $j_1k_1\le D_1$. In the formula
+\eqref{eq:sharp-product-cutoff} use
+$I_{j_1}=[S,2S]\cap[1,\lfloor D_1/j_1\rfloor]\cap\mathbb Z$ and
+modulus $P_k$. For a fixed frequency $\ell_1$, the normalized coefficient
+depends on $j_1$ alone and has modulus at most one. Place it outside the
+inner sum. The common frequency weight is already charged in the Abel cost.
+
+Group by $s=(n_1,n_2)\le|n_1-n_2|\le N$ and the color
+$\omega\bmod H$ of \eqref{eq:root-phase}. This color is fixed by the
+outer data. Write $n_i=sr_i$ and put
 \[
- \Gamma_{h,k_1}=\frac{S}{k_1}\lambda_{k_1}\mathbf1_{(k_1,BHv)=1}
-       e_{P_k}(\ell_1 k_1)e_H(h\omega\bar k_1)
-       \mathbf1_{\{h\ \mathrm{in\ fixed\ cutoff\ and\ sign}\}}
+ f_1=(r_1-r_2)/u,\qquad b_1=r_2j_1,\qquad
+ t_1=r_1j_2k_2,\qquad st_1=n_1w_2 .
 \]
-independent of $(b_1,t_1,f_1)$ and outer factor $1/(uj_1Sw_2)\le2/(U_qR^2S^2)$.
+Here $(s,u)=1$, so $f_1$ is a nonzero integer with $|f_1|\le F_s$.
+The dyadic ranges give $b_1\in[L_s,4L_s]$, $t_1\in[M_s,8M_s]$.
+Moreover $(r_1,r_2)=(r_2,w_2)=(j_1,r_1)=(j_1,w_2)=1$, so $(b_1,t_1)=1$.
+The remaining cutoffs on $u,w_2,n_1$ and the row and congruence conditions
+on these outer variables merely select a subset of the tuples in
+Lemma~\ref{lem:uniform-lift-bound}.
+
+The requirements $(k_1,n_1)=(k_1,w_2)=(k_1,c)=1$ are exactly
+$(k_1,cst_1)=1$. The restriction $(k_1,BHv)=1$ is fixed, and
+the third-axis coefficient already imposes its own support. There is no
+remaining $(k_1,qj_1)$ test. For the chosen cutoffs the array is
+\[
+ \Gamma_{h,k_1}=\frac S{k_1}\lambda_{k_1}\mathbf1_{(k_1,BHv)=1}
+ e_{P_k}(\ell_1 k_1)e_H(h\omega\bar k_1)
+ \mathbf1_{\{h\ \mathrm{in\ the\ chosen\ prefix\ and\ sign}\}},
+\]
+understood as zero when the inverse modulo $H$ is unavailable.
+It has modulus at most one and is the same for every $(b_1,t_1,f_1)$.
+The outer weight has modulus at most $1/(uj_1Sw_2)\le2/(U_qR^2S^2)$
+after extracting $Y'$. Lemma~\ref{lem:root-lift} supplies one $Z$ for
+the whole inner sum. After Cauchy--Schwarz its squared modulus is one
+nonnegative summand among all $s$ lifts, with the multiplicity of the
+outer factorization already counted in \eqref{eq:sharp-lift-sum}.
+
 By \eqref{eq:axis-budgets}, $Y'N\ge X/256$, and Lemma~\ref{lem:power-setup},
 \[
  \frac{F_{\max}T_{\rm pois}}{S}\le2^{20}D_J^3(1+2V)^5 X^{-0.006},\qquad
  \frac{F_{\max}T_{\rm pois}^2}{\sqrt{NR}}\le2^{40}D_J^9(1+2V)^{10} X^{-0.01449},
 \]
-and every divisor-function argument in Lemma~\ref{lem:uniform-lift-bound} is
-below $X^2$ up to fixed factors, so $\tau(n)\le K_\tau n^{\eps_\tau}$ gives
+where the first inequality uses $N^2R^2S/X$ and the second uses
+$N^{5/2}HQR^{7/2}S^4/X^2$. Put $L=1+2V$. For a nonempty head,
+$F_{\max}\ge1$ and $RS\le D_J^3 X^{0.54}$. Thus
+\[
+ 2ST_{\rm pois}\le2^{21}D_J^9 L^5 X^{1.074},\qquad
+ 16L_1 S^2=16NRS^2\le16D_J^6 X^{1.415}.
+\]
+Both are below $X^2$ by Lemma~\ref{lem:seven-bounds}\,(7) and
+Table~\ref{tab:counting-budget}, and $4L_1,8M_1\le16L_1 S^2$.
+So every divisor maximum in Lemma~\ref{lem:uniform-lift-bound} is at
+most $K_\tau X^{2\eps_\tau}$. Also
+$32|c|F_{\max}T_{\rm pois}/S\le2^{25}KD_J^3L^5 X^{-0.006}<1$.
+Substitution into that lemma, using Row~8 to absorb the fixed factors
+and powers of $L$, gives
+\[
+ \mathfrak A_0\le\mathcal H X^{-0.006+2\eps_\tau},\qquad
+ \mathfrak A_1\le\mathcal H X^{-0.01449+4\eps_\tau}.
+\]
+The square roots cost at most $2\eps_\tau$ in the exponent, and
+$D_{\rm div}^{3/2}$ costs another $3\eps_\tau$.
+Using $1+\log(2F_{\max})\le L$ in \eqref{eq:sharp-lift-sum}
+and allowing $12\eps_\tau$ in total yields
 \[
  \sum_{1\le s\le N}|W_{2,s}|
  \le\mathcal H^{10}\frac{N^2}{HQ}X^{-0.003+12\eps_\tau}.
 \]
-Restoring the long progression factor~$Y'$, the $BH$ colors
-($\sqrt B\sum_{H,\xi}a(H,\xi)\le X^\sigma\mathcal H/\sqrt B$), the first Cauchy
-factor \eqref{eq:first-cauchy}, and the root weights bounds the nonzero
-frequencies by $X\mathcal H^{20}X^{-0.000984}$ (since
-$-0.0015+6\eps_\tau+\sigma=-0.000984$).
+This bound is for one row and color. There are at most $BH$ such choices.
+Sum their bounds \emph{inside} the second squared factor and restore $Y'$.
+Together with \eqref{eq:first-cauchy}, the scale factor under the square
+root (apart from logarithms, constants and the saving) is
+\[
+ YQ\cdot BH\cdot Y'\frac{N^2}{HQ}=BYY'N^2 .
+\]
+Now $N\sqrt{YY'}\le2C_x\sqrt v\,X$ and
+\[
+ \sqrt B\sum_{H,\xi}a(H,\xi)
+ \le \frac{X^\sigma}{\sqrt B}\sum_{H,\xi}\frac{a(H,\xi)}H
+ \le X^\sigma\mathcal H ,
+\]
+since $BH\le X^\sigma$. Including the Abel cost and both signs,
+Rows~6 and~8 of Table~\ref{tab:counting-budget} thus give at most
+$X\mathcal H^{20}X^{-0.000984}$ for the nonzero frequencies, since
+$-0.0015+6\eps_\tau+\sigma=-0.000984$.
 
 Collecting all five error layers of Table~\ref{tab:means-decomp}, the
 bottleneck saving is $X^{-\beta/4}$. Multiplying by the Heath--Brown,
@@ -2940,7 +3064,12 @@ prime discrepancy splits identically as
 \]
 The first sum divided by $U_*$ contributes at most
 $2W_0V^{k+1}X^{-\beta/5}/\eta\le2V^{k+1}X^{-\beta/10}/\eta\le\rho$ by
-Lemma~\ref{lem:seven-bounds}\,(7). In the second sum, $BH\le X^{0.001}$,
+Lemma~\ref{lem:seven-bounds}\,(7). For the second term, the choice of
+$q_1,p_{\rm exc}$ was made at fixed $X$ before choosing a coordinate.
+If $q_1=1$, $\mathcal A(BH)$ is automatic. Otherwise $p_{\rm exc}\mid q_1$
+and $p_{\rm exc}\nmid BH$ by Proposition~\ref{prop:deletion}, so the same
+$\mathcal A(BH)$ holds in every row. We may thus use \eqref{eq:BV} with
+$n=H$, since $(B,H)=1$. Here $BH\le X^{0.001}$,
 $\sum_\xi a(H,\xi)\le L_f^{2k}\tau(H)^{j_b}$, and
 $\sum_d|\lambda_d^+|/\varphi(d)\le4V^2$, so multiplying
 \eqref{eq:normalized-bv} (from Theorem~\ref{thm:weighted-bv} and
@@ -3123,24 +3252,18 @@ integer $M\in[M_0,B_{36}]$ is excluded, where
 \end{proof}
 
 \subsection{Remaining open range, research directions, and verification}
-This paper excludes $M\in[M_0,B_{36}]$ (Theorem~\ref{thm:lower}) and
-$M\ge M_{\mathrm{eff}}$ (Theorem~\ref{thm:effective}), leaving the finite set
-$[2,M_0)\cup(B_{36},M_{\mathrm{eff}})$ open within the present self-contained
-verification (apart from any smaller initial prefix certified by independent
-published computations), so Erd\H{o}s Problem~\#287 for all integers $M\ge2$ is
-not completely settled here. In the companion paper~\cite{ChenDensity1}
-(Concept DOI \href{https://doi.org/10.5281/zenodo.25003490}{10.5281/zenodo.25003490},
-Version~1.3 at \href{https://doi.org/10.5281/zenodo.25079899}{10.5281/zenodo.25079899}),
-a separate Siegel-free $\theta=1/2$ Maynard--Tao argument at dimension $k=63$
-(degree~$14$, $218$ exact rational coefficients, using no level above $1/2$ and
-no Lichtman input) drops one full exponential level on the density scale,
-proving explicit double-exponential logarithmic density~$1$ and upper natural
-density~$1$ beyond $2^{2^{5.893\times10^{18}}}$, together with explicit
-positive lower natural density $>1/99$ beyond $2^{2^{1.996\times10^{15}}}$.
+Theorems~\ref{thm:lower} and~\ref{thm:effective} leave
+$[2,M_0)\cup(B_{36},M_{\mathrm{eff}})$ outside their coverage.
+The independent density argument in~\cite{ChenDensity1} uses a
+$63$-dimensional polynomial at level $1/2$. It gives logarithmic and
+upper natural density one and a uniform lower bound $1/99$ on the
+excluded proportion for $Z\ge169\cdot2^{2^{C_0}}$ with
+$C_0<1.996\times10^{15}$. These density bounds still allow isolated
+exceptions.
 
 \begin{remark}[Directions for further research]\label{rem:research-directions}
-Four natural avenues suggest themselves for narrowing the remaining finite gap
-$(B_{36},M_{\mathrm{eff}})$ and sharpening the methods of this paper:
+Four questions concern the large intervening interval
+$(B_{36},M_{\mathrm{eff}})$ and the methods of this paper.
 \begin{enumerate}
 \item \emph{Raising the sieve level or improving the distance-graph ratio.}
 Our occupancy margin $26/7-5003/1350\approx0.00836$ is tight, forcing
@@ -3163,11 +3286,12 @@ achieves $\lg K<\frac13 k^{43/4}$. Adapting the quadratic-CRT compression of
 in $\lg K$ toward $k^6$, though the dominant bottleneck remains
 $k=26\cdot2^{L_f}$.
 \item \emph{Formalization and lower-frontier computation.}
-Extending Pocklington chains upward from $B_{36}>2.34\times10^{1025}$ is
-computationally inexpensive (each hop multiplies the frontier by nearly~$\e$),
-whereas independently formalizing both the lower finite prefix $[2,M_0)$ and
-the analytic sieve and Weil--Estermann estimates in a proof assistant remains
-an open benchmark problem.
+Each further step of this type can enlarge the endpoint by at most
+a factor close to $\e$. It remains important to distinguish an independently
+replayable prefix below $M_0$, the much larger interval up to the upper
+threshold, and a formal verification of the analytic estimates. The proofs
+in this paper use only the finite interval of Theorem~\ref{thm:lower} for
+the lower extension.
 \end{enumerate}
 \end{remark}
 
@@ -3181,26 +3305,23 @@ main term (Lichtman~\cite{Lichtman}), the complete-modulus Weil--Estermann
 bound~\cite[Corollary~11.12]{IK}, Mertens' prime-product
 theorem~\cite{Mertens}, Akbary--Hambrook~\cite[Theorem~1.2]{AkbaryHambrook},
 Broadbent, Kadiri, Lumley, Ng, and Wilk~\cite[Theorem~1 and Table~15]{Broadbent},
-and McCurley's product zero-free region~\cite[Theorem~1]{McCurley} (constant
-$R_{\rm Mc}=9.645908801$, also recorded in Bordignon~\cite[Theorem~1.1]{Bordignon});
+and McCurley's product zero-free region~\cite[Theorem~1]{McCurley}.
+Our choice $R_{\rm Mc}=9.645908801$ is conservative relative to $9.6459$
+in Bordignon~\cite[Theorem~1.1]{Bordignon}.
 Banks, Freiberg, and Maynard~\cite{BFM} motivate the square-weight
 construction, while the Heath--Brown identity~\cite{HeathBrown}, rough
 large-sieve row variance, and elementary class-number exclusion are derived
 directly in the text.
 
-Two accompanying exact-arithmetic Python~3 programs
-(\texttt{verify\_\allowbreak effective\_\allowbreak main.py} and
-\texttt{verify\_\allowbreak asymptotic\_\allowbreak constants.py}) check the
-$26$-class distance graph, geometric margins, linear exponent polytopes,
-common-divisor lifting identities \eqref{eq:lift-congruences}--\eqref{eq:lift-sum},
-four-term periodic means \eqref{eq:four-periodic-means}, double-long curved
-covers, all nine itemized counting factors of Table~\ref{tab:counting-budget},
-all seven threshold comparisons of Lemma~\ref{lem:seven-bounds}, all $37$
-Pocklington primality witnesses of Table~\ref{tab:pocklington}, and displayed
-constants in the TeX source. Archived versions of this preprint and its
-verification suite are maintained on Zenodo under persistent Concept DOI
+The accompanying Python~3 programs check arithmetic in the graph,
+template, exponent and occupancy estimates and all $37$ Pocklington
+witnesses in Table~\ref{tab:pocklington}. A separate finite test compares
+roots, lifts, same-side collisions and cutoff coefficients in small examples.
+These checks leave the analytic estimates, including the signed row bound,
+to mathematical review. This working revision is local. The preceding
+versions are on Zenodo under the concept DOI
 \href{https://doi.org/10.5281/zenodo.24973323}{doi:10.5281/zenodo.24973323}
-(which always resolves to the latest version; Version~2.3 is archived at
+(version v2.3.0 is archived at
 \href{https://doi.org/10.5281/zenodo.25079898}{doi:10.5281/zenodo.25079898})
 and on GitHub
 (\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}{github.com/Usernames686/erdos-287-\allowbreak asymptotic-\allowbreak preprint}).
@@ -3253,6 +3374,15 @@ P. Erd\H{o}s and R. L. Graham,
 \emph{Old and New Problems and Results in Combinatorial Number Theory},
 Monographies de L'Enseignement Math\'ematique, vol.~28,
 Universit\'e de Gen\`eve, Geneva, 1980.
+
+\bibitem{Ramji}
+R. Ramji, \emph{Erd\H{o}s 287 Lean project}, source and documentation,
+\href{https://github.com/Zed-Rez/erdos-287-lean/tree/2b2ecb1022cc3bfe249d9733003d3488f2d3027f}{revision \texttt{2b2ecb1}} (2026).
+See especially \texttt{P287/Conditional.lean} and \texttt{P287/Main28.lean}.
+
+\bibitem{Huang}
+Huang (RexHannes), \emph{Erd\H{o}s 287 proof search},
+\href{https://github.com/RexHannes/erdos-287-proof-search/commit/376ccc0cd8f56f6e5a2040df41cd647382d4476c}{revision \texttt{376ccc0}} (4 December 2026).
 
 \bibitem{HeathBrown}
 D. R. Heath-Brown,

@@ -1,0 +1,28 @@
+Lean (version 4.27.0, arm64-apple-darwin24.6.0, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+EcppChainNumbers passed
+EcppRowPoints passed
+EcppJacobianSteps passed
+EcppJacobianRows passed
+EcppJacobianIntegers passed
+Checking certificate rows 1–6 with the Lean kernel
+Checking certificate rows 7–12 with the Lean kernel
+Checking certificate rows 13–18 with the Lean kernel
+Checking certificate rows 19–24 with the Lean kernel
+Checking certificate rows 25–30 with the Lean kernel
+Checking certificate rows 31–36 with the Lean kernel
+Checking certificate rows 37–42 with the Lean kernel
+Checking certificate rows 43–48 with the Lean kernel
+Checking certificate rows 49–54 with the Lean kernel
+Checking certificate rows 55–60 with the Lean kernel
+Checking certificate rows 61–66 with the Lean kernel
+Checking certificate rows 67–72 with the Lean kernel
+Checking certificate rows 73–78 with the Lean kernel
+Checking certificate rows 79–84 with the Lean kernel
+Checking certificate rows 85–90 with the Lean kernel
+Checking certificate rows 91–96 with the Lean kernel
+Checking certificate rows 97–102 with the Lean kernel
+Checking certificate rows 103–108 with the Lean kernel
+Checking certificate rows 109–114 with the Lean kernel
+Checking certificate rows 115–115 with the Lean kernel
+Assembling the candidate primality theorem
+'Erdos287.EcppChainNumbers.candidate_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

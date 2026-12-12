@@ -1,0 +1,7 @@
+'Erdos287.Anchor2008.next_eq' depends on axioms: [propext]
+'_private.Anchor2008.0.Erdos287.Anchor2008.trace_full' depends on axioms: [propext]
+'_private.Anchor2008.0.Erdos287.Anchor2008.trace_short' depends on axioms: [propext]
+'Erdos287.Anchor2008.V_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos287.Anchor2008.window_bounds' depends on axioms: [propext]
+'Erdos287.Anchor2008.all_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos287.Anchor2008.through_3001q' depends on axioms: [propext, Classical.choice, Quot.sound]

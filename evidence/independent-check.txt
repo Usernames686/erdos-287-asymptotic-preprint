@@ -1,0 +1,9 @@
+TeX SHA-256 2c0ec4aa4b3d9fbf6449fbd7e840ca4c25804f1494091252859b9fe126fc9cb3
+Strict Lean endpoint and inclusive TeX start agree at M_0.
+37/37 primes Q, Pocklington tests, printed endpoints and interval links passed.
+M_0 = 7.2271776128808... x 10^1009
+B_36 = 2.3427991752632... x 10^1025
+Lift and row exponent arithmetic passed, conditional on the size estimates.
+Paper 1 occupancy lower bound minus 7 = 1271842471/60671462000000
+Paper 2 conservative moment margin = 9624729024667357870964313/10000000000000000000000000000 > 0.00096
+These checks do not reprove analytic estimates or replay the Lean prefix.

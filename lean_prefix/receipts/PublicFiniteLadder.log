@@ -1,0 +1,2 @@
+'Erdos287.PublicFiniteReplay.exact_B' does not depend on any axioms
+'Erdos287.PublicFiniteReplay.through_B' depends on axioms: [propext, Classical.choice, Quot.sound]

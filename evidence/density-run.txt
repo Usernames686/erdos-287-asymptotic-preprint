@@ -1,0 +1,24 @@
+k=63, degree=14, pivot=218, 218 terms, max |h|=100000000000000000000
+402004079 < 10^8 M(F) < 402004080; I>2^-405
+CRT power (1, 8, 16): 2 primes, K has 571 bits
+CRT power (1, 2, 31): 2 primes, K has 565 bits
+CRT packed (1, 20, 64): 3 primes, K has 425 bits
+CRT packed (1, 32, 1024): 3 primes, K has 524 bits
+CRT packed (1, 6, 11, 16): 13 primes, K has 2716 bits
+CRT equal (0, 1, 2, 3): 11 primes, K has 1724 bits
+CRT equal (0, 1, 2, 3, 4): 32 primes, K has 14867 bits
+D_pow=28412857872867825
+B_pow=40917667398878277
+D_all=459206226916542
+D_geo=233824620920751
+B_crt=90997293124836
+K_0=97798585507623
+C_0=1995971710152462
+G=9352984836830040
+C_1=2946190223601462600
+C_1'=5892380447202925201
+C_dyad=5873674477529265121
+C_log=5873674477529265123
+PASS — exact integrals, CRT, sieve budgets, density constants, and TeX comparison
+PDF PASS — 33 pages, 0 warnings, 0 errors, SHA-256 b10af0c147952382eb9ecf8ff0ec6f415b3643b495ae42d13c5f260af724264d
+Report written — VERIFICATION.md

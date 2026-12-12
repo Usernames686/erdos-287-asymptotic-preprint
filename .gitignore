@@ -8,3 +8,6 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# Lean replay receipts distributed with the working revision
+!lean_prefix/receipts/*.log

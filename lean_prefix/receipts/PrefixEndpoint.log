@@ -1,0 +1,2 @@
+'Erdos287.PrefixEndpoint.right_boundary' depends on axioms: [propext]
+'Erdos287.PrefixEndpoint.before_first' depends on axioms: [propext, Classical.choice, Quot.sound]

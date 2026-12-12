@@ -11,18 +11,20 @@ PASS. The complete integer/rational verifier and requested optional checks passe
 | Independent coefficient recurrence | matched for all Gram labels |
 | Siegel-free, distribution, sieve, and density budgets | PASS |
 | TeX theorem and metadata consistency | PASS |
-| Optional arXiv source checks | not requested |
+| Finite local products, model endpoints and 63 error terms | PASS |
+| Optional arXiv source checks | 3 / 3 |
 | Tectonic compiler | Tectonic 0.17.0 |
 | PDF pages | 33 |
+| Typeset coefficients matched, both page headings present | 110 + 108 |
 | Compiler warnings / errors | 0 / 0 |
-| PDF text blocks checked | 746 |
+| PDF text blocks checked | 1242 |
 | Minimum text-to-page margin | 318021/4096 pt |
-| Internal / external PDF links | 225 / 19 |
-| PDF SHA-256 | f4429262404259fa770f375fc15e919d5a429fa2af5dc7921ef2be555bbc750f |
+| Internal / external PDF links | 221 / 19 |
+| PDF SHA-256 | b10af0c147952382eb9ecf8ff0ec6f415b3643b495ae42d13c5f260af724264d |
 
 ## Reproduction
 
-    python3 -B verify_double_exp_density1.py --build
+    python3 -B verify_double_exp_density1.py --check-sources --refs-dir PATH --build
 
 The default arithmetic run reads only this verifier and the adjacent TeX source. The optional source mode reads the three local arXiv TeX files. The build confines its Tectonic cache and scratch files to a temporary directory in this package.
 

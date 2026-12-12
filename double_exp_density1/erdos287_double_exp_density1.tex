@@ -64,7 +64,7 @@
 \subjclass[2020]{Primary 11D68; Secondary 11N36, 11N13, 11A41}
 \keywords{Egyptian fractions, Erd\H{o}s problem 287, consecutive integer gaps,
 Maynard--Tao sieve, explicit Bombieri--Vinogradov theorem, logarithmic density}
-\date{December 2026 (Version~1.3)}
+\date{12 December 2026 (working revision of v1.3.0)}
 
 \begin{document}
 \begin{abstract}
@@ -76,19 +76,16 @@ unconditional density theorems for $\Ecal$ at a double-exponential scale using
 a $63$-dimensional degree-$14$ symmetric Maynard--Tao polynomial certificate,
 a Siegel-free prime distribution argument strictly at the classical
 Bombieri--Vinogradov level $1/2$, and two deterministic quadratic Chinese
-Remainder Theorem divisibility templates. We obtain an explicit $O(S/\lg S)$
-bound on bad dyadic blocks, an explicit rate for logarithmic density one,
-upper natural density one beyond $2^{2^{5.893\times10^{18}}}$, and positive
-lower natural density exceeding $1/99$ (together with positive lower
-logarithmic density) beyond $2^{2^{1.996\times10^{15}}}$. These results do not
-establish lower natural density one (indeed, we construct abstract barrier
-models showing that our bad-block and multiplicative-interval bounds alone
-cannot force lower natural density one), nor do they exclude all sufficiently
-large integers~$M$. No distribution exponent above $1/2$, no ineffective Siegel
-bound, and no hypothesis on exceptional zeros is invoked. All finite arithmetic
-assertions, including the $218$ rational coefficients of the polynomial
-certificate, are verified in exact integer and rational arithmetic by an
-accompanying standalone script.
+Remainder Theorem divisibility templates. We bound the number of bad dyadic blocks by $O(S/\lg S)$
+up to exponent $S$ and give a logarithmic density estimate for
+$Z\ge 2^{2^{C_1'}}$, where $C_1'<5.893\times10^{18}$. This gives
+logarithmic density one and upper natural density one. At every
+$Z\ge169\cdot2^{2^{C_0}}$, where $C_0<1.996\times10^{15}$, the excluded
+proportion exceeds $1/99$. Two abstract examples show why these window
+and interval estimates alone cannot give lower natural density one.
+Eventual exclusion is left open by this argument. A standalone script
+checks the $218$ nonzero coefficients, the associated integrals and
+selected numerical inequalities using integer and rational arithmetic.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -205,31 +202,27 @@ and the lower logarithmic density of $\Ecal$ is at least $1/\log169$.
 \end{theorem}
 
 \begin{remark}[A barrier to lower natural density one]\label{rem:barrier}
-Theorem~\ref{thm:log-density} establishes logarithmic density one and upper
-natural density one, but not lower natural density one. This is not merely a
-weakness in how we deduce density bounds from \eqref{eq:window-bad} and
-\eqref{eq:long-interval}: Proposition~\ref{prop:barrier-models} in
-Section~\ref{sec:transfer} constructs two explicit abstract subsets of
-$\mathbb Z_{\ge2}$ satisfying both the bad-block bound \eqref{eq:window-bad}
-and the interval property \eqref{eq:long-interval} whose lower natural density
-is strictly less than $4/5$ (and even less than $1/2$ under \eqref{eq:window-bad}
-alone).
+Theorem~\ref{thm:log-density} gives logarithmic and upper natural
+density one. Proposition~\ref{prop:barrier-models} shows what these estimates
+leave open. The first model obeys \eqref{eq:window-bad} and has lower
+natural density $1/2$. The second obeys both \eqref{eq:window-bad} and
+\eqref{eq:long-interval} and has lower natural density $4/5$.
+These examples impose no upper bound on the lower natural density of $\Ecal$.
 \end{remark}
 
 \subsection*{Relation to the companion full-tail paper and reading order}
-Together with the companion paper~\cite{ChenAsymptotic}, these two articles
-form a two-part study of Erd\H{o}s Problem~\#287. Readers approaching this work
-for the first time are encouraged to start with the present article: it is
-completely self-contained, stays strictly at the classical
-Bombieri--Vinogradov level~$1/2$, replaces the infinite-dimensional sieve with
-a single explicit $63$-dimensional polynomial, and lowers the threshold by an
-entire exponential tower, from triple exponential to double exponential. The
-companion paper~\cite{ChenAsymptotic} then develops the substantially heavier
-$26$-class distance-graph reduction, level-$27/50$ dispersion and two-stage
-Rosser sieve, and $36$-hop Pocklington prime chain required to establish
-full-tail exclusion ($M\ge M_{\rm eff}$) alongside an explicit lower exclusion
-frontier exceeding $2.34\times10^{1025}$. Table~\ref{tab:comparison} summarizes the main
-differences.
+This paper and~\cite{ChenAsymptotic} share an adjacent-omission argument,
+CRT constructions, sieve weights and exceptional-conductor deletion.
+An eventual exclusion theorem would imply natural density one. Here the
+quantitative window estimate and the lower threshold come from an independent
+argument at the classical level $1/2$, without the companion dispersion
+estimate. Table~\ref{tab:comparison} compares the conclusions.
+
+For context, Ramji's project~\cite{Ramji} describes an adjacent-pair
+criterion and reports a finite prefix up to about $3.209392\times10^{958}$.
+Huang~\cite{Huang} reports the separate interval
+$[2^{4423}-1,\lfloor1957\cdot2^{4423}/720\rfloor]$.
+The latter interval is isolated. Neither computation is used below.
 
 \begin{table}[ht]
 \centering
@@ -260,17 +253,14 @@ Siegel zeros
 \end{table}
 
 \subsection*{Use of AI-assisted tools and verification}
-Large language model reasoning and coding assistants were used during the
-preparation of this manuscript to assist with algebraic bookkeeping, exposition
-and readability restructuring, internal consistency checks, and authoring the
-accompanying exact-arithmetic verification scripts. Every finite arithmetic
-assertion, explicit numerical inequality, and tabulated certificate in the
-manuscript is independently verified in exact integer and rational arithmetic
-(with no floating-point operations) by the accompanying standalone Python~3
-scripts, conditional on the analytic arguments proved in the text and the cited
-external theorems; the scripts do not claim to machine-formalize the analytic
-proofs. The author reviewed all mathematical arguments, computations, and
-references and assumes full responsibility for the entire manuscript.
+AI tools assisted with the development and drafting of arguments
+in Sections~2--6, including the polynomial calculation, prime estimates,
+CRT constructions and density deductions. They also assisted with exposition,
+citation searches and checks, the appendices and verification code.
+In this revision they helped rederive the finite measure comparison and
+error sum in Section~4 and the window and limit arguments in Section~6.
+Section~7 specifies the scope of the computations. The analytic proofs and
+the use of external results require independent mathematical review.
 
 \section{Overview of the proof and guiding heuristics}
 \label{sec:overview}
@@ -643,7 +633,9 @@ most one zero in the region
  \qquad R_0=9.645908801,
 \end{equation}
 and if such a zero exists, it is real, simple, and belongs to a nonprincipal
-real character.
+real character. Theorem~1.1 of~\cite{Bordignon} prints $9.6459$.
+The slightly larger $R_0$ in \eqref{eq:mccurley} restricts the region,
+so that the quoted result suffices.
 
 \subsection{Siegel-free lower bound and single-prime deletion}\label{subsec:siegel-free}
 To eliminate small exceptional conductors without invoking Siegel's theorem,
@@ -866,6 +858,8 @@ $|z-s_0|\le6\delta$. Cauchy's derivative bound on circles of radius $2\delta$
 then gives $|L'(z,\chi)/L(z,\chi)|\le24\sqrt V/(2\delta)=12000V<V^2$
 throughout $|z-s_0|\le4\delta$.
 
+For the contour estimate allow $X\le y\le2Z_X$, so that both arguments
+of the forward difference below are covered by $\log(2Z_X)\le2V$.
 Consider the once-smoothed sum
 $\Psi_1(y,\chi)=\sum_{m\le y}(y-m)\Lambda(m)\chi(m)$, represented by Perron's
 formula with kernel $y^{s+1}/(s(s+1))$ along $\Re s=c:=1+1/V$. Note that
@@ -893,6 +887,7 @@ Summing these three contributions and applying \eqref{eq:elem-scales} gives
  \le 1000y^2V^2(T_1^{-1}+\e^{-\sqrt V/1000})
  \le y^2V^{-100\beta_0}.
 \]
+Returning to $X\le y\le Z_X$, we have $y+h_y\le2Z_X$.
 Taking the forward difference $[\Psi_1(y+h_y,\chi)-\Psi_1(y,\chi)]/h_y$ with
 step $h_y=yV^{-10\beta_0}\ge1$ and bounding the short interval $(y,y+h_y]$
 trivially by $(h_y+1)\log(2y)\le2h_y\log(2y)$ yields \eqref{eq:small-psi}.
@@ -951,9 +946,13 @@ There are at most $2V$ dyadic blocks, $(\log Z_X)^{7/2}\le(2V)^{7/2}<12V^{7/2}$,
 $3400\cdot12\cdot2<10^6$, and $\sum Q_j^{-1}\le2V^{-\beta_0}$; moreover, since
 $Q=X^{499/1000}$ (with $2\alpha+1/1000=499/1000$), the last three terms inside
 the parentheses are bounded by $4KX^{999/1000}$. Combining these blocks with
-Lemma~\ref{lem:small-cond} for nonprincipal primitive conductors $1<f\le Q_0$
-(at most $Q_0^2$ characters, each scaled by $2\cdot2V\le4V^2$), accounting for
-imprimitive-to-primitive reduction ($|\psi(y,\chi_q)-\psi(y,\chi_f)|\le\omega(q)\log y\le4V^2$)
+Lemma~\ref{lem:small-cond} costs at most $4V Q_0 Z_X V^{-9\beta_0}$.
+Indeed, for each $1<f\le Q_0$ coprime to $P$, there are at most
+$\varphiD(f)$ primitive characters. Their number cancels the conductor
+factor in $1/\varphiD(fm)\le1/(\varphiD(f)\varphiD(m))$, leaving at most
+$2V$ by \eqref{eq:phi-harmonic} for each endpoint.
+Accounting also for imprimitive reduction
+($|\psi(y,\chi_q)-\psi(y,\chi_f)|\le\omega(q)\log y\le4V^2$)
 and prime powers ($|\psi(y)-\vartheta(y)|\le2\sqrt{Z_X}\log Z_X\le4\sqrt{Z_X}V$)
 yields
 \begin{align*}
@@ -1004,7 +1003,9 @@ with $\{(t_0,\dots,t_{k-1})\in\mathbb R_{\ge0}^k:\sum_{j=0}^{k-1}t_j\le1\}$),
 write $\mathbf t(\mathbf u)=(\log u_j/L_R)_{j=0}^{k-1}$ for any tuple
 $\mathbf u=(u_0,\dots,u_{k-1})$ of positive integers. A superscript star on a
 sum indicates that the product of all tuple entries is square-free and coprime
-to $WP$. Using the polynomial $F$ of Proposition~\ref{prop:poly-cert} (extended
+to $WP$. In a double sum the star applies separately to $\mathbf u$
+and $\mathbf v$. A prime may occur on both sides.
+Using the polynomial $F$ of Proposition~\ref{prop:poly-cert} (extended
 by zero outside $\Delta_k$), define the Selberg weights
 \begin{align}
  \lambda_{\mathbf d}&=\left(\prod_{j=0}^{k-1}\mu(d_j)d_j\right)
@@ -1086,10 +1087,20 @@ Multiplying by~$4$ gives $|\Sigma_0(x)-\sigma_0\log x|\le2^{19}W<C_{\rm harm}$, 
 \eqref{eq:G0}.
 \end{proof}
 
+For fixed $R$, set $\mathcal P_R=\{p\le R:p\text{ prime},\ p\nmid W^*\}$.
+All products of local measures below run over $\mathcal P_R$.
+Indeed each nonconstant term at $p>R$ shifts at least one coordinate
+by $\log p/L_R>1$. All other shifts are nonnegative. The term therefore
+vanishes against $F(\mathbf x)F(\mathbf y)$ by simplex support.
+We retain an eligible prime $p=R$, since $F$ may be nonzero on the boundary.
+This gives an exact finite product and requires no total-variation
+limit for the diagonal factors. Lemma~\ref{lem:G0} concerns the full
+arithmetic sum.
+
 We now compare the local main-term sums emerging from expanding the square in
 \eqref{eq:selberg-weight},
 \[
- \mathcal M_0=\sum_{\mathbf d,\mathbf e}^{\dagger}
+ \mathcal M_{\rm tot}=\sum_{\mathbf d,\mathbf e}^{\dagger}
   \frac{\lambda_{\mathbf d}\lambda_{\mathbf e}}{\lcm(\mathbf d,\mathbf e)},
  \qquad
  \mathcal M_i=\sum_{\substack{\mathbf d,\mathbf e\\d_i=e_i=1}}^{\dagger}
@@ -1103,34 +1114,34 @@ $j\ne j'$). Substituting \eqref{eq:lambda-weight} for $\lambda_{\mathbf d}$
 (summed over $\mathbf u$) and $\lambda_{\mathbf e}$ (summed over $\mathbf v$)
 and interchanging summations yields
 \[
- \mathcal M_0=\sum_{\mathbf u,\mathbf v}^{*}\mu_0(\mathbf u,\mathbf v)\,
+ \mathcal M_{\rm tot}=\sum_{\mathbf u,\mathbf v}^{*}\mu_{\rm tot}(\mathbf u,\mathbf v)\,
   F(\mathbf t(\mathbf u))F(\mathbf t(\mathbf v)),
  \qquad
  \mathcal M_i=\sum_{\mathbf u,\mathbf v}^{*}\mu_i(\mathbf u,\mathbf v)\,
   F(\mathbf t(\mathbf u))F(\mathbf t(\mathbf v)),
 \]
 where each weight $\mu_\bullet(\mathbf u,\mathbf v)$ factors multiplicatively
-across primes $p\nmid W^*$. Equivalently, $\mathcal M_0$ and $\mathcal M_i$ are
+across primes $p\nmid W^*$. Equivalently, $\mathcal M_{\rm tot}$ and $\mathcal M_i$ are
 the evaluations of the bilinear test function
-$(\mathbf x,\mathbf y)\mapsto F(\mathbf x)F(\mathbf y)$ against global product
-measures $\prod_{p\nmid W^*}\mathcal K_p^{(0)}$ and $\prod_{p\nmid W^*}\mathcal K_p^{(i)}$ in
+$(\mathbf x,\mathbf y)\mapsto F(\mathbf x)F(\mathbf y)$ against finite product
+measures $\prod_{p\in\mathcal P_R}\mathcal K_p^{(\rm tot)}$ and $\prod_{p\in\mathcal P_R}\mathcal K_p^{(i)}$ in
 $\mathcal A_{2k}$. At each prime $p\nmid W^*$, because the starred sum requires $p$ to divide at
 most one coordinate of $\mathbf u$ and at most one coordinate of $\mathbf v$,
 the inner M\"obius sum over compatible pairs $(d_j\mid u_j,\,e_j\mid v_j)$
 replaces each active divisor $d_j$ or $e_j$ by $1$ or $-p$, scales by
 $\rho_p=1/(p-1)$ for each side divisible by~$p$, and divides by $p$ (in
-$\mathcal M_0$) or $p-1$ (in $\mathcal M_i$, where $d_i=e_i=1$) whenever at
+$\mathcal M_{\rm tot}$) or $p-1$ (in $\mathcal M_i$, where $d_i=e_i=1$) whenever at
 least one of $\mathbf d,\mathbf e$ is divisible by~$p$. For illustration:
 (i)~if $p$ divides only $u_i$, then $d_i\in\{1,p\}$ yields $\rho_p(1-p/p)=0$ in
-$\mathcal M_0$, whereas $d_i=1$ is forced in $\mathcal M_i$, leaving $\rho_p$;
+$\mathcal M_{\rm tot}$, whereas $d_i=1$ is forced in $\mathcal M_i$, leaving $\rho_p$;
 (ii)~if $p$ divides both $u_j$ and $v_j$ at the same $j\ne i$, all four pairs
 $(d_j,e_j)\in\{1,p\}^2$ are compatible, giving $\rho_p^2(1-1-1+p)=\rho_p$ in
-$\mathcal M_0$ and
+$\mathcal M_{\rm tot}$ and
 $\rho_p^2\bigl(1-\tfrac{2p}{p-1}+\tfrac{p^2}{p-1}\bigr)
 =\rho_p^2\bigl(1+((p-1)^2-1)\rho_p\bigr)=\rho_p+\rho_p^2-\rho_p^3$ in $\mathcal M_i$; and
 (iii)~if $p$ divides $u_j$ and $v_{j'}$ at distinct coordinates $j\ne j'$ with
 $j,j'\ne i$, the incompatible choice $(p,p)$ is omitted, leaving
-$\rho_p^2(1-1-1)=-\rho_p^2$ in $\mathcal M_0$ and
+$\rho_p^2(1-1-1)=-\rho_p^2$ in $\mathcal M_{\rm tot}$ and
 $\rho_p^2\bigl(1-\tfrac{2p}{p-1}\bigr)=-\rho_p^2-2\rho_p^3$ in $\mathcal M_i$.
 Evaluating the remaining three patterns in the same way produces all six rows
 of Table~\ref{tab:local-measure}. (When $P>1$, no sieve label is divisible
@@ -1141,21 +1152,21 @@ illustrating the algebra before passing to $p>w$): if $5$ divides both $u_j$
 and $v_j$ at the same index $j\ne i$, the four compatible pairs
 $(d_j,e_j)\in\{1,5\}^2$ contribute
 $\frac{1}{4^2}\bigl(1-\frac{5}{5}-\frac{5}{5}+\frac{25}{5}\bigr)=\frac{4}{16}=\frac{1}{4}=\rho_5$
-in $\mathcal M_0$ and
+in $\mathcal M_{\rm tot}$ and
 $\frac{1}{4^2}\bigl(1-\frac{5}{4}-\frac{5}{4}+\frac{25}{4}\bigr)=\frac{19}{64}
 =\frac{1}{4}+\frac{1}{16}-\frac{1}{64}=\rho_5+\rho_5^2-\rho_5^3$ in $\mathcal M_i$;
 when $5$ divides $u_j$ and $v_{j'}$ at distinct indices $j,j'\ne i$, omitting
-$(5,5)$ leaves $\frac{1}{16}(1-1-1)=-\frac{1}{16}=-\rho_5^2$ in $\mathcal M_0$
+$(5,5)$ leaves $\frac{1}{16}(1-1-1)=-\frac{1}{16}=-\rho_5^2$ in $\mathcal M_{\rm tot}$
 and $\frac{1}{16}(1-\frac{5}{4}-\frac{5}{4})=-\frac{6}{64}=-\rho_5^2-2\rho_5^3$
 in $\mathcal M_i$.
 
 \begin{table}[ht]
 \centering
-\caption{Local second-moment coefficients of $\mathcal K_p^{(0)},\mathcal K_p^{(i)}\in\mathcal A_{2k}$ at a prime {$p\nmid W^*$}, where $\rho_p=1/(p-1)$.}
+\caption{Local second-moment coefficients of $\mathcal K_p^{(\rm tot)},\mathcal K_p^{(i)}\in\mathcal A_{2k}$ at a prime {$p\nmid W^*$}, where $\rho_p=1/(p-1)$.}
 \label{tab:local-measure}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Positions of $p$ in $(\mathbf u,\mathbf v)$ & Zeroth moment ($\mathcal M_0$) & $i$th prime moment ($\mathcal M_i$)\\
+Positions of $p$ in $(\mathbf u,\mathbf v)$ & Zeroth moment ($\mathcal M_{\rm tot}$) & $i$th prime moment ($\mathcal M_i$)\\
 \midrule
 one side at $i$ & $0$ & $\rho_p$\\
 one side at $j\ne i$ & $0$ & $-\rho_p^2$\\
@@ -1169,9 +1180,9 @@ different coordinates, neither $i$ & $-\rho_p^2$ & $-\rho_p^2-2\rho_p^3$\\
 
 \begin{lemma}[Diagonalization and Stieltjes passage to simplex integrals]\label{lem:diag-stieltjes}
 Assume \eqref{eq:window-hyp} and put $\widetilde L_R=\sigma_0L_R$. Then the local main
-terms $\mathcal M_0$ and $\mathcal M_i$ ($0\le i<k$) satisfy
+terms $\mathcal M_{\rm tot}$ and $\mathcal M_i$ ($0\le i<k$) satisfy
 \begin{equation}\label{eq:local-main}
- \left|\frac{\mathcal M_0}{\widetilde L_R^k}-I(F)\right|\le10^{-6}I(F),
+ \left|\frac{\mathcal M_{\rm tot}}{\widetilde L_R^k}-I(F)\right|\le10^{-6}I(F),
  \qquad
  \left|\frac{\mathcal M_i}{\widetilde L_R^{k+1}}-J(F)\right|\le10^{-6}I(F).
 \end{equation}
@@ -1182,19 +1193,20 @@ terms $\mathcal M_0$ and $\mathcal M_i$ ($0\le i<k$) satisfy
 Inside $\mathcal A_{2k}$, we factor each local measure $\mathcal K_p$ against
 its diagonal main factor
 \begin{align*}
- \mathcal D_p^{(0)}&=\prod_{j=0}^{k-1}\bigl(1+\rho_pT_{p,j}^{(1)}T_{p,j}^{(2)}\bigr),\\
+ \mathcal D_p^{(\rm tot)}&=\prod_{j=0}^{k-1}\bigl(1+\rho_pT_{p,j}^{(1)}T_{p,j}^{(2)}\bigr),\\
  \mathcal D_p^{(i)}&=\bigl(1+\rho_pT_{p,i}^{(1)}\bigr)\bigl(1+\rho_pT_{p,i}^{(2)}\bigr)
  \prod_{j\ne i}\bigl(1+\rho_pT_{p,j}^{(1)}T_{p,j}^{(2)}\bigr),
 \end{align*}
 setting $\mathcal U_p=\mathcal K_p(\mathcal D_p)^{-1}$ in each case. Thus the
-global measure factors as the convolution $\mathcal D*\mathcal U$, where
-$\mathcal D=\prod_{p\nmid W^*}\mathcal D_p$ and
-$\mathcal U=\prod_{p\nmid W^*}\mathcal U_p$. Notice that $\mathcal D$ is
-supported on the $d$-dimensional subspace ($d=k$ for $\mathcal M_0$, where
+finite measure factors as the convolution $\mathcal D*\mathcal U$, where
+$\mathcal D=\prod_{p\in\mathcal P_R}\mathcal D_p$ and
+$\mathcal U=\prod_{p\in\mathcal P_R}\mathcal U_p$. Notice that $\mathcal D$ is
+supported on the $d$-dimensional subspace ($d=k$ for $\mathcal M_{\rm tot}$, where
 $\mathbf x=\mathbf y$; $d=k+1$ for $\mathcal M_i$, where
 $\mathbf x_{\ne i}=\mathbf y_{\ne i}$ and $x_i,y_i$ vary independently), and
-along each of these $d$ axes its one-dimensional distribution function is
-precisely $\mu_R([0,t])=\Sigma_0(\e^{L_Rt})$.
+in those coordinates it is a tensor product of $d$ copies of $\mu_R$.
+For $0\le t\le1$ we have $\mu_R([0,t])=\Sigma_0(\e^{L_Rt})$, since
+every prime factor of an integer up to $\e^{L_Rt}$ is at most $R$.
 
 By Table~\ref{tab:local-measure}, $\mathcal K_p$ and $\mathcal D_p$ agree
 identically on~$1$ and on every linear term in $\rho_p$ (and in the $i$th prime
@@ -1206,7 +1218,7 @@ Table~\ref{tab:local-measure} have total variation
  +\bigl((k-1)+2(k-1)+2(k-1)(k-2)\bigr)\rho_p^3
  \le 2k^2\rho_p^2
 \]
-(since $p>w=10^{12}$), while in $\mathcal K_p^{(0)}$ they total
+(since $p>w=10^{12}$), while in $\mathcal K_p^{(\rm tot)}$ they total
 $k(k-1)\rho_p^2<2k^2\rho_p^2$. On the diagonal side,
 $(1+\rho_p)^d-1-d\rho_p\le d^2\rho_p^2$ (as $d\rho_p\le 64/10^{12}<1/2$), so
 \[
@@ -1220,7 +1232,7 @@ $\sum_{p>w}(p-1)^{-2}\le2/(w-1)$ and $\e^u-1\le2u$ for $0\le u\le1/2$, we
 obtain
 \[
  \|\mathcal U-1\|_1
- =\Bigl\|\prod_{p\nmid W^*}\mathcal U_p-1\Bigr\|_1
+ =\Bigl\|\prod_{p\in\mathcal P_R}\mathcal U_p-1\Bigr\|_1
  \le\exp\!\left(\frac{12(k+1)^2}{w-1}\right)-1
  \le\frac{24(k+1)^2}{w-1}
  <\frac{80(k+1)^2}{w-1},
@@ -1262,7 +1274,7 @@ To control $|\mathcal I_{\rm disc}(\boldsymbol\tau,\boldsymbol\sigma)
 -\mathcal I_{\rm cont}(\boldsymbol\tau,\boldsymbol\sigma)|$, note that
 $\sigma_0\ge1/(2W)$ and \eqref{eq:window-hyp} imply $C_{\rm harm}/\widetilde L_R<V^{-1/2}$ and
 $\Sigma_0(R)/\widetilde L_R\le2$. Write $\nu(t)=\mu_R([0,t])/\widetilde L_R
-=\Sigma_0(\e^{L_Rt})/\widetilde L_R$ for $t\ge0$ (with $\nu(0^-)=0$, since
+=\Sigma_0(\e^{L_Rt})/\widetilde L_R$ for $0\le t\le1$ (with $\nu(0^-)=0$, since
 $\mu_R$ is supported on $[0,\infty)$), so that by Lemma~\ref{lem:G0} the
 right-continuous discrepancy $E_0(t)=\nu(t)-t$ satisfies
 $|E_0(t)|\le C_{\rm harm}/\widetilde L_R$ on $[0,1]$ and $E_0(0^-)=0$. Fixing
@@ -1322,9 +1334,12 @@ $L_0(r),\ldots,L_{k-1}(r)$ are simultaneously prime.
 
 \begin{proof}
 \emph{Step 1: Expansion and local compatibility.}
+First $W_i R^2\le KW X^{498/1000}<V^{1/10}X^{498/1000}\le Q$
+by \eqref{eq:window-hyp} and \eqref{eq:elem-scales}.
+Thus the weighted distribution bound applies to every coordinate.
 Define the weighted zeroth and prime moments
 \[
- S_0=\sum_{\substack{X<r\le(1+\eta)X\\W\mid r}}w_r,
+ S_{\rm tot}=\sum_{\substack{X<r\le(1+\eta)X\\W\mid r}}w_r,
  \qquad
  S_i=\sum_{\substack{X<r\le(1+\eta)X\\W\mid r\\L_i(r)\text{ prime}}}
  (\log L_i(r))\,w_r.
@@ -1337,10 +1352,10 @@ Hence every prime $p\nmid W^*$ divides neither $A_j$ nor $A_j-A_{j'}$, assigning
 pairwise distinct roots $-A_j^{-1}\pmod p$ to the forms $L_0,\dots,L_{k-1}$;
 in particular, $1-A_iA_j^{-1}\not\equiv0\pmod p$ whenever $j\ne i$. Whenever a
 prime $p$ assigns two distinct roots among the forms $L_j$, the divisibility
-conditions are incompatible and the term vanishes. Otherwise, in $S_0$ the
+conditions are incompatible and the term vanishes. Otherwise, in $S_{\rm tot}$ the
 divisibility conditions cut out a single residue class modulo $WD$, contributing
 main term
-$(\eta X/W)\mathcal M_0$ with rounding error at most~$1$ per pair
+$(\eta X/W)\mathcal M_{\rm tot}$ with rounding error at most~$1$ per pair
 $(\mathbf d,\mathbf e)$. In $S_i$, any term with $d_ie_i>1$ vanishes on primes
 because $L_i(r)>X>R\ge d_i,e_i$; when $d_i=e_i=1$, the conditions $W\mid r$ and
 $d_j,e_j\mid L_j(r)$ place $L_i(r)=A_ir+1\in I_i'$ in a single reduced residue
@@ -1355,7 +1370,7 @@ that $\prod_{j=0}^{k-1}d_j/\varphiD(d_j)\le\sum_{m\le R}1/\varphiD(m)\le2V$
 $|\lambda_{\mathbf d}|\le2V\cdot(2V)^k=2^{k+1}V^{k+1}<V^{k+3}$ (as
 $2^{64}<V^2$). Since the number of nonzero tuples $\mathbf d$ with
 $\prod_{j=0}^{k-1}d_j\le R$ is at most $\sum_{m\le R}d_k(m)\le R(1+\log R)^{k-1}\le RV^{k-1}$,
-the total rounding error in $S_0$ is at most
+the total rounding error in $S_{\rm tot}$ is at most
 $(RV^{k-1}\cdot V^{k+3})^2<R^2V^{4k+6}\le XV^{-100}$ (using
 $R^2=X^{498/1000}$ and \eqref{eq:elem-scales}). For each fixed square-free $D$,
 each prime $p\mid D$ can be assigned to one of the $k$ coordinates in one of
@@ -1364,16 +1379,18 @@ so at most $(3k)^{\omega(D)}$ prime-compatible pairs $(\mathbf d,\mathbf e)$
 share least common multiple~$D$. Multiplying \eqref{eq:weighted-BV} by
 $|\lambda_{\mathbf d}\lambda_{\mathbf e}|\le V^{2k+6}$ therefore yields
 \[
- \left|S_0-\frac{\eta X}{W}\mathcal M_0\right|\le XV^{-100},
+ \left|S_{\rm tot}-\frac{\eta X}{W}\mathcal M_{\rm tot}\right|\le XV^{-100},
  \qquad
  \left|S_i-\frac{\vartheta(I_i')}{\varphiD(W_i)}\mathcal M_i\right|
  \le\frac{XV^{-100}}{\varphiD(W_i)}.
 \]
 
 \smallskip\noindent\emph{Step 3: Main-term comparison.}
-Normalize by $\mathcal N_0=\eta X\widetilde L_R^k/W$. Both error terms above
-become at most $10^{-8}I(F)$ after dividing by $\mathcal N_0$ (and by
-$V\mathcal N_0$ for $S_i$). Because $\varphiD(W_i)=A_i\varphiD(W)$, we have the
+Normalize by $\mathcal N_{\rm tot}=\eta X\widetilde L_R^k/W$. Since $\widetilde L_R\ge1$, $W<V^{1/10}$ and $I(F)>2^{-2100}$,
+the zeroth error divided by $\mathcal N_{\rm tot} I(F)$ is at most
+$2^{2100}V^{1/10-100}/\eta<10^{-8}$. For each $i$ the prime error
+divided by $V\mathcal N_{\rm tot}I(F)$ satisfies the same bound.
+We charge $k\cdot10^{-8}$ for their sum. Because $\varphiD(W_i)=A_i\varphiD(W)$, we have the
 exact identity
 \[
  \frac{A_iW\widetilde L_R}{V\varphiD(W_i)}=\alpha\left(1-\frac1P\right)
@@ -1383,17 +1400,17 @@ with factor~$1$ if $P=1$. Applying Lemma~\ref{lem:diag-stieltjes},
 \eqref{eq:theta-interval}, and $M(F)>201/50$ from
 Proposition~\ref{prop:poly-cert}, we obtain
 \[
- \frac{S_0}{\mathcal N_0I(F)}\le 1+10^{-6}+10^{-8},
+ \frac{S_{\rm tot}}{\mathcal N_{\rm tot}I(F)}\le 1+10^{-6}+10^{-8},
 \]
 whereas
 \begin{align*}
- \frac{\sum_{i=0}^{k-1}S_i}{V\mathcal N_0I(F)}
+ \frac{\sum_{i=0}^{k-1}S_i}{V\mathcal N_{\rm tot}I(F)}
  &\ge\alpha\left(1-\frac1w\right)(1-10^{-7})
- \left(\frac{201}{50}-k\cdot10^{-6}\right)-10^{-8}\\
- &>(1+10^{-7})(1+10^{-6}+10^{-8}).
+ \left(\frac{201}{50}-k\cdot10^{-6}\right)-k\cdot10^{-8}\\
+ &>(1+10^{-7})(1+10^{-6}+10^{-8})+0.00096.
 \end{align*}
 Since $\log L_i(r)\le\log Z_X\le(1+10^{-7})V$ by \eqref{eq:theta-interval}, it
-follows that $\sum_{i=0}^{k-1}S_i>(\log Z_X)S_0$. Because $w_r\ge0$, at least
+follows that $\sum_{i=0}^{k-1}S_i>(\log Z_X)S_{\rm tot}$. Because $w_r\ge0$, at least
 one $r\in(X,(1+\eta)X]$ with $W\mid r$ must have two or more simultaneously
 prime values among $L_0(r),\dots,L_{k-1}(r)$.
 \end{proof}
@@ -1694,8 +1711,12 @@ primorial bound $\lg\prod_{p\le w}p<2w$,
 \[
  \lg\max\{8K,KW,W^2,N_0\}<2(u_K+2w)\le\frac{u-2}{10}<\frac1{10}\lg V.
 \]
-Thus \eqref{eq:window-hyp} holds, and Proposition~\ref{prop:sieve-window}
-yields an integer $r\in(X,(1+\eta)X]$ with $W\mid r$ and a prime pair
+Thus \eqref{eq:window-hyp} holds for this particular template. The targets
+lie in $[1,2^H]$, and the bounds just used depend on the choice of bad
+exponents only through the uniform estimate $\lg K<u_K$ and $T\ge1$.
+We may choose $K,W$ anew for each $S$, then fix $X$ and choose the single
+$P$ of Lemma~\ref{lem:exceptional} for that window. No averaging over
+templates is needed. Proposition~\ref{prop:sieve-window} now yields an integer $r\in(X,(1+\eta)X]$ with $W\mid r$ and a prime pair
 $p_i=L_i(r)$, $p_j=L_j(r)$ on some edge $i<j$. Moreover, $C^*\le K$ and
 \[
  \lg(J_0J_0!)\le(J_0+1)\lg J_0
@@ -1704,7 +1725,12 @@ $p_i=L_i(r)$, $p_j=L_j(r)$ on some edge $i<j$. Moreover, $C^*\le K$ and
 so $p_i,p_j>X>J_0J_0!$. We also note $C^*/(T2^S)<2^{u_K-S}\le2^{-14}<\eta$ and
 $t_1\ge S-H\ge14$.
 
-Put $t^*=t_{k-j}$, so $2^S/q_j=2^{t^*}$. Because the modulo-$5$ separation
+Put $t^*=t_{k-j}$, so $2^S/q_j=2^{t^*}$. In particular
+\[
+ \frac b{2^{t^*}}=
+ \left(\frac78\frac rX+\frac{c_i}{T2^S}\right)
+ \frac{q_j}{\Delta_{ij}/T}.
+\] Because the modulo-$5$ separation
 forces $(31/32)q_j\le l_{ij}<q_j$ and \eqref{eq:template-size} places
 $\Delta_{ij}/T\in(l_{ij},l_{ij}+10^{-6})$, the formula \eqref{eq:b-values}
 gives
@@ -1835,10 +1861,12 @@ Let $t_j=2^{2^j}$ for $j\ge1$.
 ($j\ge1$) from $\mathbb Z_{\ge2}$ produces a set $\Ecal_*$ satisfying the
 window bound $\#(\Bcal_*\cap[S-H(S),S])\le1$ for all $S\ge16$, yet having
 nonexcluded proportion exceeding $1/2$ at $Z_j=2^{t_j+1}-1$.
+The retained set has lower natural density exactly $1/2$.
 \item Removing only $[2^{t_j},(5/4)2^{t_j}]\cap\mathbb Z$ ($j\ge1$) produces
 a set satisfying both the window bound $\#(\Bcal_*\cap[S-H(S),S])\le1$ and the
 long-interval property \eqref{eq:long-interval} for every $Y\ge10^5$, yet having
 nonexcluded proportion exceeding $1/5$ at $Z_j=\lfloor(5/4)2^{t_j}\rfloor$.
+The retained set has lower natural density exactly $4/5$.
 \end{enumerate}
 \end{proposition}
 
@@ -1862,6 +1890,14 @@ therefore fully contained in the retained set. Nevertheless, at
 $Z_j=\lfloor(5/4)2^{t_j}\rfloor$ the removed segment
 $[2^{t_j},\lfloor(5/4)2^{t_j}\rfloor]$ constitutes more than $1/5$ of
 $[1,Z_j]$.
+
+For the two limits write $A_j=2^{t_j}$. All losses before $A_j$, including
+the integer $1$, total at most $1+2j\,2^{\sqrt{t_j}}=o(A_j)$ for $j\ge2$.
+In either model the retained proportion up to an integer $Z$ is nonincreasing
+on each deleted interval and nondecreasing between successive deletions.
+Its liminf is thus the limit along the right endpoints. The numerator there
+is $A_j+o(A_j)$, while the two denominators are $2A_j-1$ and $5A_j/4$,
+respectively. This gives the asserted equalities.
 \end{proof}
 
 Proposition~\ref{prop:barrier-models} clarifies the obstruction: upgrading
@@ -1893,30 +1929,21 @@ $\log K\ll\log H$ or a sieve mechanism allowing moduli $K$ polynomial in~$X$.
 \section{Computational verification and data availability}
 \label{sec:scope}
 
-All finite arithmetic computations in this paper are independently checked in
-exact integer and rational arithmetic (with no floating-point operations) by
-the accompanying Python~3 standard-library script
-\texttt{verify\_double\_exp\_density1.py}. These checks cover the recomputation
-of the $241\times241$ Gram matrices $I$ and $J$ via
-Lemma~\ref{lem:simplex-integrals}, all $218$ rational coefficients of~$F$ in
-Appendix~\ref{app:coefficients}, the bit-length formulas of
-Propositions~\ref{prop:compressed-crt} and~\ref{prop:large-base-crt}, the local
-diagonalization coefficients in Table~\ref{tab:local-measure}, and every
-explicit numerical inequality in Sections~\ref{sec:poly}--\ref{sec:transfer}
-and Appendix~\ref{app:constants}. As stated in Section~\ref{sec:intro}, this
-computational check certifies all finite arithmetic assertions conditional on
-the analytic arguments proved in Sections~\ref{sec:poly}--\ref{sec:transfer}
-and the cited external theorems~\cite{AkbaryHambrook,Broadbent,McCurley,Bordignon},
-without claiming to machine-formalize the analytic proofs.
+The accompanying Python~3 script \texttt{verify\_double\_exp\_density1.py}
+uses integer and rational arithmetic for the polynomial certificate.
+It reconstructs the $241\times241$ Gram matrices $I$ and $J$ via
+Lemma~\ref{lem:simplex-integrals}, checks the $218$ nonzero coefficients in
+Appendix~\ref{app:coefficients}, tests small CRT instances and local
+coefficients, and checks numerical bounds including the summed prime error.
+The computations assume the analytic reductions and external results
+\cite{AkbaryHambrook,Broadbent,McCurley,Bordignon}.
 
 \subsection*{Data and code availability}
-The preprint series and its standalone verification script are publicly
-archived on Zenodo under persistent Concept DOI
-\href{https://doi.org/10.5281/zenodo.25003490}{doi:10.5281/\allowbreak zenodo.25003490}
-(which always resolves to the latest version; Version~1.3 is archived at
-\href{https://doi.org/10.5281/zenodo.25079899}{doi:10.5281/\allowbreak zenodo.25079899})
-and on GitHub
-(\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}{github.com/\allowbreak Usernames686/\allowbreak erdos-287-\allowbreak asymptotic-\allowbreak preprint}).
+The \href{https://doi.org/10.5281/zenodo.25003490}{preprint series}
+includes \href{https://doi.org/10.5281/zenodo.25079899}{version v1.3.0}
+and its verification script. The
+\href{https://github.com/Usernames686/erdos-287-asymptotic-preprint}{source repository}
+also contains that release. This working revision is local.
 
 \appendix
 
@@ -2019,8 +2046,8 @@ rounding to the nearest integer. Because the maximum magnitude is attained at
 index~$15$ (the monomial $sP_2^2$, with negative sign), this normalization
 convention fixes $h_{15}=-10^{20}$ exactly.
 
-\medskip
-{\scriptsize\linespread{0.92}\selectfont\CoeffLefttrue
+\clearpage
+{\scriptsize\linespread{0.89}\selectfont\CoeffLefttrue
 \CoeffHeading
 % APPENDIX TABLE BEGIN
 \CoeffRow{1}{0}{0}{0}{0}{-5046458269191737930}
@@ -2047,8 +2074,6 @@ convention fixes $h_{15}=-10^{20}$ exactly.
 \CoeffRow{22}{0}{3}{0}{0}{-33876821152943427975}
 \CoeffRow{23}{1}{1}{1}{0}{2447679490659161360}
 \CoeffRow{24}{0}{1}{0}{1}{-30336774188179712}
-\newpage
-\CoeffHeading
 \CoeffRow{25}{3}{0}{1}{0}{2056914007009276832}
 \CoeffRow{26}{0}{0}{2}{0}{719856099255177680}
 \CoeffRow{27}{2}{0}{0}{1}{623164582620985009}
@@ -2135,6 +2160,8 @@ convention fixes $h_{15}=-10^{20}$ exactly.
 \CoeffRow{108}{6}{1}{1}{0}{-2148553508101920}
 \CoeffRow{109}{3}{1}{2}{0}{-3009275231833132}
 \CoeffRow{110}{0}{1}{3}{0}{-14011340680086040}
+\newpage
+\CoeffHeading
 \CoeffRow{111}{2}{1}{1}{1}{54557264481491618}
 \CoeffRow{112}{5}{1}{0}{1}{4224812530584790}
 \CoeffRow{113}{1}{1}{0}{2}{2615929410553311}
@@ -2161,8 +2188,6 @@ convention fixes $h_{15}=-10^{20}$ exactly.
 \CoeffRow{134}{5}{2}{1}{0}{-13581684879691929}
 \CoeffRow{135}{2}{2}{2}{0}{-77032052291679974}
 \CoeffRow{136}{1}{2}{1}{1}{-1117574045915899}
-\newpage
-\CoeffHeading
 \CoeffRow{137}{4}{2}{0}{1}{-8939307844730280}
 \CoeffRow{138}{0}{2}{0}{2}{788251495069225}
 \CoeffRow{139}{7}{1}{1}{0}{-41733267837727}
@@ -2246,7 +2271,7 @@ convention fixes $h_{15}=-10^{20}$ exactly.
 \CoeffRow{217}{3}{2}{1}{1}{114140711016347}
 \CoeffRow{218}{6}{2}{0}{1}{30877932428163}
 % APPENDIX TABLE END
-\par\vspace{2pt}\noindent\rule{\textwidth}{0.4pt}\par
+\par\nobreak\vskip2pt\hrule height 0.4pt
 }\normalsize
 
 \clearpage
@@ -2271,6 +2296,15 @@ S. Broadbent, H. Kadiri, A. Lumley, N. Ng, and K. Wilk,
 \emph{Sharper bounds for the Chebyshev function $\theta(x)$},
 Math. Comp. \textbf{90} (2021), 2281--2315, Theorem~1 and Table~15,
 \href{https://arxiv.org/abs/2002.11068}{arXiv:2002.11068}.
+
+\bibitem{Ramji}
+R. Ramji, \emph{Erd\H{o}s 287 Lean project}, source and documentation,
+\href{https://github.com/Zed-Rez/erdos-287-lean/tree/2b2ecb1022cc3bfe249d9733003d3488f2d3027f}{revision \texttt{2b2ecb1}} (2026).
+See especially \texttt{P287/Conditional.lean} and \texttt{P287/Main28.lean}.
+
+\bibitem{Huang}
+Huang (RexHannes), \emph{Erd\H{o}s 287 proof search},
+\href{https://github.com/RexHannes/erdos-287-proof-search/commit/376ccc0cd8f56f6e5a2040df41cd647382d4476c}{revision \texttt{376ccc0}} (4 December 2026).
 
 \bibitem{ChenAsymptotic}
 W. Chen, \emph{An Effective Theorem for Erd\H{o}s Problem 287:

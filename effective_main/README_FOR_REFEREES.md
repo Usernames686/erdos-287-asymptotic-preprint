@@ -1,29 +1,40 @@
-# Referee Roadmap — An Effective Theorem for Erdős Problem 287 (v2.3.0)
+# Effective theorem for Erdős Problem 287
 
-This one-page guide highlights the highest-leverage verification points in the unified **48-page, 10-section** self-contained manuscript `erdos287_effective_main.tex` (English Abstract with explicit open-range scope statement, single-page Table of Contents, Section 1 overview and verbatim AI-assistance disclosure, global parameter reference Table 1, itemized nine-factor counting budget Table 2, complete 37-witness Pocklington chain Table 4, Remark 10.2 open research directions, and 15 verified references).
+Working revision of 12 December 2026 · 49 pages · [Previous version v2.3.0](https://doi.org/10.5281/zenodo.25079898)
 
-Unlike earlier two-part drafts, Version 2.3 merges the entire level-$27/50$ analytic engine and the Siegel-free effective bounds into **one linear, single-parameter-track proof** ($\delta = 1249/5000000$, $L_f = 29{,}169{,}951$, $k = 26 \cdot 2^{L_f}$) with **zero forward logical dependencies**: the master scale envelope (Lemma 2.5) is established upfront in Section 2.4 before Sections 3–9 invoke it.
+[Manuscript](erdos287_effective_main.pdf) · [One-page guide to the lift step](lift_review.pdf) · [Run record](VERIFICATION.md)
 
-## Seven Priority Verification Points (Linear Order)
+## First question for a reader
 
-1. **Distance graph, compact `lcm`-CRT template, test function, and master scale envelope (§2, Props 2.2–2.3, Lemma 2.5):** Check the 26-class distance graph ($\alpha = 7$), $\lg K < k^{43/4}/3$, $\lg Q_{\rm class} < k^{43/4}/2$, the narrow-transition $h_{100}$ weight on $[1,2]$ with $L_f = 29{,}169{,}951$, and all seven scale-envelope groups in Lemma 2.5 at $V_{\rm cut} = 2^{k^{11}}$, $X_0 = 2^{V_{\rm cut}}$, $M_{\mathrm{eff}} = X_0^2 = 2^{2^{k^{11}+1}}$.
-2. **Fixed-base Siegel-free Bombieri–Vinogradov endpoint bound and single-prime deletion (§3, Theorem 3.3 & Prop 3.4):** Check the single common exceptional conductor across all coordinates, the explicit small-conductor contour bound using elementary $L(1,\chi)$ bounds (zero Siegel theorem), the $1/\varphi(B)$ base normalization ($3400 V^2 (\log X_{\rm max})^{7/2}/\varphi(B)$), and single-prime exceptional-conductor deletion.
-3. **Maynard–Tao moments, Euler products, and two-stage Rosser pruning (§4, Lemma 4.2, Prop 4.3, Prop 4.4):** Check the upfront justification of Lichtman's classical fixed-$s$ linear upper-sieve main term (Lemma 4.2 exact first-failure identity and prime-deletion monotonicity; level-$27/50$ distribution is proved directly in §§5–8, not imported from Lichtman), the explicit Euler/overlap bound ($48k$), and the uniform small-segment majorant $8\beta^{5/2}$.
-4. **Mixed residue classes, three-box Rosser factorization, and itemized counting budgets (§5, Lemma 5.1, Table 2):** Check the three-box decomposition and the nine itemized finite counting factors in Table 2 (Heath–Brown, sharp cutoff, $M_{\rm sep}$, $D_J^{20}$, rough markings, root+Cauchy, row variance, lifting+Abel, no-medium slicing), all independently verified in `verify_effective_main.py`.
-5. **Common-divisor lifting and sharp-interval Weil–Estermann completion (§6, Lemmas 6.1–6.5):** Check the periodic means, Möbius coprimality expansions on $RC, CR, CC$, the single actual lift bounded by the sum over all $s$ lifts, and the $\sum s^{-7/4}$ convergence.
-6. **Self-contained rough large-sieve row variance, five-axis Abel summation, and hyperbola slicing (§7–§8, Lemma 7.1, Prop 7.3, Prop 8.1):** Check the removal of only the principal character modulo $q$, conductor $> y$ reduction, explicit primitive-character large-sieve Gram bound ($\sqrt{128}$), five-axis Abel derivative bound ($<10^{26}<10^{200}$), and no-medium-axis hyperbola slicing.
-7. **Assembly, 26-class occupancy, and 36-hop Pocklington lower frontier (§9–§10, Theorem 1.2 & Table 4):** Check the 26-class occupancy assembly (§9) and all **37 rows** ($j = 0, \dots, 36$) of exact witness primes $Q_j$ and continuous chain endpoints $B_j$ printed verbatim in Table 4, unconditionally excluding $[M_0, B_{36}]$ from $M_0 = 3001 q_{\mathrm{cert}} \approx 7.227 \times 10^{1009}$ to $B_{36} = \lfloor 2\mathrm{e} \cdot 116946569^{127}\rfloor \ge 2.342799175 \times 10^{1025}$. Within this standalone verification, $[2, M_0) \cup (B_{36}, M_{\mathrm{eff}})$ remains open.
+Can the same array of inner coefficients be used for every outer triple in Lemma 6.4 after the operations in Proposition 7.2? Pages 37–38 and 40–42 give the collision counts, Fourier separation and restoration of the row factors. The guide records which conditions remain inside the sum. This is the main point on which independent verification would be useful.
 
-## Reproducibility (Python 3 Standard Library, Zero Floating-Point Core)
+## Reading map
+
+| Location | Inference to check |
+|---|---|
+| Theorems 1.1 and 1.2, Remark 1.3 | The upper tail and the closed interval $[M_0,B_{36}]$ are separate claims. The standalone proofs leave $[2,M_0)$ and $(B_{36},M_{\rm eff})$ outside their coverage. |
+| Section 2 | Lemma 2.1 and Proposition 2.2 connect the denominator window to a prime edge. Propositions 2.3 and 2.4 and Lemma 2.5 set the template, test function and scales. |
+| Section 3 | Lemmas 3.1–3.2, Theorem 3.3 and Proposition 3.4. Check the quantifier order for the common exceptional conductor. The predicate $\mathcal A(D)$ allows all $D$ if $q_1=1$. |
+| Section 4 | Proposition 4.1, Lemma 4.2 and Proposition 4.3. Check the Euler factors, deletion identity, and reciprocal change in the Rosser denominator and ratio. |
+| Section 5 | Lemmas 5.1–5.3 and Table 2. Check the three-axis budgets, separation costs and physical ranges. |
+| Section 6 | Lemmas 6.1–6.4. Check the actual lift, orthogonality, composite-modulus completion and factorization multiplicity. |
+| Section 7 | Table 3, Lemma 7.1 and Proposition 7.2. Check the centered products separately from their signed mean, the rough-modulus variance and the sharp sum. |
+| Section 8 | Lemma 8.1 and Proposition 8.2. Check slicing in the absence of a medium axis and restoration of the low-modulus term with $n=H$. |
+| Sections 9–10 | Check the occupancy inequality, transfer, and 37 witnesses for 36 extensions. In Table 4 the $Q_j,r_j$ are exact. Each displayed $B_j$ is truncated down to seven significant digits. Remark 10.1 discusses further work. |
+
+The companion [density preprint](https://doi.org/10.5281/zenodo.25079899) shares several methods and derives quantitative window bounds at a lower scale with a separate level-$1/2$ argument. No Lean prefix is required by the article.
+
+## Reproduction
+
+Run in this folder with Python 3.12 and assertions enabled. The standard-library commands are
 
 ```sh
 python3 -B check_tex_syntax.py
 python3 -B verify_asymptotic_constants.py
+python3 -B check_dispersion_cases.py
 python3 -B verify_effective_main.py
 ```
 
-## Independent Companion Paper (Recommended First Read)
+For a PDF check in a working copy, install Tectonic and PyMuPDF and run `python3 -B verify_effective_main.py --build`. The recorded run also added `--check-sources --refs-dir PATH --output VERIFICATION.md`, with a local copy of three external TeX sources. The expected paths and hashes are in `verify_effective_main.py`. To typeset the guide run `tectonic lift_review.tex`.
 
-The shorter, completely independent classical level-$1/2$ double-exponential logarithmic density one and positive density preprint is archived separately with zero logical overlap:
-- Zenodo DOI (v1.3.0): https://doi.org/10.5281/zenodo.25079899 (Concept DOI: https://doi.org/10.5281/zenodo.25003490)
-- aiXiv: https://aixiv.online/abs/2612.03514
+The default verifier performs 730 checks. The larger count in the run record includes external source comparisons and PDF checks. The sample identities in `check_dispersion_cases.py` do not certify the uniform analytic estimates. The two occupancy differences in the records use different denominators. Page 45 subtracts before division by the positive second-moment denominator, whereas the cross-paper check subtracts 7 after division.

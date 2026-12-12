@@ -1,0 +1,13 @@
+Conductor/base pairs 5280
+cutoff hit 53083
+cutoff miss 50812
+k with j 3542
+k with q 12445
+multi-triple groups 4
+outer 12445
+phases 62337
+removed unit 16556
+s divides c 517
+shared s 517
+unrelaxed 4792
+PASS. Finite identities and examples only. No claim of a uniform 27/50 bound.

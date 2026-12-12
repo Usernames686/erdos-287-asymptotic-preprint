@@ -378,8 +378,8 @@ def check_lifts():
         totals = [a + b for a, b in zip(totals, counts)]
     assert simultaneous >= 2 and q_first_overlap and overlap_with_second_short and colour_checks
     assert all(totals)
-    print(f"Lifts (5.1)-(5.3): {len(cases)} cases, {simultaneous} simultaneous non-coprime extremes;"
-          f" (5.3) counts={tuple(totals)}")
+    print(f"Lifts (Lemmas 6.1 and 6.2): {len(cases)} cases, {simultaneous} simultaneous non-coprime extremes;"
+          f" lift-sum counts={tuple(totals)}")
 
 
 @lru_cache(maxsize=None)
@@ -438,7 +438,7 @@ def check_period_means():
     results = [period_case(*case) for case in cases]
     assert any(unit and repeat for unit, repeat in results)
     assert any(not unit for unit, _ in results)
-    print(f"Four periodic means (6.3): {len(cases)} periods, including prime-power overlaps")
+    print(f"Four periodic means (Section 7.1): {len(cases)} periods, including prime-power overlaps")
 
 
 def check_curved_cover():

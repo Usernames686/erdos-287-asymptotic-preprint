@@ -1,0 +1,14 @@
+Graph: alpha=7; 1665 independent subsets, 26 maximum
+Moments and geometry: gaps 1271842471/16335000000000, 329/125000, 6601/2000000; e and M>=11120 checked
+Rosser long tail      : 32 vertices; maxima -1/500, -3/500, -1449/100000
+Rosser short tail     : 16 vertices; maxima -1/500, -3/20, -10899/100000
+Rosser total below .09:  8 vertices; maxima -17/1000, -6/25, -80199/100000
+Rosser empty sequence :  4 vertices; maxima -17/1000, -33/100, -116199/100000
+Open-square budgets checked; double-long=-207/2000, single-long=-46/125
+Rosser suffix construction: 158828 exact discrete target checks
+Lifts (Lemmas 6.1 and 6.2): 164 cases, 4 simultaneous non-coprime extremes; lift-sum counts=(2384, 1550, 986)
+Four periodic means (Section 7.1): 170 periods, including prime-power overlaps
+Double-long curved cover: 135 exact half-open window checks
+Divisibility template: k=6, 15 pairs, 1 CRT trials, scale 370 bits
+Divisibility template: k=8, 28 pairs, 4 CRT trials, scale 1162 bits
+PASS: all exact finite checks completed.

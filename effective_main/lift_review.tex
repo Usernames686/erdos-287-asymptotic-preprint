@@ -1,0 +1,75 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.79in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183D58}
+\definecolor{tone}{HTML}{166664}
+\newcommand{\sect}[2]{\par\vspace{7pt}\noindent{\large\sffamily\bfseries\color{ink}#1}\hfill{\small\sffamily\color{tone}#2}\par\vspace{2pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pagestyle{empty}
+\begin{document}
+{\sffamily\small\bfseries\color{tone}ERD\H{O}S 287 \quad / \quad EFFECTIVE THEOREM \hfill WORKING REVISION \quad 12 DEC 2026}\par
+\vspace{7pt}
+{\sffamily\bfseries\LARGE\color{ink}From Proposition 7.2 to Lemma 6.4}\par
+\vspace{5pt}
+{\color{tone}\hrule height 1pt}
+\vspace{5pt}
+\textbf{Question for the reader.} After separating the cutoff on $j_1k_1$, can the same array
+$\Gamma_{h,k_1}$ be used at every outer tuple for fixed $s$, row, color, sign and Fourier mode?
+The bound at a single lift depends on this uniformity. Page numbers refer to the 49-page main paper.
+\sect{1 \quad Separate the centered sum from its mean}{pp.\ 35--38}
+Set $d_i=qw_i$, $w_i=j_ik_i$, $u=Hq$. Subtract each of the four complete-period means
+before combining them. For $n_1\ne n_2$ and $(w_1,w_2)=1$, relax $(k_1,qj_1)=1$
+only in the centered real--real term. Retain $(q,w_2)=(q,j_1)=1$ and the axis supports.
+For $p>y$, count compatible pairs with $Hq\mid n_1-n_2$. The two extra cases are
+\[
+\begin{array}{c|c|c|c}
+ \text{overlap}&\text{step dividing }Hqw_1&
+      \text{reciprocal weight gained}&\text{sum at fixed }q\\ \hline
+ p\mid(k_1,j_1)&Hqp^2 &p^{-2}&\sum_{p>y}p^{-2}\le 2/y\\
+ p\mid(k_1,q)&Hqp&p^{-1}&\sum_{p\mid q}p^{-1}\le J/y
+\end{array}
+\]
+For the subtracted real--real mean the density is $1/(Hqw_1w_2)$ on compatible pairs.
+The signed mean used in the variance keeps the original cross-axis restrictions.
+\sect{2 \quad Freeze the outer variables}{pp.\ 31--35, 40--41}
+Apply five-variable partial summation in $(u,w_1,w_2,|h|,n_1)$. Put $s=(n_1,n_2)$,
+$n_i=sr_i$ and $P_k=\lceil2S\rceil+1$. For a fixed frequency $\ell_1$ the normalized Fourier
+coefficient of $j_1k_1\le D_1$ depends only on $j_1$. Move it into the outer weight. Then
+\[
+ f_1=(r_1-r_2)/u,\qquad b_1=r_2j_1,\qquad t_1=r_1w_2,\qquad st_1=n_1w_2.
+\]
+Check $(s,u)=(b_1,t_1)=1$. The outer data determine the color
+$\omega=(\eta_H-c)\overline{n_1qj_1w_2}\bmod H$ and, by Lemma 6.1, one lift $Z\bmod st_1$
+solving $b_1Z\equiv cf_1\bmod t_1$ and $uj_1Z\equiv-c\bmod n_1$.
+\sect{3 \quad Inspect the inner sum before squaring}{pp.\ 33--35, 41}
+The test $(k_1,cst_1)=1$ imposes coprimality with $c,n_1,w_2$. All remaining inner weights
+belong to the single array below. Here $I$ denotes the chosen frequency prefix and sign.
+\[
+ \Gamma_{h,k_1}=\frac S{k_1}\lambda_{k_1}
+ \mathbf1_{(k_1,BHv)=1}\,\mathbf1_{h\in I}
+ e_{P_k}(\ell_1 k_1)e_H(h\omega\bar k_1),\qquad |\Gamma_{h,k_1}|\le1.
+\]
+The array vanishes when the indicated inverse is unavailable. Check that $q$ does not occur
+in it after fixing $\omega$. Extract $Y'$ and bound the outer weight by $1/(uj_1Sw_2)$.
+Apply Cauchy--Schwarz over outer tuples. Each triple $(b_1,t_1,f_1)$ has multiplicity at most
+$\tau(b_1)\tau(t_1)^2$. The square at the selected lift is bounded by the sum of nonnegative
+squares over all $s$ lifts. Only now apply the lift identity and completion.
+\sect{4 \quad Restore rows and colors inside the square}{p.\ 42}
+For each $(H,\xi)$, sum over at most $BH$ choices before taking the square root. Use
+$Y'=vY$ and $BH\le X^\sigma$ to check the two scale factors
+\[
+ \sqrt{YQ\cdot BH\cdot Y'N^2/(HQ)}=N\sqrt{BYY'},\qquad
+ \sqrt B\sum_{H,\xi} a(H,\xi)\le X^\sigma\sum_{H,\xi} a(H,\xi)/H.
+\]
+The resulting exponent is $-0.0015+6\varepsilon_\tau+\sigma=-0.000984$.
+\vfill
+{\color{tone}\hrule height 0.5pt}\vspace{3pt}
+{\footnotesize\sffamily This guide isolates one inference. The uniform distribution estimate still requires independent review.}
+\end{document}
+
